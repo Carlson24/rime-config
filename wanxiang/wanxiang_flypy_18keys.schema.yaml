@@ -14,7 +14,13 @@ schema:
 
 __include: shared_config.yaml:/shared_config
 
-flypy:
+engine:
+  __include: shared_config.yaml:/engine
+  __patch:
+    filters/5+:
+      - rewriter@flypy_18
+
+flypy_18:
   __include: shared_config.yaml:/flypy
   __patch:
     key_xlit: "qwertyuiopasdfghjklzxcvbnm>qwwrryuiipassffhjjlzxxvbbm"

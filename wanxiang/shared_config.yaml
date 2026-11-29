@@ -19,6 +19,58 @@ flypy:
     - flypy/53_qmz.txt
     - flypy/61_oc.txt
 
+engine:
+  processors:
+    - user_predict_processor # 必须放在第一个
+    - ids_reverse_processor
+    - lua_processor@*wanxiang.super_processor
+    - lua_processor@*input_tips
+    - ascii_composer
+    - recognizer
+    - digit_catcher # calculator 数字拦截，需要放在 recognizer 之后
+    - key_binder
+    - lua_processor@*moran_pin*pin_processor
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - ids_reverse_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - script_translator
+    - user_predict_translator
+    - calculator_translator
+    - ids_reverse_translator
+    - lua_translator@*moran_shijian
+    - lua_translator@*moran_number
+    - lua_translator@*unicode
+    - table_translator@custom_phrase
+    - lua_translator@*wanxiang.super_english*T
+    - lua_translator@*moran_pin*panacea_translator
+  filters:
+    - lua_filter@*moran_pin*pin_filter
+    - lua_filter@*wanxiang.super_english*F
+    - lua_filter@*wanxiang.super_lookup
+    - lua_filter@*wanxiang.super_comment_preedit
+    - user_predict_filter
+    - rewriter@others
+    - rewriter@emoji
+    - rewriter@kaomoji
+    - rewriter@s2t
+    - rewriter@hk_variants
+    - rewriter@tw_variants
+    - rewriter@translate
+    - lua_filter@*placeholder
+    - uniquifier # 候选去重
+    - ids_reverse_filter
+
 shared_config:
   switches:
     - name: ascii_mode
@@ -52,59 +104,6 @@ shared_config:
       states: [简体, 繁体, 港繁, 台繁]
       abbrev: [简, 繁, 港, 台]
       reset: 0
-
-  engine:
-    processors:
-      - user_predict_processor # 必须放在第一个
-      - ids_reverse_processor
-      - lua_processor@*wanxiang.super_processor
-      - lua_processor@*input_tips
-      - ascii_composer
-      - recognizer
-      - digit_catcher # calculator 数字拦截，需要放在 recognizer 之后
-      - key_binder
-      - lua_processor@*moran_pin*pin_processor
-      - speller
-      - punctuator
-      - selector
-      - navigator
-      - express_editor
-    segmentors:
-      - ascii_segmentor
-      - ids_reverse_segmentor
-      - matcher
-      - abc_segmentor
-      - punct_segmentor
-      - fallback_segmentor
-    translators:
-      - punct_translator
-      - script_translator
-      - user_predict_translator
-      - calculator_translator
-      - ids_reverse_translator
-      - lua_translator@*moran_shijian
-      - lua_translator@*moran_number
-      - lua_translator@*unicode
-      - table_translator@custom_phrase
-      - lua_translator@*wanxiang.super_english*T
-      - lua_translator@*moran_pin*panacea_translator
-    filters:
-      - lua_filter@*moran_pin*pin_filter
-      - lua_filter@*wanxiang.super_english*F
-      - lua_filter@*wanxiang.super_lookup
-      - lua_filter@*wanxiang.super_comment_preedit
-      - user_predict_filter
-      - rewriter@flypy
-      - rewriter@others
-      - rewriter@emoji
-      - rewriter@kaomoji
-      - rewriter@s2t
-      - rewriter@hk_variants
-      - rewriter@tw_variants
-      - rewriter@translate
-      - lua_filter@*placeholder
-      - uniquifier # 候选去重
-      - ids_reverse_filter
 
   super_comment:
     candidate_length: 16 # 注释候选长度

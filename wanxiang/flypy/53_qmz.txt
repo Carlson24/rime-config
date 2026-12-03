@@ -68,6 +68,7 @@ bule	部
 buuj	布
 bupb	补
 butu	埠
+bwlb	北
 bwqr	狈
 bwuu	碑
 bwxz	悖
@@ -85,12 +86,14 @@ bixw	愎
 bjty	坂
 bkmb	槟
 bmpc	褊
+bwrk	倍
 bmuf	砭
 bmxb	忭
 bnjx	镖
 bnny	婊
 bojb	铂
 bujb	钚
+bwfx	悲
 bwkr	呗
 bwmb	杯
 bijb	铋
@@ -281,6 +284,7 @@ grgr	贯
 goug	馃
 gskr	唝
 gcjk	镐
+gcwo	膏
 gcyh	羔
 gdym	盖
 gedr	歌
@@ -290,6 +294,7 @@ gepk	袼
 ghfg	缸
 gjmg	杆
 gjog	肝
+glww	珖
 gopj	虢
 gjtg	赶
 gjvw	敢
@@ -357,7 +362,6 @@ hcwu	豪
 hcjk	镐
 hdbk	害
 hdzb	还
-hdqr	氦
 heck	荷
 hedk	河
 hemr	核
@@ -380,6 +384,7 @@ hlyv	谎
 hobk	豁
 hogx	惑
 hrbi	宦
+hrma	桓
 hrdd	涣
 hrhd	焕
 hrsy	缓
@@ -430,6 +435,7 @@ izmi	杻
 ichu	焯
 isxv	忡
 igww	珵
+igma	橙
 ijil	蝉
 ijud	馋
 ijxq	忏
@@ -558,8 +564,8 @@ jldc	将
 jlua	礓
 jlyj	讲
 jmci	茧
-jmbh	煎
 jmbn	兼
+jmbh	煎
 jmdj	溅
 jmdk	减
 jmfa	捡
@@ -626,12 +632,10 @@ jsoh	炅
 jbnv	妗
 jbso	缙
 jbsv	矜
-jiee	觊
 jihe	嵇
 jimb	骥
 jiug	戟
 jicd	蓟
-jivj	笈
 jiwj	玑
 jkoo	腈
 jkxx	憬
@@ -641,7 +645,6 @@ jmro	僭
 jmyg	戬
 jmyj	谏
 jnbk	窖
-jnbw	敫
 jnel	峤
 jnjx	铰
 jpxm	桀
@@ -651,7 +654,6 @@ jqfh	揪
 jshk	炯
 jthc	爝
 jucj	苣
-jujb	飓
 jupk	裾
 jutq	趄
 juwk	琚
@@ -665,6 +667,7 @@ jybi	军
 jkzg	迳
 juyu	醵
 jilv	乩
+klge	邝
 klyw	诳
 keue	克
 kdhl	炌
@@ -714,7 +717,6 @@ lnxx	憭
 levl	簕
 ldil	徕
 lngp	廖
-lnyu	尥
 lsle	聋
 lcyk	酪
 lgds	冷
@@ -810,7 +812,6 @@ lgmf	楞
 lpav	鬣
 lqxn	鹨
 lzjn	镂
-mcsi	蝥
 mill	芈
 mngy	庙
 makm	吗
@@ -849,7 +850,6 @@ mwnm	媒
 mwpm	每
 mwww	玫
 mwym	霉
-mhxw	忙
 mnhu	秒
 mdcd	荬
 mgvu	艨
@@ -962,7 +962,6 @@ qitj	起
 qkig	轻
 qkdo	清
 qklm	亲
-qkvo	箐
 qlyv	羌
 qlhv	炝
 qltk	墙
@@ -989,7 +988,6 @@ qbnl	勤
 qbsv	矜
 qbjr	钦
 qicj	蕲
-qicj	芑
 qiil	蛴
 qilo	耆
 qiqx	憩
@@ -1083,7 +1081,6 @@ tjyh	谈
 tadx	溻
 tajb	铊
 tamx	榻
-tazx	遢
 tcff	掏
 tczd	逃
 thyh	羰
@@ -1107,7 +1104,6 @@ tany	她
 ugvu	笙
 ujtz	埏
 uidr	湜
-uued	隃
 ufmv	椹
 ujmr	闪
 uadu	沙
@@ -1206,11 +1202,11 @@ vamv	榨
 vcdk	召
 vcfg	找
 vchy	肇
-vcpn	爪
 vcuo	朝
 vefj	折
 vhlu	章
 vfbp	疹
+vfkn	赈
 vflr	贞
 vhiu	蟑
 vfjb	镇
@@ -1299,6 +1295,7 @@ wfwx	文
 whww	望
 wjbe	完
 wjov	晚
+wuav	无
 wucw	芜
 wudk	污
 wugr	巫
@@ -1337,7 +1334,6 @@ xbhj	炘
 xide	洗
 xmvy	舷
 xbyj	䜣
-xuoy	冔
 xxvy	叚
 xryy	𫍽
 xlcs	巷
@@ -1598,7 +1594,6 @@ yucy	萸
 yufd	揄
 yukk	圄
 yuld	禺
-yure	觎
 yuvl	聿
 yuyy	谀
 yydr	殒
@@ -1634,6 +1629,7 @@ zsmx	棕
 zssr	纵
 zufu	族
 zvvy	觜
+zvmn	槜
 zzft	揍
 zyfc	撙
 zakj	咂

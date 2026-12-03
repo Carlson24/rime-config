@@ -13,7 +13,7 @@ return function(opts)
       key(merge(S.num, key {
         click = "KeyboardNumber",
         label_symbol = { { text = "ic@calculator-variant" } },
-        popup = { "Calculator", "LiquidHistory", "LiquidEmoji", "ThemeReload", "Deploy" },
+        popup = { "Calculator", "LiquidEmoji", "ThemeReload", "Deploy" },
         has_menu = "Tab",
         width = 0.15,
         key_text_size = func_key_text_size

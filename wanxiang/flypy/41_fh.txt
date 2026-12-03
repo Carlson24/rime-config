@@ -474,11 +474,7 @@ oibd	🤍
 oiiz	🔨
 oijv	🚫
 oiji	👮
-oiyi	1⃣
-oisj	3️⃣
-oier	2️⃣
 oibi	✏️
-oiib	🪽
 oimb	🪄
 oiiy	💋
 oigh	🚶🐎👀🌸
@@ -512,7 +508,7 @@ oti	✗
 otj	＋
 otj	－
 otk	⤴
-otk	⎵
+otk	　
 otk	∅
 otl	m³
 otm	″

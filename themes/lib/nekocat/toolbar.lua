@@ -33,6 +33,7 @@ local tb = toolbar {
   buttons = {
     make_button("HideKeyboard", "ic@keyboard-close"),
     make_button("VoiceSwitch", { "ic@microphone", "ic@stop-circle" }),
+    make_button("LiquidHistory", "ic@symbol"),
     make_button("WindowClipboard", "ic@clipboard-list-outline"),
     make_button("FloatingSwitch", { "ic@dock-window", "ic@keyboard-outline" }),
     make_button("Redo", "ic@rotate-right"),

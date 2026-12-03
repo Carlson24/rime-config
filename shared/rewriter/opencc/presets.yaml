@@ -1,0 +1,117 @@
+version: 1
+
+presets:
+  hk2s:
+    - normalize
+    - hk_variants_rev
+    - t2s_base
+  hk2sp:
+    - normalize
+    - hk_phrases_rev
+    - t2s_base
+  hk2t:
+    - normalize
+    - hk_variants_rev
+  jp2t:
+    - normalize
+    - jp_shinjitai
+  s2hk:
+    - normalize
+    - s2t_base
+    - hk_variants
+  s2hkp:
+    - normalize
+    - s2t_base
+    - hk_phrases
+  s2t:
+    - normalize
+    - s2t_base
+  s2tw:
+    - normalize
+    - s2t_base
+    - tw_variants
+  s2twp:
+    - normalize
+    - s2t_base
+    - tw_phrases
+  t2hk:
+    - normalize
+    - hk_variants
+  t2jp:
+    - normalize
+    - jp_shinjitai_rev
+  t2s:
+    - normalize
+    - t2s_base
+  t2tw:
+    - normalize
+    - tw_variants
+  tw2s:
+    - normalize
+    - tw_variants_rev
+    - t2s_base
+  tw2sp:
+    - normalize
+    - tw_phrases_rev
+    - t2s_base
+  tw2t:
+    - normalize
+    - tw_variants_rev
+
+stages:
+  hk_phrases:
+    files:
+      - HKPhrases.txt
+      - HKVariantsPhrases.txt
+      - HKVariants.txt
+  hk_phrases_rev:
+    files:
+      - HKPhrasesRev.txt
+      - HKVariantsRevPhrases.txt
+      - HKVariantsRev.txt
+  hk_variants:
+    files:
+      - HKVariantsPhrases.txt
+      - HKVariants.txt
+  hk_variants_rev:
+    files:
+      - HKVariantsRevPhrases.txt
+      - HKVariantsRev.txt
+  jp_shinjitai:
+    files:
+      - JPShinjitaiPhrases.txt
+      - JPShinjitaiCharacters.txt
+  jp_shinjitai_rev:
+    files:
+      - JPShinjitaiCharactersRev.txt
+  normalize:
+    files:
+      - CJK_Compatibility_Ideographs.txt
+  s2t_base:
+    files:
+      - STPhrases.txt
+      - STPhrases_GeneratedFromRegionalPhrases.txt
+      - STCharacters.txt
+  t2s_base:
+    files:
+      - TSPhrases.txt
+      - TSCharactersExt.txt
+      - TSCharacters.txt
+  tw_phrases:
+    files:
+      - TWPhrases.txt
+      - TWVariantsPhrases.txt
+      - TWVariants.txt
+  tw_phrases_rev:
+    files:
+      - TWPhrasesRev.txt
+      - TWVariantsRevPhrases.txt
+      - TWVariantsRev.txt
+  tw_variants:
+    files:
+      - TWVariantsPhrases.txt
+      - TWVariants.txt
+  tw_variants_rev:
+    files:
+      - TWVariantsRevPhrases.txt
+      - TWVariantsRev.txt

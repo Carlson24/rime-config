@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# 由 flypy 三个码表生成 shared/lua/data/flypy_fixed.txt
+# 由 flypy 三个码表生成 wanxiang/lua/data/flypy_fixed.txt
 # 不交换列（保持 编码·⇥中文）、过滤、按中文去重（保留最短编码）
 set -euo pipefail
 
 # 以脚本位置定位仓库根目录，可在任意目录运行
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-rewriter_dir="$repo_root/shared/rewriter"
-fixed="$repo_root/shared/lua/data/flypy_fixed.txt"
+rewriter_dir="$repo_root/wanxiang"
+fixed="$repo_root/wanxiang/lua/data/flypy_fixed.txt"
 sym=" " # 第一列编码后追加的固定符号
 
 inputs=(

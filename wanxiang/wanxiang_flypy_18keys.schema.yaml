@@ -28,8 +28,8 @@ flypy_18:
 speller:
   # auto_select: true
   # auto_select_pattern: ^@(\w|@)+|^\w{3}\w+
-  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA/@`
-  initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA/@
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA/@`\
+  initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA/@\
   delimiter: " '"
   visual_delimiter: " "
   algebra:

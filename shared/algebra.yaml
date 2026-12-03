@@ -59,89 +59,46 @@ zrm_pro:
     - xform/^sh/U/
     - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
 
-zrm_reverse:
+flypy:
   __append:
-    - derive/^([jqxy])v(?=^|$|')/$1u/
-    - derive/'([jqxy])v(?=^|$|')/'$1u/
-    - derive/^([aoe])([ioun])(?=^|$|')/$1$1$2/
-    - derive/'([aoe])([ioun])(?=^|$|')/'$1$1$2/
-    - xform/^([aoe])(ng)?(?=^|$|')/$1$1$2/
-    - xform/'([aoe])(ng)?(?=^|$|')/'$1$1$2/
-    - xform/iu(?=^|$|')/<q>/
-    - xform/[iu]a(?=^|$|')/<w>/
-    - xform/[uv]an(?=^|$|')/<r>/
-    - xform/[uv]e(?=^|$|')/<t>/
-    - xform/ing(?=^|$|')|uai(?=^|$|')/<y>/
-    - xform/^sh/<u>/
-    - xform/^ch/<i>/
-    - xform/^zh/<v>/
-    - xform/'sh/'<u>/
-    - xform/'ch/'<i>/
-    - xform/'zh/'<v>/
-    - xform/uo(?=^|$|')/<o>/
-    - xform/[uv]n(?=^|$|')/<p>/
-    - xform/([a-z>])i?ong(?=^|$|')/$1<s>/
-    - xform/[iu]ang(?=^|$|')/<d>/
-    - xform/([a-z>])en(?=^|$|')/$1<f>/
-    - xform/([a-z>])eng(?=^|$|')/$1<g>/
-    - xform/([a-z>])ang(?=^|$|')/$1<h>/
-    - xform/ian(?=^|$|')/<m>/
-    - xform/([a-z>])an(?=^|$|')/$1<j>/
-    - xform/iao(?=^|$|')/<c>/
-    - xform/([a-z>])ao(?=^|$|')/$1<k>/
-    - xform/([a-z>])ai(?=^|$|')/$1<l>/
-    - xform/([a-z>])ei(?=^|$|')/$1<z>/
-    - xform/ie(?=^|$|')/<x>/
-    - xform/ui(?=^|$|')/<v>/
-    - xform/([a-z>])ou(?=^|$|')/$1<b>/
-    - xform/in(?=^|$|')/<n>/
-    - xform/'|<|>//
-    - xlit/HSPZN/aapad/ # 自然码风格笔画
+    - xform/^ng$/eng$1/
+    - xform/^n$/en$1/
+    - xform/^m$/me$1/
+    - derive/^([jqxy])u$/$1v/
+    - derive/^([aoe])([ioun])$/$1$1$2/
+    - xform/^([aoe])(ng)?$/$1$1$2/
+    - xform/iu$/Q/
+    - xform/(.)ei$/$1W/
+    - xform/uan$/R/
+    - xform/[uv]e$/T/
+    - xform/un$/Y/
+    - xform/^sh/U/
+    - xform/^ch/I/
+    - xform/^zh/V/
+    - xform/uo$/O/
+    - xform/ie$/P/
+    - xform/(.)i?ong$/$1S/
+    - xform/(ing|uai)$/K/
+    - xform/(.)ai$/$1D/
+    - xform/(.)eng$/$1G/
+    - xform/(.)en$/$1F/
+    - xform/[iu]ang$/L/
+    - xform/(.)ang$/$1H/
+    - xform/ian$/M/
+    - xform/(.)an$/$1J/
+    - xform/(.)ou$/$1Z/
+    - xform/[iu]a$/X/
+    - xform/iao$/N/
+    - xform/(.)ao$/$1C/
+    - xform/ui$/V/
+    - xform/in$/B/
+    - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
 
 flypy_pro:
   __append:
     - derive/^ng;/eg;/ # ng -> eng
     - derive/^([jqxy])v;/$1u;/ # jv -> ju
     - derive/^([gkhzcs])v;/$1u;/ # zv -> zu
-
-flypy_reverse:
-  __append:
-    - derive/^([jqxy])v(?=^|$|')/$1u/
-    - derive/'([jqxy])v(?=^|$|')/'$1u/
-    - derive/^([aoe])([ioun])(?=^|$|')/$1$1$2/
-    - derive/'([aoe])([ioun])(?=^|$|')/'$1$1$2/
-    - xform/^([aoe])(ng)?(?=^|$|')/$1$1$2/
-    - xform/'([aoe])(ng)?(?=^|$|')/'$1$1$2/
-    - xform/iu(?=^|$|')/<q>/
-    - xform/(.)ei(?=^|$|')/$1<w>/
-    - xform/uan(?=^|$|')/<r>/
-    - xform/[uv]e(?=^|$|')/<t>/
-    - xform/un(?=^|$|')/<y>/
-    - xform/^sh/<u>/
-    - xform/^ch/<i>/
-    - xform/^zh/<v>/
-    - xform/'sh/'<u>/
-    - xform/'ch/'<i>/
-    - xform/'zh/'<v>/
-    - xform/uo(?=^|$|')/<o>/
-    - xform/ie(?=^|$|')/<p>/
-    - xform/([a-z>])i?ong(?=^|$|')/$1<s>/
-    - xform/ing(?=^|$|')|uai(?=^|$|')/<k>/
-    - xform/([a-z>])ai(?=^|$|')/$1<d>/
-    - xform/([a-z>])en(?=^|$|')/$1<f>/
-    - xform/([a-z>])eng(?=^|$|')/$1<g>/
-    - xform/[iu]ang(?=^|$|')/<l>/
-    - xform/([a-z>])ang(?=^|$|')/$1<h>/
-    - xform/ian(?=^|$|')/<m>/
-    - xform/([a-z>])an(?=^|$|')/$1<j>/
-    - xform/([a-z>])ou(?=^|$|')/$1<z>/
-    - xform/[iu]a(?=^|$|')/<x>/
-    - xform/iao(?=^|$|')/<n>/
-    - xform/([a-z>])ao(?=^|$|')/$1<c>/
-    - xform/ui(?=^|$|')/<v>/
-    - xform/in(?=^|$|')/<b>/
-    - xform/'|<|>//
-    - xlit/HSPZN/alpvn/ # 小鹤风格笔画
 
 lssp_pro:
   __append:

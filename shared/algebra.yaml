@@ -3,61 +3,52 @@
 # Rime schema
 # encoding: utf-8
 
+zrm:
+  __append:
+    - xform/^ng$/eng/
+    - xform/^n$/en/
+    - xform/^m$/me/
+    - derive/^([jqxy])u$/$1v/
+    - derive/^([aoe])([ioun])$/$1$1$2/
+    - xform/^([aoe])(ng)?$/$1$1$2/
+    - xform/iu$/Q/
+    - xform/[iu]a$/W/
+    - xform/[uv]an$/R/
+    - xform/[uv]e$/T/
+    - xform/(ing|uai)$/Y/
+    - xform/^sh/U/
+    - xform/^ch/I/
+    - xform/^zh/V/
+    - xform/uo$/O/
+    - xform/[uv]n$/P/
+    - xform/(.)i?ong$/$1S/
+    - xform/[iu]ang$/D/
+    - xform/(.)en$/$1F/
+    - xform/(.)eng$/$1G/
+    - xform/(.)ang$/$1H/
+    - xform/ian$/M/
+    - xform/(.)an$/$1J/
+    - xform/iao$/C/
+    - xform/(.)ao$/$1K/
+    - xform/(.)ai$/$1L/
+    - xform/(.)ei$/$1Z/
+    - xform/ie$/X/
+    - xform/ui$/V/
+    - xform/(.)ou$/$1B/
+    - xform/in$/N/
+    - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
+
+zrm_t9:
+  __append:
+    - derive/^ng$/eg/ # ng -> eng
+    - derive/^([jqxy])v$/$1u/ # jv -> ju
+    - derive/^([gkhzcs])v$/$1u/ # zv -> zu
+
 zrm_pro:
   __append:
-    - xlit/12345/67890/
-    # 一些兼容打法
-    - derive/^ng(\d);/eng$1;/
-    - derive/^([jqxy])v(\d);/$1u$2;/ # jv -> ju
-    - derive/^([gkhzcs])v(\d);/$1u$2;/ # zv -> zu
-    - derive/^([aoe])([ioun])(\d);/$1$1$2$3;/
-    # 零声母
-    - xform/^([aoe])(ng)?(\d);/$1$1$2$3;/
-    - xform/^n(\d);/en$1;/ # n 使用 en
-    - xform/^m(\d);/mv$1;/ # m 使用 mv
-    # 处理 z/c/s + ii
-    - xform/^zii(\d);/Oi$1;/
-    - xform/^cii(\d);/Ei$1;/
-    - xform/^sii(\d);/Ai$1;/
-    - xform/ii(\d);/i$1;/
-    # 尖音 z/c/s + i/v -> o/e/a
-    - xform/^z([iv])([a-z]+)(\d);/O$1$2$3;/
-    - xform/^c([iv])([a-z]+)(\d);/E$1$2$3;/
-    - xform/^s([iv])([a-z]+)(\d);/A$1$2$3;/
-    # 团音 g/k/h + i/v -> j/q/x
-    - xform/^g([iv])/J$1/
-    - xform/^k([iv])/Q$1/
-    - xform/^h([iv])/X$1/
-    # 韵母处理
-    - xform/iai(\d);/L$1;/
-    - xform/iu(\d);/Q$1;/
-    - xform/[uv]an(\d);/R$1;/
-    - xform/[uv]e(\d);/T$1;/
-    - xform/ing(\d);/Y$1;/
-    - xform/[uv]ai(\d);/Y$1;/
-    - xform/[uv]o(\d);/O$1;/
-    - xform/[uv]n(\d);/P$1;/
-    - xform/i?ong(\d);/S$1;/
-    - xform/[iu]ang(\d);/D$1;/
-    - xform/eng(\d);/G$1;/
-    - xform/ang(\d);/H$1;/
-    - xform/ian(\d);/M$1;/
-    - xform/iao(\d);/C$1;/
-    - xform/ie(\d);/X$1;/
-    - xform/[uv]i(\d);/V$1;/
-    - xform/in(\d);/N$1;/
-    - xform/[iu]a(\d);/W$1;/
-    - xform/([a-z]+)ao(\d);/$1K$2;/
-    - xform/([a-z]+)ai(\d);/$1L$2;/
-    - xform/([a-z]+)ei(\d);/$1Z$2;/
-    - xform/([a-z]+)an(\d);/$1J$2;/
-    - xform/([a-z]+)en(\d);/$1F$2;/
-    - xform/([a-z]+)ou(\d);/$1B$2;/
-    # zh/ch/sh -> v/i/u
-    - xform/^zh/V/
-    - xform/^ch/I/
-    - xform/^sh/U/
-    - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
+    - derive/^ng;/eg;/ # ng -> eng
+    - derive/^([jqxy])v;/$1u;/ # jv -> ju
+    - derive/^([gkhzcs])v;/$1u;/ # zv -> zu
 
 flypy:
   __append:
@@ -93,6 +84,12 @@ flypy:
     - xform/ui$/V/
     - xform/in$/B/
     - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
+
+flypy_t9:
+  __append:
+    - derive/^ng$/eg/ # ng -> eng
+    - derive/^([jqxy])v$/$1u/ # jv -> ju
+    - derive/^([gkhzcs])v$/$1u/ # zv -> zu
 
 flypy_pro:
   __append:
@@ -246,68 +243,6 @@ l17_pro:
     - xform/v(\d);/X$1;/
     - xlit/QWTYSDFGHJLZXCBNM/qwtysdfghjlzxcbnm/
 
-l17_reverse:
-  __append:
-    - derive/^([jqxy])v(?=^|$|')/$1u/
-    - derive/'([jqxy])v(?=^|$|')/'$1u/
-    - derive/^([aoe].*)(?=^|$|')/q$1/
-    - derive/'([aoe].*)(?=^|$|')/'q$1/
-    - xform/^([aoe])(.*)(?=^|$|')/q$1$2/
-    - xform/'([aoe])(.*)(?=^|$|')/'q$1$2/
-    - xform/^c/f/
-    - xform/^s/m/
-    - xform/^z/w/
-    - xform/'c/'f/
-    - xform/'s/'m/
-    - xform/'z/'w/
-    - xform/^k/j/
-    - xform/^p/h/
-    - xform/^r/n/
-    - xform/'k/'j/
-    - xform/'p/'h/
-    - xform/'r/'n/
-    - xform/^mh/<s>/
-    - xform/^fh/<c>/
-    - xform/^wh/<z>/
-    - xform/'mh/'<s>/
-    - xform/'fh/'<c>/
-    - xform/'wh/'<z>/
-    - xform/([a-z>])uang(?=^|$|')/$1<q>/
-    - xform/([a-z>])iang(?=^|$|')/$1<c>/
-    - xform/([a-z>])iong(?=^|$|')/$1<b>/
-    - xform/([a-z>])ang(?=^|$|')/$1<z>/
-    - xform/([a-z>])eng(?=^|$|')/$1<y>/
-    - xform/([a-z>])ian(?=^|$|')/$1<q>/
-    - xform/([a-z>])iao(?=^|$|')/$1<z>/
-    - xform/([a-z>])ing(?=^|$|')/$1<y>/
-    - xform/([a-z>])ong(?=^|$|')/$1<t>/
-    - xform/([a-z>])uai(?=^|$|')/$1<x>/
-    - xform/([a-z>])uan(?=^|$|')/$1<x>/
-    - xform/([a-z>])ai(?=^|$|')/$1<l>/
-    - xform/([a-z>])an(?=^|$|')/$1<n>/
-    - xform/([a-z>])ao(?=^|$|')/$1<b>/
-    - xform/([a-z>])ei(?=^|$|')/$1<g>/
-    - xform/([a-z>])en(?=^|$|')/$1<s>/
-    - xform/([a-z>])er(?=^|$|')/$1<t>/
-    - xform/([a-z>])ua(?=^|$|')/$1<h>/
-    - xform/([a-z>])ie(?=^|$|')/$1<m>/
-    - xform/([a-z>])in(?=^|$|')/$1<s>/
-    - xform/([a-z>])iu(?=^|$|')/$1<f>/
-    - xform/([a-z>])ou(?=^|$|')/$1<f>/
-    - xform/([a-z>])ia(?=^|$|')/$1<h>/
-    - xform/([a-z>])[uv]e(?=^|$|')/$1<l>/
-    - xform/([a-z>])ui(?=^|$|')/$1<c>/
-    - xform/([a-z>])un(?=^|$|')/$1<g>/
-    - xform/([a-z>])uo(?=^|$|')/$1<m>/
-    - xform/([a-z>])a(?=^|$|')/$1<h>/
-    - xform/([a-z>])e(?=^|$|')/$1<w>/
-    - xform/([a-z>])i(?=^|$|')/$1<j>/
-    - xform/([a-z>])o(?=^|$|')/$1<x>/
-    - xform/([a-z>])u(?=^|$|')/$1<d>/
-    - xform/([a-z>])v(?=^|$|')/$1<x>/
-    - xform/'|<|>//
-    - xlit/HSPZN/hslzy/
-
 english:
   __append:
     - xform/[^a-zA-Z]+// # 移除所有无效编码字符
@@ -316,81 +251,35 @@ english:
     - derive/^./\U$0/
     - derive/^([a-z]{2})/\U$1/
 
-fuzzy:
-  n_l:
-    __append:
-      - derive/^l/n/
-      - derive/^n/l/
-
-  r_y:
-    __append:
-      - derive/^y/r/
-      - derive/^r/y/
-
-  h_f:
-    __append:
-      - derive/^h/f/
-      - derive/^f/h/
-
-  r_l:
-    __append:
-      - derive/^r/l/
-      - derive/^l/r/
-
-  k_g:
-    __append:
-      - derive/^k/g/
-      - derive/^g/k/
-
-  en_eng:
-    __append:
-      - derive/eng(.*)$/en$1/
-      - derive/en([^g].*)?$/eng$1/
-
-  in_ing:
-    __append:
-      - derive/ing(.*)$/in$1/
-      - derive/in([^g].*)?$/ing$1/
-
-  z_zh:
-    __append:
-      - derive/^zh/z/
-      - derive/^z([^h]*)/zh$1/
-
-  c_ch:
-    __append:
-      - derive/^ch/c/
-      - derive/^c([^h]*)/ch$1/
-
-  s_sh:
-    __append:
-      - derive/^sh/s/
-      - derive/^s([^h]*)/sh$1/
-
 18keys:
   __append:
-    - derive/([a-z]+);/\U$1;/
+    - derive/([a-z]+)(;)?/\U$1$2/
     - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwwrryuiipassffhjjlzxxvbbm/
 
 14keys:
   __append:
-    - derive/([a-z]+);/\U$1;/
+    - derive/([a-z]+)(;)?/\U$1$2/
     - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qqeettuuooaaddggjjlzzccbbm/
 
-aux:
+9keys:
+  __append:
+    - derive/([a-z]+)(;)?/\U$1$2/
+    - xlit/ABCDEFGHIJKLMNOPQRSTUVWXYZ/22233344455566677778889999/
+
+aux_direct:
+  __append:
+    - derive/^([a-z]+);.*$/$1/ # 产 ij;wi,lp -> ij
+    - derive/^([a-z]+);([a-z]).*$/$1$2/ # 产 ij;wi,lp -> ijw
+    - derive/^([a-z]+);([a-z])([a-z]).*$/$1$2$3/ # 产 ij;wi,lp -> ijwi
+    - derive/^([a-z]+);[^,]*,([a-z]).*$/$1$2/ # 产 ij;wi,lp -> ijl
+    - derive/^([a-z]+);[^,]*,([a-z])([a-z]).*$/$1$2$3/ # 产 ij;wi,lp -> ijlp
+    - erase/.*;.*/ # 移除所有带分号的编码
+
+aux_indirect:
   __append:
     - derive/^([a-z]+);.*$/$1/ # 产 ij;wi,lp -> ij
     - derive/^([a-z]+);([a-z]).*$/$1\u$2/ # 产 ij;wi,lp -> ijW
     - derive/^([a-z]+);([a-z])([a-z]).*$/$1\u$2\u$3/ # 产 ij;wi,lp -> ijWI
     - derive/^([a-z]+);[^,]*,([a-z]).*$/$1\u$2/ # 产 ij;wi,lp -> ijL
     - derive/^([a-z]+);[^,]*,([a-z])([a-z]).*$/$1\u$2\u$3/ # 产 ij;wi,lp -> ijLP
-    - erase/.*;.*/ # 移除所有带分号的编码
-
-t9:
-  __append:
-    - derive/^ng$/eng/
-    - derive/^([nl])ve$/$1ue/
-    - derive/^([jqxy])v/$1u/
-    - derive/^(.*)$/\U$1/
-    - xlit/ABCDEFGHIJKLMNOPQRSTUVWXYZ/22233344455566677778889999/
     - erase/.*;.*/ # 移除所有带分号的编码

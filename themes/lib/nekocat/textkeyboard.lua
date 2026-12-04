@@ -14,6 +14,7 @@ local tk = {
   wanxiang_flypy_26keys = safe_require("nekocat.layouts.35keys_nonum_hint_flypy"),
   wanxiang_flypy_18keys = safe_require("nekocat.layouts.37keys_hint_flypy"),
   wanxiang_flypy_14keys = safe_require("nekocat.layouts.35keys_hint_flypy"),
+  wanxiang_flypy_9keys  = safe_require("nekocat.layouts.17keys_flypy"),
   wanxiang_tiger        = safe_require("nekocat.layouts.47keys_hint_tiger"),
   wanxiang_l17keys      = safe_require("nekocat.layouts.36keys_hint"),
   wanxiang_t9           = safe_require("nekocat.layouts.17keys"),

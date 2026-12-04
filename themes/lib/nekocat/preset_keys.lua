@@ -87,6 +87,7 @@ local pk = {
   Schemaflypy        = { label = "\u{F842}", command = "set_schema", option = "wanxiang_flypy" },        -- 万象小鹤
   Schemaflypy18keys  = { label = "\u{F844}", command = "set_schema", option = "wanxiang_flypy_18keys" }, -- 万象小鹤 18 键
   Schemaflypy14keys  = { label = "\u{F846}", command = "set_schema", option = "wanxiang_flypy_14keys" }, -- 万象小鹤 14 键
+  Schemaflypy9keys   = { label = "\u{F849}", command = "set_schema", option = "wanxiang_flypy_9keys" },  -- 万象小鹤 9 键
   Schemal17keys      = { label = "\u{F845}", command = "set_schema", option = "wanxiang_l17keys" },      -- 万象乱序 17
   Schemayoemin       = { label = "\u{F847}", command = "set_schema", option = "wanxiang_yoemin" },       -- 鸢鸣万象
   Schemalssp         = { label = "\u{F847}", command = "set_schema", option = "triple_pinyin_lssp" },    -- 李氏三拼

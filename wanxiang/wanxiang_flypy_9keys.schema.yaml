@@ -1,0 +1,63 @@
+# @format
+
+# Rime schema
+# encoding: utf-8
+
+schema:
+  schema_id: wanxiang_flypy_9keys
+  name: T9·万象小鹤
+  version: "LTS"
+  author: amzxyz & Carlson24
+  description: 小鹤音形+万象拼音Pro
+  dependencies:
+    - wanxiang_english
+
+__include: shared_config.yaml:/shared_config
+
+engine:
+  __include: shared_config.yaml:/engine
+  __patch:
+    filters/5+:
+      - rewriter@flypy_t9
+
+flypy_t9:
+  __include: shared_config.yaml:/flypy
+  __patch:
+    key_xlit: "abcdefghijklmnopqrstuvwxyz>22233344455566677778889999"
+
+ids_reverse:
+  __include: shared_config.yaml:/ids_reverse
+  __patch:
+    algebra: # 输入编码：Rime 拼写代数规则；留空 = 全拼。
+      __patch:
+        - "algebra:/flypy"
+        - "algebra:/9keys"
+
+speller:
+  # auto_select: true # 自动上屏
+  # auto_select_pattern: ^@(\w|@)+|^\w{3}\w+ # 自动上屏规则
+  alphabet: 1234567890zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA/@`\
+  initials: 1234567890zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA/@\
+  delimiter: " '"
+  visual_delimiter: " "
+  algebra:
+    __patch:
+      - "algebra:/flypy_t9"
+      - "algebra:/9keys"
+
+translator:
+  dictionary: wanxiang.flypy.t9.zian
+  prism: wanxiang_flypy_9keys # 多方案唯一标识
+  enable_completion: true # 开启编码补全
+  enable_user_dict: true # 启用用户词典
+  user_dict: user_flypy # 用户词典的文件名称
+  disable_user_dict_for_patterns:
+    - "^[a-z]{1,4}$" # 四码以内不调频
+  contextual_suggestions: false # 不好用，还严重影响性能
+  max_sentences: 1 # 越多性能越差
+  max_homophones: 8
+  enable_correction: false # 关闭输入纠错
+  initial_quality: 4
+  spelling_hints: 48
+  always_show_comments: false
+  comment_format:

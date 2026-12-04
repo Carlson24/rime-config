@@ -23,6 +23,13 @@ engine:
 flypy:
   __include: shared_config.yaml:/flypy
 
+ids_reverse:
+  __include: shared_config.yaml:/ids_reverse
+  __patch:
+    algebra: # 输入编码：Rime 拼写代数规则；留空 = 全拼。
+      __patch:
+        - "algebra:/flypy"
+
 speller:
   # auto_select: true # 自动上屏
   # auto_select_pattern: ^@(\w|@)+|^\w{3}\w+ # 自动上屏规则
@@ -33,7 +40,7 @@ speller:
   algebra:
     __patch:
       - "algebra:/flypy_pro"
-      - "algebra:/aux"
+      - "algebra:/aux_indirect"
 
 translator:
   dictionary: wanxiang.flypy.zian

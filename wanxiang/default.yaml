@@ -10,6 +10,7 @@ schema_list:
   - schema: wanxiang_flypy
   - schema: wanxiang_flypy_18keys
   - schema: wanxiang_flypy_14keys
+  - schema: wanxiang_flypy_9keys
   - schema: wanxiang_english
 
 menu:

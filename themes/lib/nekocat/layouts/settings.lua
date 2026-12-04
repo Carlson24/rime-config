@@ -48,7 +48,7 @@ local keyboard = keyboard {
         key(merge(settings, key { click = "Keyboard7columns", hint = { { text = "小鹤7列" } } })),
         key(merge(settings, key { click = "Schemaflypy18keys", hint = { { text = "小鹤18键" } } })),
         key(merge(settings, key { click = "Schemaflypy14keys", hint = { { text = "小鹤14键" } } })),
-        key(merge(settings, key { click = "SchemaEnglish", hint = { { text = "English" } } })),
+        key(merge(settings, key { click = "Schemaflypy9keys", hint = { { text = "小鹤9键" } } })),
         key { spacer = true, width = 0.1 }
       }
     }

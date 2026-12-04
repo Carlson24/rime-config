@@ -25,6 +25,14 @@ flypy_18:
   __patch:
     key_xlit: "qwertyuiopasdfghjklzxcvbnm>qwwrryuiipassffhjjlzxxvbbm"
 
+ids_reverse:
+  __include: shared_config.yaml:/ids_reverse
+  __patch:
+    algebra: # 输入编码：Rime 拼写代数规则；留空 = 全拼。
+      __patch:
+        - "algebra:/flypy"
+        - "algebra:/18keys"
+
 speller:
   # auto_select: true
   # auto_select_pattern: ^@(\w|@)+|^\w{3}\w+
@@ -34,10 +42,9 @@ speller:
   visual_delimiter: " "
   algebra:
     __patch:
-      - "algebra:/fuzzy/in_ing"
       - "algebra:/flypy_pro"
       - "algebra:/18keys"
-      - "algebra:/aux"
+      - "algebra:/aux_indirect"
 
 translator:
   dictionary: wanxiang.flypy.zian

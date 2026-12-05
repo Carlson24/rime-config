@@ -27,8 +27,8 @@ engine:
     - lua_processor@*wanxiang.super_processor
     - lua_processor@*input_tips
     - ascii_composer
+    - calculator_processor
     - recognizer
-    - digit_catcher # calculator 数字拦截，需要放在 recognizer 之后
     - key_binder
     - lua_processor@*moran_pin*pin_processor
     - speller
@@ -37,6 +37,7 @@ engine:
     - navigator
     - express_editor
   segmentors:
+    - calculator_segmentor
     - ascii_segmentor
     - ids_reverse_segmentor
     - matcher
@@ -88,6 +89,14 @@ ids_reverse:
   hybrid_prefix: "O"
   hybrid_tag: ids_reverse_hybrid
   hybrid_tips: "〔汉字部件检字〕"
+
+calculator:
+  prefix: V # 前缀，默认 V；设为空字符串可关闭前缀模式
+  tag: calculator # 段标签，默认 calculator
+  tips: 计算器 # preedit 提示与候选 comment，默认 计算器
+  timeout: 5 # 随处算超时，单位秒，默认 5；0 表示不超时
+  is_t9_mode: false # 为 true 时关闭随处算，数字继续作为编码
+  anywhere: true # 是否启用随处算，默认 true
 
 shared_config:
   switches:
@@ -156,7 +165,6 @@ shared_config:
       unicode: "^U[a-fA-F0-9]+"
       number: "^S[0-9\\.]+"
       date: "^N[0-9]+"
-      calculator: "^(V.*|[0-9]+[\\+\\-\\*].*|[\\+\\-\\*].*)$"
       email: "^[A-Za-z][-_.0-9A-Za-z]*@.*$"
       url: "^(www[.]|https?:|ftp[.:]|mailto:|file:).*$"
 
@@ -196,11 +204,6 @@ shared_config:
       prompt: "〔加词〕"
       tip_prefix: ""
       freestyle: false
-
-  calculator:
-    prefix: "V"
-    tag: calculator
-    tips: "计算器"
 
   wanxiang_english:
     dictionary: wanxiang_english

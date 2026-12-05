@@ -33,6 +33,9 @@ ids_reverse:
         - "algebra:/flypy"
         - "algebra:/14keys"
 
+calculator:
+  __include: shared_config.yaml:/calculator
+
 speller:
   # auto_select: true # 自动上屏
   # auto_select_pattern: ^@(\w|@)+|^\w{3}\w+ # 自动上屏规则

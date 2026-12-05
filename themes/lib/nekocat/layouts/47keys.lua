@@ -8,6 +8,7 @@ local keyboard = keyboard {
   ascii_mode = false,
   label_transform = "NONE",
   lock = false,
+  key_symbol_offset_y = 3,
   rows = {
     safe_require("nekocat.layouts._number_row").number_row(),
     row {

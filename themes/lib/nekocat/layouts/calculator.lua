@@ -13,8 +13,8 @@ local keyboard = keyboard {
     row {
       keys = {
         key { spacer = true, width = 0.02 },
-        key { label = { { text = "avg" } }, click = "Avg", label_symbol = { { text = "var" } }, long_click = "Var" },
-        key { label = { { text = "asum" } }, click = "Arithsum", label_symbol = { { text = "gsum" } }, long_click = "Geosum" },
+        key { label = { { text = "avg" } }, click = "Avg", label_symbol = { { text = "ncdf" } }, long_click = "Ncdf" },
+        key { label = { { text = "sum" } }, click = "Sum", label_symbol = { { text = "mul" } }, long_click = "Mul" },
         key { label = { { text = "sin" } }, click = "Sin", label_symbol = { { text = "asin" } }, long_click = "Asin" },
         key { label = { { text = "cos" } }, click = "Cos", label_symbol = { { text = "acos" } }, long_click = "Acos" },
         key { label = { { text = "tan" } }, click = "Tan", label_symbol = { { text = "atan" } }, popup = { "Atan", "Atan2" } },
@@ -25,11 +25,11 @@ local keyboard = keyboard {
     row {
       keys = {
         key { spacer = true, width = 0.02 },
-        key { label = { { text = "log" } }, click = "Log", label_symbol = { { text = "ldexp" } }, long_click = "Ldexp" },
-        key { label = { { text = "ln" } }, click = "Loge", label_symbol = { { text = "exp" } }, long_click = "Exp" },
-        key { label = { { text = "sqrt" } }, click = "Sqrt", label_symbol = { { text = "nroot" } }, long_click = "Nroot" },
-        key { label = { { text = "base" } }, click = "Base", label_symbol = { { text = "unit" } }, long_click = "Unit" },
-        key { click = "^", label_symbol = { { text = "fact" } }, long_click = "Fact", key_text_offset_y = 7 },
+        key { label = { { text = "log" } }, click = "Log", label_symbol = { { text = "logn" } }, long_click = "Logn" },
+        key { label = { { text = "exp" } }, click = "Exp", label_symbol = { { text = "expm1" } }, long_click = "Expm1" },
+        key { label = { { text = "sqrt" } }, click = "Sqrt", label_symbol = { { text = "hypot" } }, long_click = "Hypot" },
+        key { label = { { text = "erf" } }, click = "Erf", label_symbol = { { text = "erfc" } }, long_click = "Erfc" },
+        key { click = "^", label_symbol = { { text = "pow" } }, long_click = "Pow", key_text_offset_y = 7 },
         key { click = "/", label_symbol = { { text = "mod" } }, long_click = "Mod" },
         key { spacer = true, width = 0.02 }
       }
@@ -49,8 +49,8 @@ local keyboard = keyboard {
     row {
       keys = {
         key { spacer = true, width = 0.02 },
-        key { click = "Left", label_symbol = { { text = "deg" } }, long_click = "Deg" },
-        key { click = "Right", label_symbol = { { text = "rad" } }, long_click = "Rad" },
+        key { click = "Left", label_symbol = { { text = "d2r" } }, long_click = "D2R" },
+        key { click = "Right", label_symbol = { { text = "r2d" } }, long_click = "R2D" },
         key { click = "4" },
         key(merge(S.kp5, key { click = "5" })),
         key { click = "6" },
@@ -61,8 +61,8 @@ local keyboard = keyboard {
     row {
       keys = {
         key { spacer = true, width = 0.02 },
-        key { click = "=", label_symbol = { { text = "rand" } }, long_click = "Rand" },
-        key { ascii_label = { { text = "π" } }, label = { { text = "π" } }, click = "pi", long_click = "e" },
+        key { click = "=", label_symbol = { { text = "<<>>" } }, popup = { "Shl", "Shr" } },
+        key { label = { { text = "π" } }, click = "pi", label_symbol = { { text = "e" } }, long_click = "exp(1)" },
         key { click = "1" },
         key { click = "2" },
         key { click = "3" },

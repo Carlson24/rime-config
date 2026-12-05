@@ -46,6 +46,9 @@ speller:
       - "algebra:/18keys"
       - "algebra:/aux_indirect"
 
+calculator:
+  __include: shared_config.yaml:/calculator
+
 translator:
   dictionary: wanxiang.flypy.zian
   prism: wanxiang_flypy_18keys

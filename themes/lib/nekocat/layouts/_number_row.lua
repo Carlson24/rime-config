@@ -4,7 +4,8 @@
 
 ---@type KeyColorStyles
 local S = safe_require("nekocat.colors._key_colors")
-local symoffset = safe_require("nekocat.font_offset").num_key_symbol_offset_x
+local symoffsetx = safe_require("nekocat.font_offset").num_key_symbol_offset_x
+local symoffsety = safe_require("nekocat.font_offset").num_key_symbol_offset_y
 local hintoffset = safe_require("nekocat.font_offset").num_key_hint_offset_y
 
 local NUMS = {
@@ -21,7 +22,8 @@ local function num_key(digit, symbol, down)
     swipe_up = symbol,
     hint = { { text = "ic@numeric-" .. digit .. "-circle-outline", align = "right" } },
     swipe_down = down,
-    key_symbol_offset_x = symoffset,
+    key_symbol_offset_x = symoffsetx,
+    key_symbol_offset_y = symoffsety,
     key_hint_offset_y = hintoffset
   }))
 end

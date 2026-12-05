@@ -18,3 +18,9 @@ dist/*
 **/dicts_zian/*.dict.yaml
 **/lua/clib/lua-utf8
 themes/backgrounds
+dicts-base
+dicts-tone
+dicts-zian-base
+dicts-zian-tone
+dicts-flypy
+dicts-zian-flypy

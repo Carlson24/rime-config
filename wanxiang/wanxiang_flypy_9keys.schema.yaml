@@ -47,7 +47,8 @@ speller:
   visual_delimiter: " "
   algebra:
     __patch:
-      - "algebra:/flypy_t9"
+      - "algebra:/flypy_fuzzy/in_ing"
+      - "algebra:/flypy_derive"
       - "algebra:/9keys"
 
 translator:

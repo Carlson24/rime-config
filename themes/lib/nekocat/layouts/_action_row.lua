@@ -1,25 +1,23 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- 共享底部操作行，5 个基础键盘布局共用
 
----@type KeyColorStyles
-local S = safe_require("nekocat.colors._key_colors")
-local func_key_text_size = safe_require("nekocat.font_offset").func_key_text_size
-local func_key_hint_offset_y = safe_require("nekocat.font_offset").func_key_hint_offset_y
+local K = safe_require("nekocat.layouts._factory")
+local F = safe_require("nekocat.style.font_offset")
 
 ---@param opts { mode_switch: boolean? }
 ---@return { action: KeyboardRow }
 return function(opts)
   local action = row {
     keys = {
-      key(merge(S.num, key {
+      K.key("num", {
         click = "KeyboardNumber",
         label_symbol = { { text = "ic@calculator-variant" } },
         popup = { "Calculator", "LiquidEmoji", "ThemeReload", "Deploy" },
         has_menu = "Tab",
-        width = 0.15,
-        key_text_size = func_key_text_size
-      })),
-      key(merge(S.switch, key {
+        width = F.width.wide_func,
+        key_text_size = F.func_key_text_size
+      }),
+      K.key("switch", {
         click = "/",
         label_symbol = { { text = "'", scale = 1.5 } },
         long_click = "/",
@@ -27,61 +25,54 @@ return function(opts)
         hint = { { text = "ic@lightbulb-outline" } },
         swipe_down = "HintSwitch",
         has_menu = "Semicolon",
-        key_hint_offset_y = func_key_hint_offset_y,
-        width = 0.11
-      })),
-      key(merge(S.comma, key {
+        key_hint_offset_y = F.offset.func_hint_y,
+        width = F.width.narrow_func
+      }),
+      K.key("comma", {
         label = { { text = "，" } },
         click = ",",
         long_click = "[",
         swipe_up = "[",
         hint = { { text = "ic@palette-swatch-outline" } },
         swipe_down = "ThemeList",
-        width = 0.1,
-        key_text_size = func_key_text_size,
-        key_text_offset_y = -2,
-        key_hint_offset_y = func_key_hint_offset_y
-      })),
-      key(merge(S.space, key {
-        label = { { text = "schema_name" } },
-        click = "Space",
-        long_click = "VoiceAssist",
-        hint = { { text = "◕ ‿ ◕" } },
-        swipe_down = "LiquidEmoji",
-        key_text_size = 15,
-        key_text_offset_y = 1,
-        key_hint_offset_y = func_key_hint_offset_y
-      })),
-      key(merge(S.period, key {
+        width = F.width.action_key,
+        key_text_size = F.func_key_text_size,
+        key_text_offset_y = F.offset.comma_text_y,
+        key_hint_offset_y = F.offset.func_hint_y
+      }),
+      K.space {
+        key_hint_offset_y = F.offset.func_hint_y
+      },
+      K.key("period", {
         label = { { text = "。" } },
         click = ".",
         long_click = "]",
         swipe_up = "]",
         hint = { { text = "ic@list-box-outline" } },
         swipe_down = "SchemeList",
-        width = 0.1,
-        key_text_size = func_key_text_size,
-        key_text_offset_y = -1,
-        key_hint_offset_y = func_key_hint_offset_y
-      })),
-      key(merge(S.switch, key {
+        width = F.width.action_key,
+        key_text_size = F.func_key_text_size,
+        key_text_offset_y = F.offset.period_text_y,
+        key_hint_offset_y = F.offset.func_hint_y
+      }),
+      K.key("switch", {
         click = opts.mode_switch and "ModeSwitch" or "Keyboard45Eng",
         label_symbol = { { text = "ic@keyboard-settings-outline" } },
         long_click = "KeyboardList",
         hint = { { text = "ic@web" } },
         swipe_down = "IMESwitch",
         has_menu = "Escape",
-        width = 0.11,
-        key_text_offset_y = 1,
-        key_hint_offset_y = func_key_hint_offset_y
-      })),
-      key(merge(S.enter, key {
+        width = F.width.narrow_func,
+        key_text_offset_y = F.offset.switch_text_y,
+        key_hint_offset_y = F.offset.func_hint_y
+      }),
+      K.key("enter", {
         label = { { text = "enter_labels" } },
         click = "Enter",
         long_click = "ColorList",
-        width = 0.15,
-        key_text_size = func_key_text_size
-      }))
+        width = F.width.wide_func,
+        key_text_size = F.func_key_text_size
+      })
     }
   }
 

@@ -33,11 +33,16 @@ description: LyraIME/Trime 键盘主题 Lua DSL 的中文参考与检查清单�
 ```text
 themes/
 ├── *.lua                # 主题根文件（如 NekoCatppuccin.lua）
-├── lib/                 # 可递归搜索的 Lua 模块（safe_require("nekocat.xxx")）
+├── lib/nekocat/         # 可递归搜索的 Lua 模块
+│   ├── colors/          # 调色板、配色方案、逐键配色
+│   ├── layouts/         # base / hint / special / lssp
+│   ├── presets/         # preset_keys / preset_keyboards
+│   ├── style/           # general / font_offset
+│   └── ui/              # 候选窗、预编辑、工具栏、液态键盘
 ├── fonts/               # 自定义字体
 ├── backgrounds/         # 背景图片
-├── build/               # 缓存 JSON 输出
-└── doc/theme-dsl.lua    # 权威 DSL 文档（本技能引用）
+├── doc/theme-dsl.lua    # 权威 DSL 文档（本技能引用）
+└── README.md            # 目录与使用说明
 ```
 
 ## 全局 DSL 函数速查
@@ -62,6 +67,61 @@ themes/
 | `merge(a, b)`         | 深度合并两表；同键均表则递归合并，否则 b 覆盖 a                          |
 | `insert(t, pos, val)` | 数组表指定位置插入（1-索引），返回新表                                   |
 | `safe_require(name)`  | 沙箱模块加载（等价 require，搜索 lib/ 及其子目录 `?.lua`、`?/init.lua`） |
+
+## 共享构造器与度量
+
+新布局优先使用以下模块，避免重复书写公共字段。
+
+### `lib/nekocat/layouts/_factory.lua`
+
+```lua
+local K = safe_require("nekocat.layouts._factory")
+local F = safe_require("nekocat.style.font_offset")
+
+local keyboard = K.keyboard {
+  name = "我的布局",
+  rows = {
+    row { keys = {
+      K.key("q", { click = "q", label = "Q" }),
+      K.shift { width = F.width.wide_func },
+      K.backspace {}
+    } }
+  }
+}
+```
+
+| 构造器              | 用途                                       |
+| ------------------- | ------------------------------------------ |
+| `K.keyboard(t)`     | 声明键盘并填充作者、ascii_mode 等公共字段  |
+| `K.extend(base, t)` | 基于已有键盘派生变体，用于 hint/动态布局   |
+| `K.key(id, opts)`   | 逐键配色 + 局部字段覆盖                    |
+| `K.shift(opts)`     | Shift / CapsLock 键                        |
+| `K.backspace(opts)` | BackSpace 键                               |
+| `K.space(opts)`     | 空格键                                     |
+| `K.text(label, click, opts)` | 纯文字标签键                      |
+| `K.spacer(width)`   | 空白占位键                                 |
+| `K.simple_hint(text)`       | 蓝色简单助记             |
+| `K.hint_builder(offset)`    | 复杂助记构造函数         |
+
+### `lib/nekocat/style/font_offset.lua`
+
+所有按键度量集中在此文件，布局中不要写数字字面量。
+
+```lua
+local F = safe_require("nekocat.style.font_offset")
+
+F.offset.space_text_y   -- 空格/模式键文字偏移
+F.offset.func_hint_y    -- 功能键提示偏移
+F.width.wide_func       -- 宽功能键宽度
+F.size.settings         -- 设置页字号
+F.height.number_row     -- 数字行高度
+```
+
+- `F.offset`：所有 `key_{text,symbol,hint}_offset_{x,y}` 的语义常量
+- `F.width`：按键/占位/侧栏宽度
+- `F.size`：布局专用字号
+- `F.height`：行高
+- `F.auxhint` / `F.auxhint_7` / `F.lsspdynamic`：预组合的按键片段
 
 ## 根主题 Theme
 
@@ -105,7 +165,7 @@ return theme {
 
 ## 按键独立配色生成器（lib/nekocat/colors/\_key_colors.lua）
 
-为 63 个按键生成逐键配色引用，四级回退链：
+为全部按键生成逐键配色引用，四级回退链：
 `{key_id}_{field} → {row_group}_{field} → {func}_{field} → {field}`
 
 > **前置条件（必须同时满足）**：若配色方案使用了逐键配色键值（`{key_id}_{field}`，
@@ -132,7 +192,7 @@ return theme {
 
 模块导出（返回 `M`，位于 `lib/nekocat/colors/_key_colors.lua`）：
 
-- `M` —— 预建样式表，直接包含 63 个 `key()` 片段，无需 scheme_colors 即可用：
+- `M` —— 预建样式表，直接包含全部 `key()` 片段，无需 scheme_colors 即可用：
 
   ```lua
   local S = safe_require("nekocat.colors._key_colors")

@@ -1,11 +1,4 @@
 wx	万象
-ea	饿啊
-ee	饿饿
-eeee	饿饿
-lkyy	灵韵
-fupm	浮生缥缈
-hxix	鹤衔春雪
-qyut	缺月疏桐
 lssp	李氏三拼
 lssp	李氏拼%3
 ymwx	鸢鸣万象
@@ -22,8 +15,6 @@ ix	晨曦
 lty	洛天依
 jj	椒椒
 jj	椒椒JMJ
-aayr	阿渊
-aahc	阿豪
 mcmc	猫猫
 mcmc	iSilen
 ly	泠鸢

@@ -10,30 +10,30 @@ local theme = theme {
   version = "5.6",
   author = "Carlson24(鹤衔春雪)",
 
-  style = merge(safe_require("nekocat.generalstyle"), style {
+  style = merge(safe_require("nekocat.style.general"), style {
     keyboard_height = 255,     -- [int] 竖屏键盘高度 (px)
     keyboard_height_land = 150 -- [int] 横屏键盘高度 (px)
   }),
 
   fallback_colors = safe_require("nekocat.colors._key_colors").fallback_colors,
 
-  preset_color_schemes = safe_require("nekocat.color_schemes"),
+  preset_color_schemes = safe_require("nekocat.colors.schemes"),
 
-  preedit = safe_require("nekocat.preedit"),
+  preedit = safe_require("nekocat.ui.preedit"),
 
-  sync_input = safe_require("nekocat.sync_input"),
+  sync_input = safe_require("nekocat.ui.sync_input"),
 
-  window = safe_require("nekocat.candidates_windows"),
+  window = safe_require("nekocat.ui.candidates_windows"),
 
-  candidates_tool = safe_require("nekocat.candidates_tool"),
+  candidates_tool = safe_require("nekocat.ui.candidates_tool"),
 
-  tool_bar = safe_require("nekocat.toolbar"),
+  tool_bar = safe_require("nekocat.ui.toolbar"),
 
-  preset_keys = safe_require("nekocat.preset_keys"),
+  preset_keys = safe_require("nekocat.presets.keys"),
 
-  preset_keyboards = safe_require("nekocat.textkeyboard"),
+  preset_keyboards = safe_require("nekocat.presets.keyboards"),
 
-  liquid_keyboard = safe_require("nekocat.liquid_keyboard")
+  liquid_keyboard = safe_require("nekocat.ui.liquid_keyboard")
 }
 
 return theme

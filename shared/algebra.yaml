@@ -38,17 +38,11 @@ zrm:
     - xform/in$/N/
     - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
 
-zrm_t9:
+zrm_derive:
   __append:
-    - derive/^ng$/eg/ # ng -> eng
-    - derive/^([jqxy])v$/$1u/ # jv -> ju
-    - derive/^([gkhzcs])v$/$1u/ # zv -> zu
-
-zrm_pro:
-  __append:
-    - derive/^ng;/eg;/ # ng -> eng
-    - derive/^([jqxy])v;/$1u;/ # jv -> ju
-    - derive/^([gkhzcs])v;/$1u;/ # zv -> zu
+    - derive/^ng(;)?/eg$1/ # ng -> eng
+    - derive/^([jqxy])v(;)?/$1u$2/ # jv -> ju
+    - derive/^([gkhzcs])v(;)?/$1u$2/ # zv -> zu
 
 flypy:
   __append:
@@ -85,17 +79,21 @@ flypy:
     - xform/in$/B/
     - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
 
-flypy_t9:
+flypy_derive:
   __append:
-    - derive/^ng$/eg/ # ng -> eng
-    - derive/^([jqxy])v$/$1u/ # jv -> ju
-    - derive/^([gkhzcs])v$/$1u/ # zv -> zu
+    - derive/^ng(;)?/eg$1/ # ng -> eng
+    - derive/^([jqxy])v(;)?/$1u$2/ # jv -> ju
+    - derive/^([gkhzcs])v(;)?/$1u$2/ # zv -> zu
 
-flypy_pro:
-  __append:
-    - derive/^ng;/eg;/ # ng -> eng
-    - derive/^([jqxy])v;/$1u;/ # jv -> ju
-    - derive/^([gkhzcs])v;/$1u;/ # zv -> zu
+flypy_fuzzy:
+  n_l:
+    __append:
+      - derive/^l/n/
+      - derive/^n/l/
+  in_ing:
+    __append:
+      - derive/^([aoebpmdtnljqxy])k(;)?/$1b$2/
+      - derive/^([aoebpmdtnljqxy])b(;)?/$1k$2/
 
 lssp_pro:
   __append:

@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- 按键独立配色生成器
 --
--- 为 63 个按键生成配色引用，读取 SchemeColors 表中的独立配色键名。
+-- 为全部按键生成配色引用，读取 SchemeColors 表中的独立配色键名。
 -- 四级回退链：{key_id}_{field} → {row_group}_{field} → {func}_{field} → {field}
 --   - qwertyuiop          → top_row
 --   - asdfghjkl           → home_row
@@ -10,7 +10,7 @@
 --   - shift/enter/…       → func
 --   - func/space/行分组   → 直接回退全局
 --
--- 模块返回一个预计算的样式表，直接包含 63 个 key() 片段。
+-- 模块返回一个预计算的样式表，直接包含全部 key() 片段。
 -- 所有颜色字段引用行分组键名（如 "num_row_key_back_color"）或全局键名（如 "key_back_color"），
 -- 由主题引擎运行时解析。无需传入 scheme_colors 即可直接使用。
 --
@@ -33,94 +33,57 @@
 --   local override = S.make_letter_key_styles(my_scheme_colors)
 --   key(merge(override.a, { click = "a", label = "a" })),
 
-local FALLBACK_ROWS = {
-  q = "top_row",
-  w = "top_row",
-  e = "top_row",
-  r = "top_row",
-  t = "top_row",
-  y = "top_row",
-  u = "top_row",
-  i = "top_row",
-  o = "top_row",
-  p = "top_row",
-  a = "home_row",
-  s = "home_row",
-  d = "home_row",
-  f = "home_row",
-  g = "home_row",
-  h = "home_row",
-  j = "home_row",
-  k = "home_row",
-  l = "home_row",
-  z = "bottom_row",
-  x = "bottom_row",
-  c = "bottom_row",
-  v = "bottom_row",
-  b = "bottom_row",
-  n = "bottom_row",
-  m = "bottom_row",
-  num0 = "num_row",
-  num1 = "num_row",
-  num2 = "num_row",
-  num3 = "num_row",
-  num4 = "num_row",
-  num5 = "num_row",
-  num6 = "num_row",
-  num7 = "num_row",
-  num8 = "num_row",
-  num9 = "num_row",
-  kp0 = "mainkey",
-  kp1 = "mainkey",
-  kp2 = "mainkey",
-  kp3 = "mainkey",
-  kp4 = "mainkey",
-  kp5 = "mainkey",
-  kp6 = "mainkey",
-  kp7 = "mainkey",
-  kp8 = "mainkey",
-  kp9 = "mainkey",
-  shift = "func",
-  backspace = "func",
-  num = "func",
-  delete = "func",
-  comma = "func",
-  period = "func",
-  slash = "func",
-  semicolon = "func",
-  ctrl = "func",
-  alt = "func",
-  enter = "func",
-  switch = "func",
-  tab = "func",
-  capslock = "func",
-  escape = "func",
-  clear = "func",
-  up = "func",
-  down = "func",
-  left = "func",
-  right = "func",
-  lookup = "func",
+local ROW_GROUPS = {
+  top_row = {
+    "q", "w", "e", "r", "t", "y", "u", "i", "o", "p"
+  },
+  home_row = {
+    "a", "s", "d", "f", "g", "h", "j", "k", "l"
+  },
+  bottom_row = {
+    "z", "x", "c", "v", "b", "n", "m"
+  },
+  num_row = {
+    "num0", "num1", "num2", "num3", "num4",
+    "num5", "num6", "num7", "num8", "num9"
+  },
+  mainkey = {
+    "kp0", "kp1", "kp2", "kp3", "kp4",
+    "kp5", "kp6", "kp7", "kp8", "kp9"
+  },
+  func = {
+    "shift", "backspace", "num", "delete", "comma", "period", "slash", "semicolon",
+    "ctrl", "alt", "enter", "switch", "tab", "capslock", "escape", "clear",
+    "up", "down", "left", "right", "lookup"
+  }
+}
+
+-- 行分组自身也有回退目标
+local GROUP_ALIAS = {
   num_row = "func",
   top_row = "mainkey",
   home_row = "mainkey",
   bottom_row = "mainkey"
 }
 
-local KEY_IDS = {
-  "a", "b", "c", "d", "e", "f", "g", "h", "i", "j",
-  "k", "l", "m", "n", "o", "p", "q", "r", "s", "t",
-  "u", "v", "w", "x", "y", "z",
-  "num0", "num1", "num2", "num3", "num4",
-  "num5", "num6", "num7", "num8", "num9",
-  "kp0", "kp1", "kp2", "kp3", "kp4",
-  "kp5", "kp6", "kp7", "kp8", "kp9",
-  "func", "shift", "backspace", "num", "delete",
-  "comma", "period", "slash", "semicolon", "ctrl", "alt",
-  "enter", "space", "switch", "tab", "capslock", "escape",
-  "clear", "up", "down", "left", "right", "lookup",
-  "num_row", "top_row", "home_row", "bottom_row", "mainkey"
-}
+local FALLBACK_ROWS = {}
+for group, ids in pairs(ROW_GROUPS) do
+  for _, id in ipairs(ids) do
+    FALLBACK_ROWS[id] = group
+  end
+end
+for group, target in pairs(GROUP_ALIAS) do
+  FALLBACK_ROWS[group] = target
+end
+
+local KEY_IDS = {}
+for id in pairs(FALLBACK_ROWS) do
+  KEY_IDS[#KEY_IDS + 1] = id
+end
+for _, id in ipairs({ "func", "space", "mainkey" }) do
+  KEY_IDS[#KEY_IDS + 1] = id
+end
+table.sort(KEY_IDS)
 
 local COLOR_FIELDS = {
   "key_back_color",
@@ -132,20 +95,36 @@ local COLOR_FIELDS = {
   "hilited_key_symbol_color"
 }
 
---- 基于逐键配色名计算 63 个按键的预建样式表。
---- 每个字段引用 {key_id}_{field} 键名（如 "num0_key_back_color"），
---- 颜色值由 fallback_colors 在运行时逐级回退到实际色值。
---- 返回 { a = key{key_back_color="a_key_back_color", ...}, num0 = key{...}, ... }
-local function make_row_group_styles()
+---@class KeyColorModule : KeyColorStyles
+---@field [string] TextKey
+---@field make_letter_key_styles fun(scheme_colors: SchemeColors): KeyColorStyles
+---@field fallback_colors { [string]: string }
+---@field build_fallback_colors fun(): { [string]: string }
+
+--- 按给定解析函数生成全部按键的样式表。
+---@param resolve fun(key_id: string, field: string): string
+---@return KeyColorModule
+local function build_styles(resolve)
   local styles = {}
   for _, key_id in ipairs(KEY_IDS) do
     local fields = {}
     for _, field in ipairs(COLOR_FIELDS) do
-      fields[field] = key_id .. "_" .. field
+      fields[field] = resolve(key_id, field)
     end
     styles[key_id] = key(fields)
   end
   return styles
+end
+
+--- 基于逐键配色名计算全部按键的预建样式表。
+--- 每个字段引用 {key_id}_{field} 键名（如 "num0_key_back_color"），
+--- 颜色值由 fallback_colors 在运行时逐级回退到实际色值。
+--- 返回 { a = key{key_back_color="a_key_back_color", ...}, num0 = key{...}, ... }
+---@return KeyColorModule
+local function make_row_group_styles()
+  return build_styles(function(key_id, field)
+    return key_id .. "_" .. field
+  end)
 end
 
 --- 构建 fallback_colors 映射表：{key_id}_{field} → 回退键名
@@ -190,28 +169,19 @@ local M = make_row_group_styles()
 ---@param scheme_colors SchemeColors  # 配色方案的 colors 表
 ---@return KeyColorStyles             # 全部按键的配色引用
 local function make_letter_key_styles(scheme_colors)
-  local styles = {}
-
-  for _, key_id in ipairs(KEY_IDS) do
-    local fields = {}
-    for _, field in ipairs(COLOR_FIELDS) do
-      local specific = key_id .. "_" .. field
-      if scheme_colors[specific] then
-        fields[field] = specific
-      else
-        local row = FALLBACK_ROWS[key_id]
-        if row then
-          local row_specific = row .. "_" .. field
-          fields[field] = scheme_colors[row_specific] or field
-        else
-          fields[field] = field
-        end
-      end
+  return build_styles(function(key_id, field)
+    local specific = key_id .. "_" .. field
+    if scheme_colors[specific] then
+      return specific
     end
-    styles[key_id] = key(fields)
-  end
 
-  return styles
+    local row = FALLBACK_ROWS[key_id]
+    if row then
+      return scheme_colors[row .. "_" .. field] or field
+    end
+
+    return field
+  end)
 end
 
 M.make_letter_key_styles = make_letter_key_styles

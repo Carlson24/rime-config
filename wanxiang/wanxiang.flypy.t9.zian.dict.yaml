@@ -29,6 +29,7 @@ import_tables:
   - dicts/suzi.flypy # 各类简化字、民间俗字扩展包
   - dicts/yidu.flypy # 异读词库
   - dicts/moegirl.flypy # 萌娘百科
+  - dicts/user.flypy # 用户词库
 
   # 尖音拓展
   - dicts_zian/zi.flypy.zian # 基础字表
@@ -49,4 +50,5 @@ import_tables:
   - dicts_zian/suzi.flypy.zian # 各类简化字、民间俗字扩展包
   - dicts_zian/yidu.flypy.zian # 异读词库
   - dicts_zian/moegirl.flypy.zian # 萌娘百科
+  - dicts_zian/user.flypy.zian # 用户词库
 ...

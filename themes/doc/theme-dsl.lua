@@ -1113,7 +1113,6 @@
 
 --- 字体样式
 ---@class FontStyle
----@field font_list?               string[]              # 全局字体文件列表（有序回退，所有文本共用）
 ---@field key_size?                number                # 按键标签字号（默认 15）
 ---@field key_long_size?           number                # 长按键字号（默认 15）
 ---@field label_size?              number                # 副标签字号（默认 0）

@@ -56,7 +56,7 @@ punctuator:
   __patch: "user_symbols:/symbols"
 
 translator:
-  dictionary: wanxiang.flypy.zian
+  dictionary: wanflypy.zian
   prism: wanflypy_18keys
   enable_completion: true
   enable_user_dict: true # 启用用户词典

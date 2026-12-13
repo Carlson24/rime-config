@@ -5,10 +5,13 @@
 #
 
 ---
-name: wanxiang.flypy.zian
+name: wanflypy.zian
 version: "LTS"
 sort: by_weight # 字典初始排序，可選original或by_weight
 use_preset_vocabulary: false
+aux_file: "flypy_aux.txt"
+aux_separator: ";"
+aux_ignore_chars: "，。？！、：～·＆“”（）「」『』…"
 import_tables:
   # 万象词库
   - dicts/zi.flypy # 基础字表

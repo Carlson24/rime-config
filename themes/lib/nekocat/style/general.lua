@@ -63,13 +63,8 @@ local gs = style {
   -- background_folder = "backgrounds",     -- [string] 背景图存放子目录
   reset_ascii_mode_on_focus_change = false, -- [bool] 焦点变更时重置 ascii 模式
 
-  -- 字体/字号
+  -- 字号
   fonts = {
-    font_list = {
-      "LXGWZhenKaiSlabGB-Regular.ttf", "CarlsonFont.ttf",
-      "OpenMoji-color-colr0_svg.ttf", "SourceHanSansSC-Regular.otf",
-      "PlangothicP1-Regular.otf", "PlangothicP2-Regular.otf"
-    },
     candidate_size = 19,
     comment_size = 8,
     key_size = 19,

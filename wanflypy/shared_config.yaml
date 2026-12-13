@@ -22,7 +22,7 @@ flypy:
 
 engine:
   processors:
-    - user_predict_processor # 必须放在第一个
+    - user_predict_processor
     - ids_reverse_processor
     - lua_processor@*wanxiang.super_processor
     - lua_processor@*input_tips
@@ -62,16 +62,17 @@ engine:
     - lua_filter@*wanxiang.super_lookup
     - lua_filter@*wanxiang.super_comment_preedit
     - user_predict_filter
+    # schema 的 filters/5+ 会把 rewriter@flypy 插在这里
     - rewriter@others
     - rewriter@emoji
     - rewriter@kaomoji
+    - rewriter@translate
+    - ids_reverse_filter
     - rewriter@s2t
     - rewriter@hk_variants
     - rewriter@tw_variants
-    - rewriter@translate
     - lua_filter@*placeholder
     - uniquifier # 候选去重
-    - ids_reverse_filter
 
 ids_reverse:
   data_file: build/ids_data.bin
@@ -174,8 +175,8 @@ shared_config:
     sgram_file: "predict_sgram.md"
     predict_style: "all" # 预测样式
     use_space_to_commit: false # 是否使用空格提交预测
-    max_candidates: 9 # 最大预测候选数
-    max_predictions: 15 # 最大预测条数（S-Gram 不受限制）
+    max_candidates: 16 # 最大预测候选数
+    max_predictions: 16 # 最大预测条数（S-Gram 不受限制）
     max_history_entries: 5 # 上文最大历史记录
     expiry_days: 90 # 预测过期天数（S-Gram 永不过期）
     decay_rate: 0.85 # 预测衰减率
@@ -285,11 +286,6 @@ shared_config:
     key: "`"
     tags: [abc]
     aux_file: "flypy_aux.txt"
-
-  punctuator:
-    digit_separators: ":,."
-    __include: "user_symbols:/symbol_table"
-    __patch: "user_symbols:/symbols"
 
   editor:
     bindings:

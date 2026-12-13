@@ -4,7 +4,7 @@
 # encoding: utf-8
 
 schema:
-  schema_id: wanxiang_flypy_18keys
+  schema_id: wanflypy_18keys
   name: 18键·万象小鹤
   version: "LTS"
   author: amzxyz & Carlson24
@@ -33,6 +33,9 @@ ids_reverse:
         - "algebra:/flypy"
         - "algebra:/18keys"
 
+calculator:
+  __include: shared_config.yaml:/calculator
+
 speller:
   # auto_select: true
   # auto_select_pattern: ^@(\w|@)+|^\w{3}\w+
@@ -47,12 +50,14 @@ speller:
       - "algebra:/18keys"
       - "algebra:/aux_indirect"
 
-calculator:
-  __include: shared_config.yaml:/calculator
+punctuator:
+  digit_separators: ":,."
+  __include: "user_symbols:/symbol_table"
+  __patch: "user_symbols:/symbols"
 
 translator:
   dictionary: wanxiang.flypy.zian
-  prism: wanxiang_flypy_18keys
+  prism: wanflypy_18keys
   enable_completion: true
   enable_user_dict: true # 启用用户词典
   user_dict: user_flypy # 用户词典的文件名称

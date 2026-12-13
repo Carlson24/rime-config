@@ -7,10 +7,10 @@
 config_version: "LTS"
 
 schema_list:
-  - schema: wanxiang_flypy
-  - schema: wanxiang_flypy_18keys
-  - schema: wanxiang_flypy_14keys
-  - schema: wanxiang_flypy_9keys
+  - schema: wanflypy
+  - schema: wanflypy_18keys
+  - schema: wanflypy_14keys
+  - schema: wanflypy_9keys
   - schema: wanxiang_english
 
 menu:

@@ -4,8 +4,8 @@
 # encoding: utf-8
 
 schema:
-  schema_id: wanxiang_flypy_9keys
-  name: T9·万象小鹤
+  schema_id: wanflypy
+  name: 小鹤音形·万象
   version: "LTS"
   author: amzxyz & Carlson24
   description: 小鹤音形+万象拼音Pro
@@ -18,12 +18,10 @@ engine:
   __include: shared_config.yaml:/engine
   __patch:
     filters/5+:
-      - rewriter@flypy_t9
+      - rewriter@flypy
 
-flypy_t9:
+flypy:
   __include: shared_config.yaml:/flypy
-  __patch:
-    key_xlit: "abcdefghijklmnopqrstuvwxyz>22233344455566677778889999"
 
 ids_reverse:
   __include: shared_config.yaml:/ids_reverse
@@ -31,29 +29,31 @@ ids_reverse:
     algebra: # 输入编码：Rime 拼写代数规则；留空 = 全拼。
       __patch:
         - "algebra:/flypy"
-        - "algebra:/9keys"
 
 calculator:
   __include: shared_config.yaml:/calculator
-  __patch:
-    is_t9_mode: true
 
 speller:
   # auto_select: true # 自动上屏
   # auto_select_pattern: ^@(\w|@)+|^\w{3}\w+ # 自动上屏规则
-  alphabet: 1234567890zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA/@`\
-  initials: 1234567890zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA/@\
+  alphabet: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA/@`\
+  initials: zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA/@\
   delimiter: " '"
   visual_delimiter: " "
   algebra:
     __patch:
       - "algebra:/flypy_fuzzy/in_ing"
       - "algebra:/flypy_derive"
-      - "algebra:/9keys"
+      - "algebra:/aux_indirect"
+
+punctuator:
+  digit_separators: ":,."
+  __include: "user_symbols:/symbol_table"
+  __patch: "user_symbols:/symbols"
 
 translator:
-  dictionary: wanxiang.flypy.t9.zian
-  prism: wanxiang_flypy_9keys # 多方案唯一标识
+  dictionary: wanxiang.flypy.zian
+  prism: wanflypy # 多方案唯一标识
   enable_completion: true # 开启编码补全
   enable_user_dict: true # 启用用户词典
   user_dict: user_flypy # 用户词典的文件名称

@@ -82,18 +82,18 @@ local pk = {
   Keyboard45Eng      = { label = "\u{F840}", send = "Eisu_toggle", select = "english" },                 -- 英文布局
   KeyboardT9Number   = { label = "ic@numeric", send = "Eisu_toggle", select = "t9_number" },             -- T9 用数字
   Keyboardl17keys    = { label = "\u{F845}", send = "Eisu_toggle", select = "wanxiang_l17keys" },        -- 乱序 17
-  Keyboard7columns   = { label = "\u{F842}", send = "Eisu_toggle", select = "wanxiang_flypy_26keys" },   -- 小鹤 7 列布局
+  Keyboard7columns   = { label = "\u{F842}", send = "Eisu_toggle", select = "wanflypy_26keys" },         -- 小鹤 7 列布局
 
   -- 方案切换
-  SchemaEnglish      = { label = "\u{F840}", command = "set_schema", option = "wanxiang_english" },      -- 万象英文
-  Schemaflypy        = { label = "\u{F842}", command = "set_schema", option = "wanxiang_flypy" },        -- 万象小鹤
-  Schemaflypy18keys  = { label = "\u{F844}", command = "set_schema", option = "wanxiang_flypy_18keys" }, -- 万象小鹤 18 键
-  Schemaflypy14keys  = { label = "\u{F846}", command = "set_schema", option = "wanxiang_flypy_14keys" }, -- 万象小鹤 14 键
-  Schemaflypy9keys   = { label = "\u{F849}", command = "set_schema", option = "wanxiang_flypy_9keys" },  -- 万象小鹤 9 键
-  Schemal17keys      = { label = "\u{F845}", command = "set_schema", option = "wanxiang_l17keys" },      -- 万象乱序 17
-  Schemayoemin       = { label = "\u{F847}", command = "set_schema", option = "wanxiang_yoemin" },       -- 鸢鸣万象
-  Schemalssp         = { label = "\u{F847}", command = "set_schema", option = "triple_pinyin_lssp" },    -- 李氏三拼
-  Schema9keys        = { label = "\u{F849}", command = "set_schema", option = "wanxiang_t9" },           -- 万象 9 键
+  SchemaEnglish      = { label = "\u{F840}", command = "set_schema", option = "wanxiang_english" },   -- 万象英文
+  Schemaflypy        = { label = "\u{F842}", command = "set_schema", option = "wanflypy" },           -- 万象小鹤
+  Schemaflypy18keys  = { label = "\u{F844}", command = "set_schema", option = "wanflypy_18keys" },    -- 万象小鹤 18 键
+  Schemaflypy14keys  = { label = "\u{F846}", command = "set_schema", option = "wanflypy_14keys" },    -- 万象小鹤 14 键
+  Schemaflypy9keys   = { label = "\u{F849}", command = "set_schema", option = "wanflypy_9keys" },     -- 万象小鹤 9 键
+  Schemal17keys      = { label = "\u{F845}", command = "set_schema", option = "wanxiang_l17keys" },   -- 万象乱序 17
+  Schemayoemin       = { label = "\u{F847}", command = "set_schema", option = "wanxiang_yoemin" },    -- 鸢鸣万象
+  Schemalssp         = { label = "\u{F847}", command = "set_schema", option = "triple_pinyin_lssp" }, -- 李氏三拼
+  Schema9keys        = { label = "\u{F849}", command = "set_schema", option = "wanxiang_t9" },        -- 万象 9 键
 
   -- 窗口切换
   WindowMenu         = { label = "ic@tune-variant", command = "menu_keyboard" },              -- 方案开关页面

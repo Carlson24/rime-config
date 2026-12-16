@@ -42,8 +42,9 @@ speller:
   visual_delimiter: " "
   algebra:
     __patch:
-      - "algebra:/flypy_fuzzy/in_ing"
-      - "algebra:/flypy_derive"
+      - "algebra:/fuzzy/n_l"
+      - "algebra:/fuzzy/in_ing"
+      - "algebra:/flypy_aux"
       - "algebra:/aux_indirect"
 
 punctuator:
@@ -52,7 +53,7 @@ punctuator:
   __patch: "user_symbols:/symbols"
 
 translator:
-  dictionary: wanflypy.zian
+  dictionary: wanxiang.zian
   prism: wanflypy # 多方案唯一标识
   enable_completion: true # 开启编码补全
   enable_user_dict: true # 启用用户词典

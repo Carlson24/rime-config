@@ -45,8 +45,9 @@ speller:
   visual_delimiter: " "
   algebra:
     __patch:
-      - "algebra:/flypy_fuzzy/in_ing"
-      - "algebra:/flypy_derive"
+      - "algebra:/fuzzy/n_l"
+      - "algebra:/fuzzy/in_ing"
+      - "algebra:/flypy_aux"
       - "algebra:/18keys"
       - "algebra:/aux_indirect"
 
@@ -56,7 +57,7 @@ punctuator:
   __patch: "user_symbols:/symbols"
 
 translator:
-  dictionary: wanflypy.zian
+  dictionary: wanxiang.zian
   prism: wanflypy_18keys
   enable_completion: true
   enable_user_dict: true # 启用用户词典

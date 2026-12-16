@@ -47,8 +47,9 @@ speller:
   visual_delimiter: " "
   algebra:
     __patch:
-      - "algebra:/flypy_fuzzy/in_ing"
-      - "algebra:/flypy_derive"
+      - "algebra:/fuzzy/n_l"
+      - "algebra:/fuzzy/in_ing"
+      - "algebra:/flypy"
       - "algebra:/9keys"
 
 punctuator:
@@ -64,7 +65,7 @@ t9_sym:
     "#": [0, "#", "$", "%", "^", "&", "*", "(", ")"]
 
 translator:
-  dictionary: wanflypy.t9.zian
+  dictionary: wanxiang.t9.zian
   prism: wanflypy_9keys # 多方案唯一标识
   enable_completion: true # 开启编码补全
   enable_user_dict: true # 启用用户词典

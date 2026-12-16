@@ -50,7 +50,7 @@ flypy:
     - derive/^([jqxy])u$/$1v/ # jv -> ju
     - derive/^([aoe])([ioun])$/$1$1$2/
     - xform/^([aoe])(ng)?$/$1$1$2/
-    - xform/^n$/en/ # n -> en
+    - xform/^[ln]$/en/ # l/n -> en  n-l 模糊音需要 l
     - xform/^m$/mv/ # m -> mu
     - xform/^zii$/Oi/ # zii -> Oi
     - xform/^cii$/Ei/ # cii -> Ei
@@ -93,7 +93,7 @@ flypy_aux:
     - derive/^([jqxy])v;/$1u;/ # jv -> ju
     - derive/^([aoe])([ioun]);/$1$1$2;/
     - xform/^([aoe])(ng)?;/$1$1$2;/
-    - xform/^n;/en;/ # n -> en
+    - xform/^[ln];/en;/ # l/n -> en  n-l 模糊音需要 l
     - xform/^m;/mv;/ # m -> mu
     - xform/^zii;/Oi;/ # zii -> Oi
     - xform/^cii;/Ei;/ # cii -> Ei

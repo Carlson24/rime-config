@@ -1,5 +1,8 @@
+dist
+fonts
 logs
-dist/*
+shared
+voice
 **/*.so
 **/*.zip
 **/*.tar.bz2
@@ -12,15 +15,8 @@ dist/*
 **/*.gram
 **/*.custom.yaml
 **/*.ocd2
-**/*.hidden
-**/*.nomedia
 **/dicts/*.dict.yaml
 **/dicts_zian/*.dict.yaml
 **/lua/clib/lua-utf8
 themes/backgrounds
-dicts-base
-dicts-tone
-dicts-zian-base
-dicts-zian-tone
-dicts-flypy
-dicts-zian-flypy
+dicts-*

@@ -50,6 +50,7 @@ jobs:
           # Remove auxiliary data and copy the computer dict to the dicts directory
           sed -Ei 's/;\S*//g' dicts/suzi.dict.yaml
           sed -Ei 's/;\S*//g' dicts/yidu.dict.yaml
+          cp  -v user/dicts/user.dict.yaml dicts
           # Run the scripts
           echo "转换拼音格式..."
           python tools/tone_convert.py    -i dicts/*.dict.yaml           -o dicts-base
@@ -58,9 +59,6 @@ jobs:
           echo "生成拼音词库..."
           python tools/tone_reverse.py    -i dicts-base/*.dict.yaml      -o dicts-tone
           python tools/tone_reverse.py    -i dicts-zian-base/*.dict.yaml -o dicts-zian-tone
-          echo "生成小鹤词库..."
-          python tools/pinyin_to_flypy.py -i dicts-base/*.dict.yaml      -o dicts-flypy
-          python tools/pinyin_to_flypy.py -i dicts-zian-base/*.dict.yaml -o dicts-zian-flypy
           echo "完成!"
 
       - name: Package dicts
@@ -70,8 +68,6 @@ jobs:
           tar -cjf "dicts-zian-tone.tar.bz2" --exclude='user.zian.dict.yaml' -C "dicts-zian-tone" .
           tar -cjf "dicts-base.tar.bz2"       -C "dicts-base" .
           tar -cjf "dicts-zian-base.tar.bz2"  -C "dicts-zian-base" .
-          tar -cjf "dicts-flypy.tar.bz2"      -C "dicts-flypy" .
-          tar -cjf "dicts-zian-flypy.tar.bz2" -C "dicts-zian-flypy" .
 
       - name: Create Nightly release
         uses: "marvinpinto/action-automatic-releases@latest"
@@ -85,5 +81,3 @@ jobs:
             dicts-zian-tone.tar.bz2
             dicts-base.tar.bz2
             dicts-zian-base.tar.bz2
-            dicts-flypy.tar.bz2
-            dicts-zian-flypy.tar.bz2

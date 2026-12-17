@@ -24,7 +24,7 @@ engine:
   processors:
     - user_predict_processor
     - ids_reverse_processor
-    - lua_processor@*wanxiang.super_processor
+    - lua_processor@*super_processor
     - lua_processor@*input_tips
     - ascii_composer
     - calculator_processor
@@ -54,13 +54,13 @@ engine:
     - lua_translator@*moran_number
     - lua_translator@*unicode
     - table_translator@custom_phrase
-    - lua_translator@*wanxiang.super_english*T
+    - lua_translator@*super_english*T
     - lua_translator@*moran_pin*panacea_translator
   filters:
     - lua_filter@*moran_pin*pin_filter
-    - lua_filter@*wanxiang.super_english*F
-    - lua_filter@*wanxiang.super_lookup
-    - lua_filter@*wanxiang.super_comment_preedit
+    - lua_filter@*super_english*F
+    - lua_filter@*super_lookup
+    - lua_filter@*super_comment_preedit
     - user_predict_filter
     # schema 的 filters/5+ 会把 rewriter@flypy 插在这里
     - rewriter@others

@@ -44,14 +44,14 @@ local function make_variant(variant, spec)
   }
 
   local template = K.extend(safe_require(variant.base), {
-    name = "鸢鸣万象·" .. ctx.label .. "动态" .. spec.title .. "模板",
+    name = "李氏三拼·" .. ctx.label .. "动态" .. spec.title .. "模板",
     rows = spec.template(ctx)
   })
 
   local result = {}
   for key, rows_data in pairs(spec.data) do
     result[spec.key_prefix(ctx.tag) .. key] = K.extend(template, {
-      name = "鸢鸣万象·" .. ctx.label .. "动态" .. spec.title .. key,
+      name = "李氏三拼·" .. ctx.label .. "动态" .. spec.title .. key,
       rows = spec.rows(ctx, rows_data)
     })
   end

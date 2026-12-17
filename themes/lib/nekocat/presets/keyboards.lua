@@ -23,7 +23,7 @@ local tk = {
   wanxiang_l17keys   = safe_require("nekocat.layouts.hint.17keys_num_hint"),
   wanxiang_t9        = safe_require("nekocat.layouts.base.t9"),
   triple_pinyin_lssp = safe_require("nekocat.layouts.lssp.hint"),
-  wanxiang_yoemin    = safe_require("nekocat.layouts.lssp.dynamic_first"),
+  wanlssp            = safe_require("nekocat.layouts.lssp.dynamic_first"),
   wanxiang_english   = merge(kb26, keyboard { name = "万象英文" }),
   t9_number          = merge(kb_number, keyboard { ascii_mode = true }),
   english            = merge(kb26,

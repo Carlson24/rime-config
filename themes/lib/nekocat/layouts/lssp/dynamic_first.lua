@@ -7,9 +7,9 @@ local offset = key {
 }
 
 local keyboard = K.extend(safe_require("nekocat.layouts.lssp.hint"), {
-  name = "鸢鸣万象·3x5b1动态键盘",
+  name = "李氏三拼·3x5b1动态键盘",
   dynamic_mode = true,
-  dynamic_original = "wanxiang_yoemin",
+  dynamic_original = "wanlssp",
   rows = {
     [2] = {
       keys = {

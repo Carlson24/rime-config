@@ -3,6 +3,7 @@ local F = safe_require("nekocat.style.font_offset")
 
 local keyboard = K.keyboard {
   name = "18键数字行布局",
+  key_xlit = "qwertyuiopasdfghjklzxcvbnm>qwwrryuiipassffhjjlzxxvbbm",
   rows = {
     safe_require("nekocat.layouts._number_row").number_row(),
     row {

@@ -47,8 +47,8 @@ local keyboard = K.keyboard {
       height = F.height.settings_row,
       keys = {
         K.spacer(F.width.settings_spacer),
-        setting("Schemaflypy", "小鹤"),
-        setting("Keyboard7columns", "小鹤7列"),
+        setting("Schemaflypy", "万象小鹤"),
+        setting("Schemawanlssp", "李氏三拼"),
         setting("Schemaflypy18keys", "小鹤18键"),
         setting("Schemaflypy14keys", "小鹤14键"),
         setting("Schemaflypy9keys", "小鹤9键"),

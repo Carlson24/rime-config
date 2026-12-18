@@ -9,6 +9,7 @@ local num_row_with_spacer = row {
 
 local keyboard = K.keyboard {
   name = "14键数字行侧栏布局",
+  key_xlit = "qwertyuiopasdfghjklzxcvbnm>qqeettuuooaaddggjjlzzccbbm",
   sidebar_mode = true,
   sidebar_layout = "14",
   sidebar_width = F.width.sidebar_small,

@@ -91,7 +91,7 @@ local pk = {
   Schemaflypy14keys  = { label = "\u{F846}", command = "set_schema", option = "wanflypy_14keys" },    -- 万象小鹤 14 键
   Schemaflypy9keys   = { label = "\u{F849}", command = "set_schema", option = "wanflypy_9keys" },     -- 万象小鹤 9 键
   Schemal17keys      = { label = "\u{F845}", command = "set_schema", option = "wanxiang_l17keys" },   -- 万象乱序 17
-  Schemayoemin       = { label = "\u{F847}", command = "set_schema", option = "wanlssp" },            -- 李氏三拼 万象
+  Schemawanlssp      = { label = "\u{F847}", command = "set_schema", option = "wanlssp" },            -- 李氏三拼 万象
   Schemalssp         = { label = "\u{F847}", command = "set_schema", option = "triple_pinyin_lssp" }, -- 李氏三拼
   Schema9keys        = { label = "\u{F849}", command = "set_schema", option = "wanxiang_t9" },        -- 万象 9 键
 

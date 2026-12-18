@@ -46,6 +46,7 @@ zrm_derive:
 
 flypy:
   __append:
+    - xform/(\d)//
     - derive/^ng$/eng/ # ng -> eng
     - derive/^([jqxy])u$/$1v/ # jv -> ju
     - derive/^([aoe])([ioun])$/$1$1$2/

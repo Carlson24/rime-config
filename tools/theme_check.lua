@@ -70,7 +70,7 @@ end
 safe_require = require
 
 local EXPECTED = {
-  keyboards = 260,
+  keyboards = 261,
   schemes = 13,
   keys = 138
 }

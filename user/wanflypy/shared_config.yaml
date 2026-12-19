@@ -3,6 +3,7 @@
 flypy:
   option: true
   mode: abbrev
+  candidate_type: flypy
   insert_position: 1
   insert_count: 128
   tags: [abc]
@@ -145,6 +146,7 @@ shared_config:
       abbrev: "" # 简码
       predict: "" # 预测候选
       pinned: "" # pin 候选
+      flypy: "" # 小鹤音形
 
   key_binder:
     import_preset: default

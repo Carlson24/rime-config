@@ -15,7 +15,8 @@ local TAICHI_MARK = "\226\152\175"
 -- 需要做文本替换的候选类型
 local TARGET_TYPES = {
   abbrev = true,
-  user_table = true
+  user_table = true,
+  flypy = true
 }
 
 -- 完整 strftime：% + 任意单个 ASCII 字母交由 os.date 求值

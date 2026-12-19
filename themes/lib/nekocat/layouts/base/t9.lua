@@ -3,6 +3,7 @@ local F = safe_require("nekocat.style.font_offset")
 
 local keyboard = K.keyboard {
   name = "T9布局",
+  key_hint_offset_y = F.offset.func_hint_y,
   sidebar_mode = true,
   sidebar_layout = "t9",
   sidebar_width = F.width.sidebar,

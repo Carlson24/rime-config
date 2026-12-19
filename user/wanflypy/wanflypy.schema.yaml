@@ -68,3 +68,6 @@ translator:
   spelling_hints: 48
   always_show_comments: false
   comment_format:
+  preedit_format:
+    __patch:
+      - "algebra:/preedit_format"

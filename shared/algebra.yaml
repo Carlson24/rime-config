@@ -327,3 +327,13 @@ fuzzy:
     __append:
       - derive/ing(.*)$/in$1/
       - derive/in([^g].*)?$/ing$1/
+
+preedit_format:
+  __append:
+    - xform/([^A-Z])([A-Z]{2})(?![A-Z])/$1›/
+    # 临时保护字符串开头的大写字母，避免被后面的转换处理
+    - xform/^([A-Z])/§\L$1/
+    # 其余单个大写字母逐字转换为带圈大写字母
+    - xlit/ABCDEFGHIJKLMNOPQRSTUVWXYZ/ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ/
+    # 还原字符串开头的大写字母
+    - xform/^§(.)/\u$1/

@@ -7,35 +7,6 @@ local utf8_len       = utf8.len
 local insert         = table.insert
 local concat         = table.concat
 
-local upper_map      = {
-  ["A"] = "Ⓐ",
-  ["B"] = "Ⓑ",
-  ["C"] = "Ⓒ",
-  ["D"] = "Ⓓ",
-  ["E"] = "Ⓔ",
-  ["F"] = "Ⓕ",
-  ["G"] = "Ⓖ",
-  ["H"] = "Ⓗ",
-  ["I"] = "Ⓘ",
-  ["J"] = "Ⓙ",
-  ["K"] = "Ⓚ",
-  ["L"] = "Ⓛ",
-  ["M"] = "Ⓜ",
-  ["N"] = "Ⓝ",
-  ["O"] = "Ⓞ",
-  ["P"] = "Ⓟ",
-  ["Q"] = "Ⓠ",
-  ["R"] = "Ⓡ",
-  ["S"] = "Ⓢ",
-  ["T"] = "Ⓣ",
-  ["U"] = "Ⓤ",
-  ["V"] = "Ⓥ",
-  ["W"] = "Ⓦ",
-  ["X"] = "Ⓧ",
-  ["Y"] = "Ⓨ",
-  ["Z"] = "Ⓩ"
-}
-
 -- ----------------------
 -- # 辅助码提示注释模块 (Fuzhu)
 -- ----------------------
@@ -72,22 +43,6 @@ local function get_aux_comment(cand, env, initial_comment)
   else
     return ""
   end
-end
-
--- 对 cand.preedit 中的大写字母应用带圈字母映射
-local function apply_upper_preedit(cand)
-  if not cand or not cand.preedit or cand.preedit == "" then
-    return
-  end
-
-  -- 判断首选是否为纯英文（通过匹配是否全由英文字符组成且不含中文）
-  if cand.text:match("^[%a%p%s]+$") then
-    return
-  end
-
-  cand.preedit = cand.preedit:gsub("[A-Z]", function(u)
-    return upper_map[u] or u
-  end)
 end
 
 -- ----------------------
@@ -128,7 +83,6 @@ function ZH.func(input, env)
       yield(genuine_cand)
       goto continue
     end
-    apply_upper_preedit(genuine_cand)
     -- 进入注释处理阶段
     -- 辅助码注释
     if initial_comment and (string.find(initial_comment, "~") or string.find(initial_comment, "\226\152\175") or cand.type == "datetime") then

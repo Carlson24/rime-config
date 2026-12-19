@@ -8,7 +8,7 @@ local composing_row_with_spacer = row {
 
 local keyboard = K.extend(safe_require("nekocat.layouts.base.14keys_num_sidebar"), {
   name = "万象小鹤·14键数字行侧栏",
-  sidebar_layout = "14_flypy",
+  sidebar_layout = "keyboard_flypy",
   rows = {
     [1] = composing_row_with_spacer,
     [2] = row {

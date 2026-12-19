@@ -4,8 +4,9 @@ local F = safe_require("nekocat.style.font_offset")
 local keyboard = K.keyboard {
   name = "T9布局",
   key_hint_offset_y = F.offset.func_hint_y,
+  key_xlit = "abcdefghijklmnopqrstuvwxyz>22233344455566677778889999",
   sidebar_mode = true,
-  sidebar_layout = "t9",
+  sidebar_layout = { keys = "keyboard", segment_alias = true },
   sidebar_width = F.width.sidebar,
   sidebar_position = "left",
   sidebar_span_rows = 3,

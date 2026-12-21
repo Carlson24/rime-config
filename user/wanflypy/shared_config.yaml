@@ -29,6 +29,7 @@ engine:
     - lua_processor@*input_tips
     - ascii_composer
     - calculator_processor
+    - disambiguation_processor
     - recognizer
     - key_binder
     - lua_processor@*moran_pin*pin_processor
@@ -162,6 +163,9 @@ shared_config:
       - { when: composing, accept: "Control+Tab", send_sequence: "{Home}{Shift+Right}{1}{Shift+Right}" }
       - { when: has_menu, accept: "Control+e", toggle: translate }
       - { when: has_menu, accept: "semicolon", send: 2 }
+
+  disambiguation:
+    syllable_code_strip_pattern: ";.*$"
 
   recognizer:
     patterns:

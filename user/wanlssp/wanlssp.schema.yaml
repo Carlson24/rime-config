@@ -18,10 +18,12 @@ engine:
 
 ids_reverse:
   __include: shared_config.yaml:/ids_reverse
-  # __patch:
-  #   algebra: # 输入编码：Rime 拼写代数规则；留空 = 全拼。
-  #     __patch:
-  #       - "algebra:/lssp"
+  __patch:
+    algebra: # 输入编码：Rime 拼写代数规则；留空 = 全拼。
+      __patch:
+        - "algebra:/ids_derive/start"
+        - "algebra:/lssp_aux"
+        - "algebra:/ids_derive/end"
 
 calculator:
   __include: shared_config.yaml:/calculator

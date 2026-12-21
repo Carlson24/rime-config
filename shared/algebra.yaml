@@ -44,50 +44,6 @@ zrm_derive:
     - derive/^([jqxy])v(;)?/$1u$2/ # jv -> ju
     - derive/^([gkhzcs])v(;)?/$1u$2/ # zv -> zu
 
-flypy:
-  __append:
-    - xform/(\d)//
-    - derive/^ng$/eng/ # ng -> eng
-    - derive/^([jqxy])u$/$1v/ # jv -> ju
-    - derive/^([aoe])([ioun])$/$1$1$2/
-    - xform/^([aoe])(ng)?$/$1$1$2/
-    - xform/^[ln]$/en/ # l/n -> en  n-l 模糊音需要 l
-    - xform/^m$/mv/ # m -> mu
-    - xform/^zii$/Oi/ # zii -> Oi
-    - xform/^cii$/Ei/ # cii -> Ei
-    - xform/^sii$/Ai/ # sii -> Ai
-    - xform/^z([iv])([a-z]+)$/O$1$2/
-    - xform/^c([iv])([a-z]+)$/E$1$2/
-    - xform/^s([iv])([a-z]+)$/A$1$2/
-    - xform/iu$/Q/
-    - xform/[uv]an$/R/
-    - xform/[uv]e$/T/
-    - xform/[uv]n$/Y/
-    - xform/uo$/O/
-    - xform/ie$/P/
-    - xform/i?ong$/S/
-    - xform/iai$/D/
-    - xform/eng$/G/
-    - xform/ing$/K/
-    - xform/uai$/K/
-    - xform/[iu]ang$/L/
-    - xform/ang$/H/
-    - xform/ian$/M/
-    - xform/iao$/N/
-    - xform/[iu]a$/X/
-    - xform/ui$/V/
-    - xform/in$/B/
-    - xform/([a-z]+)ai$/$1D/
-    - xform/([a-z]+)an$/$1J/
-    - xform/([a-z]+)ao$/$1C/
-    - xform/([a-z]+)en$/$1F/
-    - xform/([a-z]+)ei$/$1W/
-    - xform/([a-z]+)ou$/$1Z/
-    - xform/^zh/V/
-    - xform/^ch/I/
-    - xform/^sh/U/
-    - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
-
 flypy_aux:
   __append:
     - derive/^ng;/eng;/ # ng -> eng
@@ -130,6 +86,17 @@ flypy_aux:
     - xform/^ch/I/
     - xform/^sh/U/
     - xlit/QWERTYUIOPASDFGHJKLZXCVBNM/qwertyuiopasdfghjklzxcvbnm/
+
+ids_derive:
+  remove_tone:
+    __append:
+      - xform/(\d)//
+  start:
+    __append:
+      - xform/([a-z0-9]+)/$1;/ # 为每个音节添加一个分号
+  end:
+    __append:
+      - xform/;// # 移除分号
 
 lssp_aux:
   __append:

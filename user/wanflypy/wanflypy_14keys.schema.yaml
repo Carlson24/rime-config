@@ -30,7 +30,10 @@ ids_reverse:
   __patch:
     algebra: # 输入编码：Rime 拼写代数规则；留空 = 全拼。
       __patch:
-        - "algebra:/flypy"
+        - "algebra:/ids_derive/remove_tone"
+        - "algebra:/ids_derive/start"
+        - "algebra:/flypy_aux"
+        - "algebra:/ids_derive/end"
         - "algebra:/14keys"
 
 calculator:

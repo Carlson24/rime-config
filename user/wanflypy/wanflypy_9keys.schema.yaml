@@ -30,7 +30,10 @@ ids_reverse:
   __patch:
     algebra: # 输入编码：Rime 拼写代数规则；留空 = 全拼。
       __patch:
-        - "algebra:/flypy"
+        - "algebra:/ids_derive/remove_tone"
+        - "algebra:/ids_derive/start"
+        - "algebra:/flypy_aux"
+        - "algebra:/ids_derive/end"
         - "algebra:/9keys"
 
 calculator:
@@ -49,8 +52,9 @@ speller:
     __patch:
       - "algebra:/fuzzy/n_l"
       - "algebra:/fuzzy/in_ing"
-      - "algebra:/flypy"
+      - "algebra:/flypy_aux"
       - "algebra:/9keys"
+      - "algebra:/aux_indirect"
 
 punctuator:
   digit_separators: ":,."
@@ -65,7 +69,7 @@ t9_sym:
     "#": [0, "#", "$", "%", "^", "&", "*", "(", ")"]
 
 translator:
-  dictionary: wanxiang.t9.zian
+  dictionary: wanxiang.zian
   prism: wanflypy_9keys # 多方案唯一标识
   enable_completion: true # 开启编码补全
   enable_user_dict: true # 启用用户词典

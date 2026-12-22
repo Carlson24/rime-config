@@ -29,7 +29,7 @@ local function tiger_key(lines)
 end
 
 local keyboard = K.extend(safe_require("nekocat.layouts.base.26keys_num"), {
-  name = "虎码26键数字行",
+  name = "虎码·26键·数字行",
   label_transform = "UPPERCASE",
   rows = {
     [1] = safe_require("nekocat.layouts._number_row").composing_row,

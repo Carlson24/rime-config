@@ -5,7 +5,7 @@ local func_key_text_size = F.size.lssp_func
 local main_key_text_size = F.size.lssp_key
 
 local keyboard = K.keyboard {
-  name = "李氏三拼3x5b1布局",
+  name = "李氏三拼·3x5b1",
   rows = {
     safe_require("nekocat.layouts._number_row").number_row(),
     row {

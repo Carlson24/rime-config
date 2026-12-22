@@ -19,8 +19,6 @@ local theme = theme {
 
   preset_color_schemes = safe_require("nekocat.colors.schemes"),
 
-  preedit = safe_require("nekocat.ui.preedit"),
-
   sync_input = safe_require("nekocat.ui.sync_input"),
 
   window = safe_require("nekocat.ui.candidates_windows"),

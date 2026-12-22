@@ -1,7 +1,7 @@
 local K = safe_require("nekocat.layouts._factory")
 
 local keyboard = K.extend(safe_require("nekocat.layouts.base.t9"), {
-  name = "T9布局(26)",
+  name = "T9·26",
   key_xlit = "abcdefghijklmnopqrstuvwxyz>aaadddgggjjjmmmpppptttwwww",
   sidebar_layout = { keys = "keyboard", segment_alias = false },
   rows = {

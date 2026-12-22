@@ -1,7 +1,7 @@
 local K = safe_require("nekocat.layouts._factory")
 
 local keyboard = K.extend(safe_require("nekocat.layouts.lssp.base"), {
-  name = "万象·李氏三拼3x5b1",
+  name = "李氏三拼·3x5b1",
   rows = {
     [1] = safe_require("nekocat.layouts._number_row").composing_row,
     [2] = {

@@ -11,7 +11,7 @@ local hint_offset = key {
 local hint = K.hint_builder(hint_offset)
 
 local keyboard = K.extend(safe_require("nekocat.layouts.base.26keys_num"), {
-  name = "万象小鹤26键数字行",
+  name = "小鹤音形·26键·数字行",
   label_transform = "UPPERCASE",
   rows = {
     [1] = safe_require("nekocat.layouts._number_row").composing_row,

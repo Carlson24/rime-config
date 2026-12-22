@@ -9,7 +9,7 @@ local hint_offset = key {
 local hint = K.hint_builder(hint_offset)
 
 local keyboard = K.extend(safe_require("nekocat.layouts.base.26keys_7x4"), {
-  name = "万象小鹤26键7x4",
+  name = "小鹤音形·26键·7x4",
   label_transform = "UPPERCASE",
   rows = {
     [1] = row {

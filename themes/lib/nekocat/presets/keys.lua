@@ -161,16 +161,17 @@ local pk = {
   Shr                = calc_func("shr")             -- 右移
 }
 
--- 选择候选：〡～〩
+-- 选择候选：〡～〸
 local cand_names = {
   "One", "Two", "Three", "Four", "Five",
   "Six", "Seven", "Eight", "Nine", "Zero"
 }
 local cand_labels = { "〡", "〢", "〣", "〤", "〥", "〦", "〧", "〨", "〩", "〸" }
+local cand_sends = { "1", "2", "3", "4", "5", "6", "7", "8", "9", "0" }
 for i, name in ipairs(cand_names) do
   pk["SelectCand" .. name] = {
     label = { { text = cand_labels[i], align = "left" } },
-    send = tostring(i)
+    send = cand_sends[i]
   }
 end
 

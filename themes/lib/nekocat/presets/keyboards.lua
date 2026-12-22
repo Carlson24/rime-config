@@ -25,10 +25,9 @@ local tk = {
   wanxiang_t9_26     = safe_require("nekocat.layouts.base.t9_26"),
   triple_pinyin_lssp = safe_require("nekocat.layouts.lssp.hint"),
   wanlssp            = safe_require("nekocat.layouts.lssp.dynamic_first"),
-  wanxiang_english   = merge(kb26, keyboard { name = "万象英文" }),
   t9_number          = merge(kb_number, keyboard { ascii_mode = true }),
   english            = merge(kb26,
-    keyboard { name = "英文布局", ascii_mode = true, rows = { [5] = { keys = { [6] = key { click = "KeyboardDefault" } } } } })
+    keyboard { name = "英文", ascii_mode = true, rows = { [5] = { keys = { [6] = key { click = "KeyboardDefault" } } } } })
 }
 
 -- 李氏三拼 3x5b1 动态第二码: 15 个键盘由工厂模块数据驱动生成

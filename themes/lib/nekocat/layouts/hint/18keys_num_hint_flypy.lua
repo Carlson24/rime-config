@@ -1,7 +1,7 @@
 local K = safe_require("nekocat.layouts._factory")
 
 local keyboard = K.extend(safe_require("nekocat.layouts.base.18keys_num"), {
-  name = "万象小鹤·18键数字行",
+  name = "小鹤双拼·18键·数字行",
   rows = {
     [1] = safe_require("nekocat.layouts._number_row").composing_row,
     [2] = row {

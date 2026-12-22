@@ -2,7 +2,7 @@ local K = safe_require("nekocat.layouts._factory")
 local F = safe_require("nekocat.style.font_offset")
 
 local keyboard = K.keyboard {
-  name = "T9布局",
+  name = "T9",
   key_hint_offset_y = F.offset.func_hint_y,
   key_xlit = "abcdefghijklmnopqrstuvwxyz>22233344455566677778889999",
   sidebar_mode = true,

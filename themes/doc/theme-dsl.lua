@@ -28,7 +28,6 @@
    row(t)              —— 声明键盘行
    key(t)              —— 声明按键
    window(t)           —— 声明候选窗口样式
-   sync_input(t)       —— 声明悬浮同步输入框样式
    toolbar(t)          —— 声明工具栏
    btn(t)              —— 声明工具栏按钮
    bg(t)               —— 声明按钮背景
@@ -1191,20 +1190,6 @@
 ---@field reset_ascii_mode_on_focus_change?   boolean         # 焦点变更时重置英文模式
 
 -- ============================================================================
--- 悬浮同步输入框 (SyncInput)
--- ============================================================================
-
---- 悬浮键盘上方的同步输入框样式。
---- 所有字段均为可选；未设置时沿用对应默认值。
----@class SyncInput
----@field font_size?          number  # 字号（未设置时沿用 preedit.foreground.font_size）
----@field alpha?              number  # 背景透明度 0.0~1.0（未设置时沿用 preedit.alpha）
----@field corner_radius?      number  # 圆角 dp（未设置时 8）
----@field horizontal_padding? integer # 左右内边距 dp（未设置时沿用 preedit.horizontal_padding）
----@field vertical_padding?   integer # 上下内边距 dp（未设置时 6）
----@field max_height?         integer # 最大高度 dp（未设置时约 3 行；<=0 视为未设置）
-
--- ============================================================================
 -- 候选窗口/悬浮窗 (Window)
 -- ============================================================================
 
@@ -1532,7 +1517,6 @@
 ---@field author?               string                     # 作者（默认 ""）
 ---@field style                 GeneralStyle               # 全局样式
 ---@field window?               Window                     # 候选窗口样式（默认值见 Window）
----@field sync_input?           SyncInput                  # 悬浮同步输入框样式（默认值见 SyncInput）
 ---@field tool_bar?             ToolBar                    # 工具栏样式（默认值见 ToolBar）
 ---@field candidates_tool?      CandidatesTool             # 候选工具栏（nil = 隐藏）
 ---@field liquid_keyboard?      LiquidKeyboard             # 液态键盘（默认值见 LiquidKeyboard）
@@ -1591,13 +1575,6 @@ end
 ---@param t TextKey
 ---@return TextKey
 function key(t)
-  return t
-end
-
---- 声明悬浮同步输入框样式。
----@param t SyncInput
----@return SyncInput
-function sync_input(t)
   return t
 end
 

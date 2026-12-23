@@ -32,8 +32,6 @@
     "keyboard",
     "row",
     "key",
-    "preedit",
-    "window",
     "toolbar",
     "btn",
     "bg",
@@ -41,7 +39,6 @@
     "liquid",
     "fallback",
     "scheme",
-    "sync_input",
     "pk",
     "merge",
     "insert"

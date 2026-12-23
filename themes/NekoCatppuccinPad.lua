@@ -20,8 +20,6 @@ local theme = theme {
 
   preset_color_schemes = safe_require("nekocat.colors.schemes"),
 
-  window = safe_require("nekocat.ui.candidates_windows"),
-
   candidates_tool = safe_require("nekocat.ui.candidates_tool"),
 
   tool_bar = safe_require("nekocat.ui.toolbar"),

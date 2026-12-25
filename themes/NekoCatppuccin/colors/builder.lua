@@ -15,17 +15,6 @@ local IMAGE_ROLES = {
   clipboard_category_selected_back_color = "zjh",
   sidebar_back_color = "zj",
   liquid_keyboard_background = "zj",
-  comma_key_back_color = "zj",
-  comma_hilited_key_back_color = "zjh",
-  period_key_back_color = "zj",
-  period_hilited_key_back_color = "zjh",
-  shift_key_back_color = "gn",
-  clear_key_back_color = "gn",
-  lookup_key_back_color = "gn",
-  backspace_key_back_color = "tg",
-  num_key_back_color = "sz",
-  space_key_back_color = "kg",
-  enter_key_back_color = "hc",
   func_key_back_color = "gn"
 }
 
@@ -57,7 +46,6 @@ local function build(spec, mode, pair)
   fill("comment_text_color", colors.hilited_text_color)
   fill("popup_back_color", colors.back_color)
   fill("liquid_keyboard_divider_color", colors.back_color)
-  fill("enter_key_symbol_color", colors.enter_key_text_color or colors.key_text_color)
 
   return {
     name = spec.name or "",

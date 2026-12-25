@@ -2,8 +2,8 @@
 -- 配色方案汇总（顺序即主题中的展示顺序）
 
 local MODULES = {
-  "colors.schemes.rainbow",
   "colors.schemes.hbhh",
+  "colors.schemes.rainbow",
   "colors.schemes.lzyy",
   "colors.schemes.xgsq",
   "colors.schemes.fgly",

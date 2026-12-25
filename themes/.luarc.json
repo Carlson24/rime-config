@@ -13,11 +13,10 @@
     "io": "disable",
     "package": "default"
   },
-  "workspace.library": ["doc"],
   "runtime.special": {
     "safe_require": "require"
   },
-  "runtime.path": ["lib/?.lua", "lib/?/init.lua", "?.lua", "?/init.lua"],
+  "runtime.path": ["NekoCatppuccin/?.lua", "NekoCatppuccin/?/init.lua", "?.lua", "?/init.lua"],
   "diagnostics.severity": {
     "undefined-field": "Warning",
     "missing-parameter": "Error",
@@ -26,22 +25,23 @@
   },
   "diagnostics.workspaceEvent": "OnSave",
   "diagnostics.globals": [
-    "safe_require",
     "theme",
     "style",
     "keyboard",
     "row",
     "key",
+    "action",
+    "scheme",
+    "palette",
+    "key_styles",
     "toolbar",
     "btn",
     "bg",
     "fg",
     "liquid",
-    "fallback",
-    "scheme",
-    "pk",
     "merge",
-    "insert"
+    "insert",
+    "safe_require"
   ],
   "diagnostics.disable": ["redundant-return"],
   "hint.enable": true,
@@ -62,5 +62,6 @@
     "align_continuous_inline_comment": "true",
     "align_chain_expr": "true",
     "trailing_table_separator": "never"
-  }
+  },
+  "workspace.ignoreDir": ["old-backup"]
 }

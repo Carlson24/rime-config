@@ -1,117 +1,229 @@
 # LyraIME 主题
 
-本目录包含 LyraIME/Trime 的 Lua 主题、配套资源与共享模块。
+本目录包含 LyraIME/Trime 的 Lua 主题、配套背景资源、类型文档与编辑器配置。
 
 ## 目录结构
 
 ```text
 themes/
-├── NekoCatppuccin.lua       # 手机主题根文件
-├── NekoCatppuccinPad.lua    # 平板主题根文件
+├── .luarc.json                    # LuaLS 配置
 ├── README.md
-├── fonts/                   # 自定义字体
-├── backgrounds/             # 背景图
-├── fcitx5-latte/            # 桌面端 fcitx5 主题
+├── NekoCatppuccin/
+│   ├── theme.lua                  # 主主题入口（目录式主题）
+│   ├── keyboard_order.lua         # 选择布局对话框的布局顺序
+│   ├── actions/                   # 动作模块（basic/editing/navigation/input/calculator）
+│   ├── colors/
+│   │   ├── builder.lua            # 亮暗配对、图片路径与公共默认色
+│   │   ├── palettes/              # latte / mocha 调色板
+│   │   ├── schemes.lua            # 配色方案汇总
+│   │   └── schemes/               # 各系列配色（hbhh/lzyy/xgsq/fgly/sld/zjsh/rainbow）
+│   ├── layouts/
+│   │   ├── factory.lua            # K.keyboard/K.extend/K.key 等基础构造器
+│   │   ├── kit.lua                # 声明式按键与行构造辅助
+│   │   ├── hint_overlay.lua       # 助记布局差异覆盖
+│   │   ├── number_row.lua         # 共享数字行/选字行
+│   │   ├── action_row.lua         # 共享底部操作行
+│   │   ├── presets.lua            # 预设键盘注册表
+│   │   ├── base/                  # 基础布局
+│   │   ├── hint/                  # 助记布局
+│   │   ├── lssp/                  # 李氏三拼动态布局
+│   │   └── special/               # 计算器、编辑、数字、设置
+│   ├── style/
+│   │   ├── general.lua            # GeneralStyle 全局样式
+│   │   └── metrics.lua            # 字号、宽度、偏移、行高
+│   └── ui/
+│       ├── candidates.lua         # 候选工具栏
+│       ├── toolbar.lua            # 工具栏
+│       ├── liquid.lua             # 液态键盘组装
+│       └── liquid/                # 液态键盘字符集数据
+├── NekoCatppuccinPad.lua          # 平板变体（extends = "NekoCatppuccin"）
+├── backgrounds/                   # 背景与九宫格图片资源
+├── doc/theme-dsl.lua              # DSL 权威类型/字段文档
+├── fcitx5-latte/                  # 桌面端 fcitx5 主题（与 LyraIME 无关）
 ├── fcitx5-mocha/
-├── doc/theme-dsl.lua        # DSL 权威类型/字段文档
-└── lib/nekocat/
-    ├── colors/              # 调色板、配色方案、逐键配色
-    │   ├── _key_colors.lua
-    │   ├── latte.lua
-    │   ├── mocha.lua
-    │   ├── schemes.lua
-    │   └── swx/             # 思无邪系列配色
-    ├── layouts/
-    │   ├── _action_row.lua  # 共享操作行
-    │   ├── _factory.lua     # 共享按键/键盘构造器
-    │   ├── _number_row.lua  # 共享数字行
-    │   ├── base/            # 基础布局
-    │   ├── hint/            # 助记布局
-    │   ├── special/         # 计算器、编辑、数字、设置
-    │   └── lssp/            # 李氏三拼动态布局
-    ├── presets/
-    │   ├── keys.lua         # preset_keys
-    │   └── keyboards.lua    # preset_keyboards
-    ├── style/
-    │   ├── general.lua      # GeneralStyle
-    │   └── font_offset.lua  # 字号、宽度、偏移、行高
-    └── ui/
-        ├── candidates_tool.lua
-        ├── candidates_windows.lua
-        ├── liquid_keyboard.lua
-        ├── preedit.lua
-        ├── sync_input.lua
-        └── toolbar.lua
+└── old-theme.tar.zst              # 旧主题备份归档
 ```
 
 ## 运行时约束
 
-- 主题根文件必须直接放在 `themes/` 顶层。
-- `fonts/` 中的字体由主题按纯文件名引用，不能随意移动。
-- `backgrounds/` 由配色方案按相对路径引用，不能随意移动。
-- `lib/` 是 `safe_require` 的模块搜索根；模块可以放在子目录中。
+- 主题可以使用单文件 `<themes>/<id>.lua`，也可以使用目录式 `<themes>/<id>/theme.lua`。
+- 当前主主题 `NekoCatppuccin` 使用目录式入口 `NekoCatppuccin/theme.lua`。
+- 主题模块通过主题相对路径 `require("模块路径")` 加载，搜索目录为入口所在目录及其所有子目录；`safe_require` 是兼容别名。
+- `backgrounds/` 中的资源由配色方案按相对路径引用，不能随意移动。
 - `fcitx5-*` 是桌面端 fcitx5 主题，与 LyraIME 运行时无关。
+- `preset_keys`、`fallback_colors`、`_key_colors.lua` 等旧结构已经移除；动作改用 `action { ... }`，颜色回退使用内置规则。
+- 字段定义以 `doc/theme-dsl.lua` 为准；该文件由 LyraIME 的 `script/generate_theme_schema.py` 生成。
 
-## 新增主题
+## 当前 DSL 速览
 
-1. 在 `themes/` 顶层创建 `MyTheme.lua`。
-2. 顶层调用 `theme { ... }` 并 `return theme`。
-3. 通过 `safe_require("nekocat.xxx")` 引用共享模块。
-4. 用 `lua5.5 tools/theme_check.lua` 做基础校验。
-
-## 新增键盘布局
-
-优先使用 `lib/nekocat/layouts/_factory.lua`：
+主题根表由 `theme { ... }` 声明：
 
 ```lua
-local K = safe_require("nekocat.layouts._factory")
-local F = safe_require("nekocat.style.font_offset")
+local theme = theme {
+  name = "MyTheme",
+  version = "1.0",
+  author = "Author",
+  style = require("style.general"),
+  appearance = {
+    light = "default",
+    dark = "default_dark"
+  },
+  palettes = {
+    latte = palette(require("colors.palettes.latte"))
+  },
+  preset_color_schemes = require("colors.schemes"),
+  key_styles = {
+    -- 可选：覆盖或扩展内置按键样式
+  },
+  keyboard_order = require("keyboard_order"),
+  preset_keyboards = require("layouts.presets"),
+  candidates_tool = require("ui.candidates"),
+  tool_bar = require("ui.toolbar"),
+  liquid_keyboard = require("ui.liquid")
+}
 
-local keyboard = K.keyboard {
-  name = "我的布局",
-  rows = {
-    row { keys = {
-      K.key("q", { click = "q", label = "Q" }),
-      K.shift { width = F.width.wide_func },
-      K.backspace {}
-    } }
+return theme
+```
+
+常用全局构造器：
+
+| 函数 | 用途 |
+| --- | --- |
+| `theme(t)` | 声明主题根表 |
+| `style(t)` | 声明全局样式 |
+| `action(t)` | 声明动作（ActionSpec） |
+| `keyboard(t)` / `row(t)` / `key(t)` | 声明键盘、行、按键 |
+| `scheme(id, t)` / `palette(t)` | 声明配色方案、调色板 |
+| `key_styles(t)` | 声明按键颜色样式 |
+| `toolbar(t)` / `btn(t)` / `bg(t)` / `fg(t)` | 声明工具栏 |
+| `liquid(t)` | 声明液态键盘 |
+| `merge(a, b)` / `insert(t, pos, val)` | 深度合并 / 数组插入 |
+| `require(name)` | 加载主题相对模块 |
+
+### 主题继承
+
+`NekoCatppuccinPad.lua` 仅通过 `extends` 继承主主题：
+
+```lua
+return theme {
+  name = "NekoCatppuccinPad",
+  extends = "NekoCatppuccin",
+  style = {
+    keyboard_height = 285,
+    keyboard_height_land = 150
   }
 }
 ```
 
-基于已有布局派生变体：
+### 布局排序 `keyboard_order`
+
+主题根表可配置 `keyboard_order`，控制选择布局对话框、`.prior` / `.next` 切换以及智能匹配的布局遍历顺序。未列出的布局按默认顺序追加在末尾；重复、空值或未知布局 id 会在主题校验中报错。
+
+建议放在独立文件中维护，例如 `keyboard_order.lua`：
 
 ```lua
-local keyboard = K.extend(safe_require("nekocat.layouts.base.26keys_num"), {
-  name = "我的变体",
-  rows = { ... }
-})
+return {
+  "default",
+  "english",
+  "wanflypy",
+  "wanlssp"
+}
 ```
 
-## 度量常量
+```lua
+keyboard_order = require("keyboard_order")
+```
 
-所有按键度量集中在 `lib/nekocat/style/font_offset.lua`：
+### 动作
 
-- `offset`：`key_{text,symbol,hint}_offset_{x,y}` 的语义常量
-- `width`：按键、占位、侧栏宽度
-- `size`：布局专用字号
-- `height`：行高
-- 助记布局的按键片段由各布局用 `offset` + `size` 自行组合
+按键行为使用 `actions` 分组，动作通过 `action { ... }` 声明：
 
-布局中不要直接写数字 offset 字面量。
+```lua
+local A = {
+  Shift = action {
+    label = "ic@apple-keyboard-shift",
+    send = "Shift_L",
+    functional = true,
+    shift_lock = "long"
+  },
+  Space = action { send = "space" }
+}
+
+local k = keyboard {
+  rows = {
+    row {
+      keys = {
+        key {
+          style = "q",
+          actions = { click = "q", long_click = "Q" },
+          label = { { text = "q" } }
+        },
+        key {
+          style = "shift",
+          actions = { click = A.Shift, double_click = "CapsLock" }
+        }
+      }
+    }
+  }
+}
+```
+
+`KeyActions` 支持 `click`、`long_click`、`double_click`、`combo`、`extra`、`swipe.{up,down,left,right}`、`state.{composing,has_menu,paging,ascii}`。`ActionSpec` 支持 `send`、`command`、`option`、`select`、`toggle`、`commit`、`text`、`sequence`、`label`、`states` 等字段，详见 `doc/theme-dsl.lua`。
+
+### 配色与内置逐键样式
+
+- 一个 `ColorScheme` 包含 `name`、`appearance`、`pair`、`palette` 和 `colors`。
+- `colors` 中除基础 66 个语义颜色角色外，还支持内置的 74 个按键/分组 id × 7 个颜色后缀（如 `q_key_back_color`、`func_hilited_key_text_color`）。
+- 内置样式可直接在按键上使用，例如 `key { style = "q", ... }`、`key { style = "enter", ... }`：
+  - 主题显式 `key_styles[name]` 优先于内置样式；
+  - 内置样式按父样式链回退（如 `q → top_row → mainkey → default`）；
+  - 主题自定义 `key_styles` 可 `extends` 内置样式或其他自定义样式。
+- 配色中的图片路径相对 `backgrounds/` 目录，例如 `思无邪/纯真/灰白/zj.9.png`。
+
+### 布局构造器
+
+新布局优先使用 `layouts/factory.lua` 和 `layouts/kit.lua`：
+
+```lua
+local K = require("layouts.factory")
+local Kit = require("layouts.kit")
+local F = require("style.metrics")
+
+local kb = K.keyboard {
+  name = "示例布局",
+  rows = {
+    Kit.row({
+      Kit.letter("q", { tap = "q", label = "Q", popup = { "Q" } }),
+      Kit.letter("w", { tap = "w", label = "W", popup = { "W" } }),
+      K.backspace {}
+    })
+  }
+}
+```
+
+- `K.keyboard(t)`：填充公共键盘字段。
+- `K.extend(base, t)`：基于已有布局派生变体。
+- `K.key(id, opts)`：按键样式 + 局部覆盖。
+- `K.shift` / `K.backspace` / `K.space` / `K.text` / `K.spacer`：常用按键。
+- `Kit.letter(style, spec)`：紧凑声明式按键，支持 `tap`、`long`、`up`/`down`、`label`、`symbol`、`popup`、`hint`、`font`、`width` 等。
+- `Kit.row(keys, opts)`：构造一行按键。
+- 度量常量集中在 `style/metrics.lua`（`offset` / `width` / `size` / `height`），布局中不要写散落的数字字面量。
+
+### 颜色与图片格式
+
+- 颜色支持 `#RRGGBB`、`#AARRGGBB`、`0xRRGGBB`、`0xAARRGGBB`、颜色名或调色板 token。
+- 按键或配色中的图片路径相对 `backgrounds/`，使用 `.9.png` 九宫格资源。
 
 ## 校验
 
-在仓库根目录运行：
+在 `themes/` 目录下运行 LuaLS 检查：
 
 ```bash
-lua5.5 tools/theme_check.lua
+lua-language-server --check=. --checklevel=Hint --logpath=/tmp/luals
 ```
 
-检查内容：
+说明：
 
-- 两个主题可加载
-- 键盘、配色、预设键数量
-- 样式高度
-- `safe_require` 目标存在
-- 旧 offset 字段与布局中的数字 offset 字面量
+- `.luarc.json` 已配置 Lua 5.5，并忽略旧备份目录；`doc/theme-dsl.lua` 提供类型补全和字段文档。
+- 旧脚本 `rime-config/tools/theme_check.lua` 是重构前的检查器，已不适用于当前目录式主题。
+- 主题内容完整校验以 LyraIME 的 `ThemeChecker` 与 `theme_stdlib.lua` 为准。

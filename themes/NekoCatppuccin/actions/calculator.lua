@@ -2,13 +2,16 @@
 -- 计算器动作与数学函数
 
 local function calc_func(name, expr)
-  return action { label = name, popup_label = name, text = (expr or name) .. "(){Left}" }
+  return action {
+    label = name, popup_label = name, text = (expr or name) .. "(){Left}"
+  }
 end
 
 return function(M)
   for _, name in ipairs({
-    "avg", "ncdf", "sum", "mul", "sqrt", "hypot", "mod", "exp", "expm1",
-    "erf", "erfc", "pow", "sin", "cos", "tan", "asin", "acos", "atan",
+    "avg", "ncdf", "sum", "mul", "sqrt", "hypot",
+    "mod", "exp", "expm1", "erf", "erfc", "pow",
+    "sin", "cos", "tan", "asin", "acos", "atan",
     "atan2", "log", "logn", "ceil", "floor", "shl", "shr"
   }) do
     local key = name:sub(1, 1):upper() .. name:sub(2)

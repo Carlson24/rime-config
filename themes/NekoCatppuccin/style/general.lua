@@ -37,7 +37,21 @@ local gs = style {
   sidebar_round_corner = -1,
   auto_caps = false,
   reset_ascii_mode_on_focus_change = false,
-  fonts = { candidate = 19, candidate_label = 15, comment = 8, key = 19, key_long = 16, label = 22, symbol = 10, hint = 9, popup = 20, sidebar = 18, liquid_tabs = 18, clipboard = 13, clipboard_category = 14 }
+  fonts = {
+    candidate = 19,
+    candidate_label = 15,
+    comment = 8,
+    key = 19,
+    key_long = 16,
+    label = 22,
+    symbol = 10,
+    hint = 9,
+    popup = 20,
+    sidebar = 18,
+    liquid_tabs = 18,
+    clipboard = 13,
+    clipboard_category = 14
+  }
 }
 
 return gs

@@ -24,6 +24,15 @@ local LITERAL_DEFAULTS = {
   hilited_label_color = "#2E81FF"
 }
 
+local function resolve_image(dir, value)
+  if type(value) == "string"
+      and value:sub(-6) == ".9.png"
+      and not value:find("/", 1, true) then
+    return dir .. value
+  end
+  return value
+end
+
 local function build(spec, mode, pair)
   local colors = {}
   local dir = spec.dir or ""
@@ -34,7 +43,7 @@ local function build(spec, mode, pair)
     colors[role] = value
   end
   for role, value in pairs(spec.colors or {}) do
-    colors[role] = value
+    colors[role] = resolve_image(dir, value)
   end
 
   local function fill(role, value)

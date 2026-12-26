@@ -5,10 +5,26 @@ local K = require("layouts.factory")
 local F = require("style.metrics")
 
 local HINTS = {
-  [2] = { [2] = "iu ei", [3] = "e uan", [4] = "ue üe un", [5] = "u i", [6] = "o uo ie" },
-  [3] = { [2] = "a ong iong", [3] = "ai en", [4] = "eng ang", [5] = "an uai ing", [6] = "iang uang" }
+  [2] = {
+    [2] = "iu ei",
+    [3] = "e uan",
+    [4] = "ue üe un",
+    [5] = "u i",
+    [6] = "o uo ie"
+  },
+  [3] = {
+    [2] = "a ong iong",
+    [3] = "ai en",
+    [4] = "eng ang",
+    [5] = "an uai ing",
+    [6] = "iang uang"
+  }
 }
-local LAST_ROW = { "ou ia ua", "ao ui ü", "in iao", "ian" }
+local LAST_ROW = {
+  "ou ia ua",
+  "ao ui ü",
+  "in iao",
+  "ian" }
 
 ---@param sidebar? boolean
 ---@return { hints: table, first_row: KeyboardRow }

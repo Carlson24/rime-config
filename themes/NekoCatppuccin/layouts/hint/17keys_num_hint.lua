@@ -14,10 +14,19 @@ return Overlay.apply(require("layouts.base.17keys_num"), {
       [7] = "ie uo"
     },
     [3] = {
-      [2] = "ai ue", [3] = "u", [4] = "eng ing", [5] = "e", [6] = "i", [7] = "an"
+      [2] = "ai ue",
+      [3] = "u",
+      [4] = "eng ing",
+      [5] = "e",
+      [6] = "i",
+      [7] = "an"
     },
     [4] = {
-      [2] = "iang ui", [3] = "ian uang", [4] = "ei un", [5] = "iu ou", [6] = "er ong"
+      [2] = "iang ui",
+      [3] = "ian uang",
+      [4] = "ei un",
+      [5] = "iu ou",
+      [6] = "er ong"
     }
   },
   opts = { rows = { [1] = composing_row } }

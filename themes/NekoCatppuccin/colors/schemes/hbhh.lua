@@ -16,17 +16,17 @@ return B.pair(
       hilited_text_color = "#FF1900",
       key_text_color = "#535353",
       off_key_text_color = "#323232",
-      hilited_off_key_back_color = "思无邪/纯真/灰白/gnh.9.png",
+      hilited_off_key_back_color = "gnh.9.png",
       on_key_text_color = "#E9300E",
       hilited_popup_back_color = "#3266A0",
       liquid_keyboard_divider_color = "#D0D3DC",
-      func_hilited_key_back_color = "思无邪/纯真/灰白/gnh.9.png",
-      comma_key_back_color = "思无邪/纯真/灰白/zj.9.png",
-      comma_hilited_key_back_color = "思无邪/纯真/灰白/zjh.9.png",
-      period_key_back_color = "思无邪/纯真/灰白/zj.9.png",
-      period_hilited_key_back_color = "思无邪/纯真/灰白/zjh.9.png",
-      enter_key_back_color = "思无邪/纯真/灰白/hc.9.png",
-      enter_hilited_key_back_color = "思无邪/纯真/灰白/hch.9.png",
+      func_hilited_key_back_color = "gnh.9.png",
+      comma_key_back_color = "zj.9.png",
+      comma_hilited_key_back_color = "zjh.9.png",
+      period_key_back_color = "zj.9.png",
+      period_hilited_key_back_color = "zjh.9.png",
+      enter_key_back_color = "hc.9.png",
+      enter_hilited_key_back_color = "hch.9.png",
       enter_key_text_color = "#F9F9F9",
       enter_key_symbol_color = "#F9F9F9"
     }
@@ -43,14 +43,14 @@ return B.pair(
       hilited_text_color = "#FF6666",
       key_text_color = "#DDDDDD",
       off_key_text_color = "#DDDDDD",
-      hilited_off_key_back_color = "思无邪/纯真/灰黑/gnh.9.png",
+      hilited_off_key_back_color = "gnh.9.png",
       on_key_text_color = "#E9300E",
       hilited_popup_back_color = "#3266A0",
-      func_hilited_key_back_color = "思无邪/纯真/灰黑/gnh.9.png",
-      comma_key_back_color = "思无邪/纯真/灰黑/zj.9.png",
-      comma_hilited_key_back_color = "思无邪/纯真/灰黑/zjh.9.png",
-      period_key_back_color = "思无邪/纯真/灰黑/zj.9.png",
-      period_hilited_key_back_color = "思无邪/纯真/灰黑/zjh.9.png"
+      func_hilited_key_back_color = "gnh.9.png",
+      comma_key_back_color = "zj.9.png",
+      comma_hilited_key_back_color = "zjh.9.png",
+      period_key_back_color = "zj.9.png",
+      period_hilited_key_back_color = "zjh.9.png"
     }
   }
 )

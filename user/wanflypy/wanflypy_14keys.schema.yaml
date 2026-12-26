@@ -17,7 +17,7 @@ __include: shared_config.yaml:/shared_config
 engine:
   __include: shared_config.yaml:/engine
   __patch:
-    filters/5+:
+    filters/4+:
       - rewriter@flypy_14
 
 flypy_14:

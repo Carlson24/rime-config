@@ -19,7 +19,6 @@ flypy:
     - rewriter/flypy/52_upz.txt
     - rewriter/flypy/53_qmz.txt
     - rewriter/flypy/82_upj.txt
-    - rewriter/flypy/83_pz.txt
 
 engine:
   processors:
@@ -61,10 +60,9 @@ engine:
   filters:
     - lua_filter@*moran_pin*pin_filter
     - lua_filter@*super_english*F
-    - lua_filter@*super_lookup
     - lua_filter@*super_comment_preedit
     - user_predict_filter
-    # schema 的 filters/5+ 会把 rewriter@flypy 插在这里
+    # schema 的 filters/4+ 会把 rewriter@flypy 插在这里
     - rewriter@others
     - rewriter@emoji
     - rewriter@kaomoji
@@ -87,12 +85,11 @@ ids_reverse:
   variant_trigger: "/" # 变体触发符号，输入该符号后会显示变体候选
   variant_replace_key: "Shift+V" # 用选中异体字替换 preedit 原字
   ids_commit_key: "Control+Shift+I" # 上屏高亮候选的 IDS 结构；留空关闭
-  search_prefix: "I"
-  search_tag: ids_reverse_search
-  search_tips: "〔部首拼音检字〕"
-  hybrid_prefix: "O"
-  hybrid_tag: ids_reverse_hybrid
-  hybrid_tips: "〔汉字部件检字〕"
+  tag: ids_reverse
+  search_prefix: "`"
+  search_tips: "〔拼音检字〕"
+  hybrid_prefix: "I"
+  hybrid_tips: "〔部件组字〕"
 
 calculator:
   prefix: V # 前缀，默认 V；设为空字符串可关闭前缀模式
@@ -287,11 +284,6 @@ shared_config:
     files:
       - rewriter/TWVariantsPhrases.txt
       - rewriter/TWVariants.txt
-
-  wanxiang_lookup:
-    key: "`"
-    tags: [abc]
-    aux_file: "flypy_aux.txt"
 
   editor:
     bindings:

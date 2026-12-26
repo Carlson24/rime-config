@@ -46,23 +46,33 @@ local rows = {
   calc_row {
     plain("(", A.Ceil, "ceil"),
     plain(")", A.Floor, "floor"),
-    plain("7"), plain("8"), plain("9"),
+    plain("7"),
+    plain("8"),
+    plain("9"),
     plain("*", "×")
   },
   calc_row {
     plain(A.Left, A.D2R, "d2r"),
     plain(A.Right, A.R2D, "r2d"),
-    plain("4"), Kit.letter("kp5", { tap = "5" }), plain("6"), plain("-")
+    plain("4"),
+    Kit.letter("kp5", { tap = "5" }),
+    plain("6"),
+    plain("-")
   },
   calc_row {
     plain("=", nil, "<<>>", { popup = { A.Shl, A.Shr } }),
     calc_label("π", "pi", { actions = { long_click = "exp(1)" }, label_symbol = { { text = "e" } } }),
-    plain("1"), plain("2"), plain("3"), plain("+")
+    plain("1"),
+    plain("2"),
+    plain("3"),
+    plain("+")
   },
   calc_row {
     Kit.letter("num", { tap = A.KeyboardDefault, label = "返回", ascii_label = "返回" }),
     Kit.letter("func", { tap = A.Formula, label = "算式", ascii_label = "算式" }),
-    plain(","), plain("0"), plain("."),
+    plain(","),
+    plain("0"),
+    plain("."),
     Kit.letter("enter", { tap = A.Enter, font = F.size.calc })
   }
 }

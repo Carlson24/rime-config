@@ -25,13 +25,25 @@ return K.extend(require("layouts.lssp.hint"), {
   dynamic_original = "wanlssp",
   rows = {
     [2] = dynamic_row({
-      "lssp_two_b1_bzy", "lssp_two_b1_pcy", "lssp_two_b1_msy", "lssp_two_b1_rf", "lssp_two_b1_zhz"
+      "lssp_two_b1_bzy",
+      "lssp_two_b1_pcy",
+      "lssp_two_b1_msy",
+      "lssp_two_b1_rf",
+      "lssp_two_b1_zhz"
     }),
     [3] = dynamic_row({
-      "lssp_two_b1_d", "lssp_two_b1_t", "lssp_two_b1_n", "lssp_two_b1_l", "lssp_two_b1_chc"
+      "lssp_two_b1_d",
+      "lssp_two_b1_t",
+      "lssp_two_b1_n",
+      "lssp_two_b1_l",
+      "lssp_two_b1_chc"
     }),
     [4] = dynamic_row({
-      "lssp_two_b1_gj", "lssp_two_b1_kq", "lssp_two_b1_hx", "lssp_two_b1_wy", "lssp_two_b1_shs"
+      "lssp_two_b1_gj",
+      "lssp_two_b1_kq",
+      "lssp_two_b1_hx",
+      "lssp_two_b1_wy",
+      "lssp_two_b1_shs"
     })
   }
 })

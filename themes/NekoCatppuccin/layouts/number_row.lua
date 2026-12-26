@@ -38,7 +38,9 @@ local number_row = function()
   }
 end
 
-local CANDIDATE_NAMES = { "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Zero" }
+local CANDIDATE_NAMES = {
+  "One", "Two", "Three", "Four", "Five",
+  "Six", "Seven", "Eight", "Nine", "Zero" }
 local composing_keys = {}
 for i, name in ipairs(CANDIDATE_NAMES) do
   composing_keys[i] = key { actions = { state = { composing = A["SelectCand" .. name] } } }

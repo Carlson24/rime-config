@@ -28,28 +28,62 @@ local rows = {
     digit_key("kp4", "4", "$", "GHI", { "g", "h", "i", "G", "H", "I" }),
     digit_key("kp5", "5", "%", "JKL", { "j", "k", "l", "J", "K", "L" }),
     digit_key("kp6", "6", "&", "MNO", { "m", "n", "o", "M", "N", "O" }),
-    Kit.letter("clear", { tap = A.SidebarClear, font = F.size.func, width = F.width.wide_func })
+    Kit.letter("clear",
+      { tap = A.SidebarClear, font = F.size.func, width = F.width.wide_func })
   }),
   Kit.row({
     K.spacer(0.15),
     digit_key("kp7", "7", "+", "PQRS", { "p", "q", "r", "s", "P", "Q", "R", "S" }),
     digit_key("kp8", "8", "-", "TUV", { "t", "u", "v", "T", "U", "V" }),
     digit_key("kp9", "9", "=", "WXYZ", { "w", "x", "y", "z", "W", "X", "Y", "Z" }),
-    Kit.letter("func", { tap = "@", font = F.size.func, width = F.width.wide_func })
+    Kit.letter("func",
+      { tap = "@", font = F.size.func, width = F.width.wide_func })
   }),
   Kit.row({
     Kit.letter("num",
-      { tap = A.KeyboardT9Number, state = { has_menu = A.Tab }, font = F.size.func, symbol = "ic@calculator-variant", symbol_as_text = true, popup = { A.Calculator, A.ThemeReload, A.Deploy }, width =
-      F.width.wide_func }),
+      {
+        tap = A.KeyboardT9Number,
+        state = { has_menu = A.Tab },
+        font = F.size.func,
+        symbol = "ic@calculator-variant",
+        symbol_as_text = true,
+        popup = { A.Calculator, A.ThemeReload, A.Deploy },
+        width =
+            F.width.wide_func
+      }),
     Kit.letter("slash",
-      { tap = "/", up = "[", down = A.SchemeList, font = F.size.func, symbol = "[", hint = "ic@list-box-outline", width =
-      F.width.t9_side }),
+      {
+        tap = "/",
+        up = "[",
+        down = A.SchemeList,
+        font = F.size.func,
+        symbol = "[",
+        hint = "ic@list-box-outline",
+        width =
+            F.width.t9_side
+      }),
     K.space {},
     Kit.letter("switch",
-      { tap = A.Keyboard45Eng, long = A.KeyboardList, up = "]", down = A.IMESwitch, font = F.size.func, symbol = "]", hint =
-      "ic@web", width = F.width.t9_side }),
+      {
+        tap = A.Keyboard45Eng,
+        long = A.KeyboardList,
+        up = "]",
+        down = A.IMESwitch,
+        font = F.size.func,
+        symbol = "]",
+        hint =
+        "ic@web",
+        width = F.width.t9_side
+      }),
     Kit.letter("enter",
-      { tap = A.Enter, long = A.ColorList, font = F.size.func, label = "enter_labels", width = F.width.wide_func })
+      {
+        tap = A.Enter,
+        long = A.ColorList,
+        font = F.size.func,
+        label =
+        "enter_labels",
+        width = F.width.wide_func
+      })
   })
 }
 

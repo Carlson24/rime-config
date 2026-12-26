@@ -6,8 +6,8 @@ local script_dir = script:match("^(.*)[/\\][^/\\]+$") or "."
 local root = script_dir .. "/.."
 
 package.path = table.concat({
-  root .. "/themes/lib/?.lua",
-  root .. "/themes/lib/?/init.lua",
+  root .. "/layouts/lib/?.lua",
+  root .. "/layouts/lib/?/init.lua",
   root .. "/themes/?.lua",
   root .. "/themes/?/init.lua",
   package.path
@@ -131,15 +131,15 @@ for _, expected in ipairs(themes) do
 end
 
 --- 2. safe_require 目标存在
-local lib_dir = root .. "/themes/lib/"
+local lib_dir = root .. "/layouts/lib/"
 local modules = {}
-for _, path in ipairs(list_lua_files(root .. "/themes/lib")) do
+for _, path in ipairs(list_lua_files(root .. "/layouts/lib")) do
   local name = path:sub(#lib_dir + 1):gsub("%.lua$", ""):gsub("/", ".")
   modules[name] = true
 end
 
 local missing = {}
-for _, path in ipairs(list_lua_files(root .. "/themes/lib")) do
+for _, path in ipairs(list_lua_files(root .. "/layouts/lib")) do
   local text = read_file(path)
   for modname in text:gmatch('safe_require%("([^"]+)"%)') do
     if not modules[modname] then
@@ -152,7 +152,7 @@ if #missing > 0 then
 end
 
 --- 3. 所有 lib 模块可独立加载（包括未注册到 preset_keyboards 的布局）
-for _, path in ipairs(list_lua_files(root .. "/themes/lib")) do
+for _, path in ipairs(list_lua_files(root .. "/layouts/lib")) do
   local name = path:sub(#lib_dir + 1):gsub("%.lua$", ""):gsub("/", ".")
   local ok, err = pcall(require, name)
   if not ok then
@@ -176,7 +176,7 @@ local offset_fields = {
   "key_hint_offset_y"
 }
 
-for _, path in ipairs(list_lua_files(root .. "/themes/lib")) do
+for _, path in ipairs(list_lua_files(root .. "/layouts/lib")) do
   local text = read_file(path)
   for _, field in ipairs(old_fields) do
     if text:find(field, 1, true) then
@@ -185,7 +185,7 @@ for _, path in ipairs(list_lua_files(root .. "/themes/lib")) do
   end
 end
 
-for _, path in ipairs(list_lua_files(root .. "/themes/lib/nekocat/layouts")) do
+for _, path in ipairs(list_lua_files(root .. "/layouts/lib/nekocat/layouts")) do
   local text = read_file(path)
   for _, field in ipairs(offset_fields) do
     local pattern = field .. "%s*=%s*%-?%d+"

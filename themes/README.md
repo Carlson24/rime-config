@@ -5,46 +5,47 @@
 ## 目录结构
 
 ```text
-themes/
-├── .luarc.json                    # LuaLS 配置
-├── README.md
-├── lib/
-│   ├── actions/                   # 共享动作模块（basic/editing/navigation/input/calculator）
-│   └── layout_metrics.lua         # 布局字号、宽度、偏移、行高
-├── layouts/
-│   └── NekoCatppuccin/
-│       ├── layouts.lua            # 独立键盘布局包入口
-│       └── layouts/
-│           ├── factory.lua        # K.keyboard/K.extend/K.key 等基础构造器
-│           ├── kit.lua            # 声明式按键与行构造辅助
-│           ├── hint_overlay.lua   # 助记布局差异覆盖
-│           ├── number_row.lua     # 共享数字行/选字行
-│           ├── action_row.lua     # 共享底部操作行
-│           ├── presets.lua        # 预设键盘注册表
-│           ├── base/              # 基础布局
-│           ├── hint/              # 助记布局
-│           ├── lssp/              # 李氏三拼动态布局
-│           └── special/           # 计算器、编辑、数字、设置
-├── NekoCatppuccin/
-│   ├── theme.lua                  # 主主题入口（目录式主题）
-│   ├── colors/
-│   │   ├── builder.lua            # 亮暗配对、图片路径与公共默认色
-│   │   ├── palettes/              # latte / mocha 调色板
-│   │   ├── schemes.lua            # 配色方案汇总
-│   │   └── schemes/               # 各系列配色（hbhh/lzyy/xgsq/fgly/sld/zjsh/rainbow）
-│   ├── style/
-│   │   └── general.lua            # GeneralStyle 全局样式
-│   └── ui/
-│       ├── candidates.lua         # 候选工具栏
-│       ├── toolbar.lua            # 工具栏
-│       ├── liquid.lua             # 液态键盘组装
-│       └── liquid/                # 液态键盘字符集数据
-├── NekoCatppuccinPad.lua          # 平板变体（extends = "NekoCatppuccin"）
-├── backgrounds/                   # 背景与九宫格图片资源
-├── doc/theme-dsl.lua              # DSL 权威类型/字段文档
-├── fcitx5-latte/                  # 桌面端 fcitx5 主题（与 LyraIME 无关）
-├── fcitx5-mocha/
-└── old-theme.tar.zst              # 旧主题备份归档
+rime-config/
+├── themes/
+│   ├── .luarc.json                # LuaLS 配置
+│   ├── README.md
+│   ├── NekoCatppuccin/
+│   │   ├── theme.lua              # 主主题入口（目录式主题）
+│   │   ├── colors/
+│   │   │   ├── builder.lua        # 亮暗配对、图片路径与公共默认色
+│   │   │   ├── palettes/          # latte / mocha 调色板
+│   │   │   ├── schemes.lua        # 配色方案汇总
+│   │   │   └── schemes/           # 各系列配色（hbhh/lzyy/xgsq/fgly/sld/zjsh/rainbow）
+│   │   ├── style/
+│   │   │   └── general.lua        # GeneralStyle 全局样式
+│   │   └── ui/
+│   │       ├── candidates.lua     # 候选工具栏
+│   │       ├── toolbar.lua        # 工具栏
+│   │       ├── liquid.lua         # 液态键盘组装
+│   │       └── liquid/            # 液态键盘字符集数据
+│   ├── NekoCatppuccinPad.lua      # 平板变体（extends = "NekoCatppuccin"）
+│   ├── backgrounds/               # 背景与九宫格图片资源
+│   ├── doc/theme-dsl.lua          # DSL 权威类型/字段文档
+│   ├── fcitx5-latte/              # 桌面端 fcitx5 主题（与 LyraIME 无关）
+│   ├── fcitx5-mocha/
+│   └── old-theme.tar.zst          # 旧主题备份归档
+└── layouts/
+    ├── NekoCatppuccin/
+    │   ├── layouts.lua            # 独立键盘布局包入口
+    │   └── layouts/
+    │       ├── factory.lua        # K.keyboard/K.extend/K.key 等基础构造器
+    │       ├── kit.lua            # 声明式按键与行构造辅助
+    │       ├── hint_overlay.lua   # 助记布局差异覆盖
+    │       ├── number_row.lua     # 共享数字行/选字行
+    │       ├── action_row.lua     # 共享底部操作行
+    │       ├── presets.lua        # 预设键盘注册表
+    │       ├── base/              # 基础布局
+    │       ├── hint/              # 助记布局
+    │       ├── lssp/              # 李氏三拼动态布局
+    │       └── special/           # 计算器、编辑、数字、设置
+    └── lib/
+        ├── actions/               # 共享动作模块（basic/editing/navigation/input/calculator）
+        └── layout_metrics.lua     # 布局字号、宽度、偏移、行高
 ```
 
 ## 运行时约束
@@ -52,8 +53,11 @@ themes/
 - 主题可以使用单文件 `<themes>/<id>.lua`，也可以使用目录式 `<themes>/<id>/theme.lua`。
 - 当前主主题 `NekoCatppuccin` 使用目录式入口 `NekoCatppuccin/theme.lua`。
 - 主题模块通过主题相对路径 `require("模块路径")` 加载，搜索目录为入口所在目录及其所有子目录；`safe_require` 是兼容别名。
-- 键盘布局已与视觉主题分离为独立布局包：`<themes>/layouts/<id>/layouts.lua` 返回 `layout_package { keyboards = ... }`；布局包搜索目录为包目录及其子目录，并可加载 `lib/` 下的共享模块。
+- 键盘布局已与视觉主题分离为独立布局包：仓库中使用同级 `themes/` 与 `layouts/` 文件夹；设备运行时分别为 `<files>/themes/` 与 `<files>/layouts/`。
+- 布局包入口为 `<layouts>/<id>/layouts.lua`，返回 `layout_package { keyboards = ... }`；布局包搜索目录为包目录及其子目录，并可加载 `<layouts>/lib/` 下的共享模块（仓库中即 `layouts/lib/`）。
+- 主题与布局分别缓存：主题缓存位于 `<files>/themes/build/<id>.json`，布局包缓存位于 `<files>/layouts/build/<id>.json`；共享 `layouts/lib/` 变更会同时使相关主题与布局缓存失效。
 - 主题通过可选字段 `layout_package` 指定默认布局包 id；留空时使用主题 id，仍不存在时回退到内置布局包 `catppuccin`。
+- 旧版本设备上嵌套在 `<files>/themes/layouts`、`<files>/themes/lib` 的目录需分别移动到同级 `<files>/layouts`、`<files>/layouts/lib`；应用只读取新路径。
 - 主题根字段 `preset_keyboards` 已移除；旧主题中的该字段会触发主题校验迁移提示。
 - `backgrounds/` 中的资源由配色方案按相对路径引用，不能随意移动。
 - `fcitx5-*` 是桌面端 fcitx5 主题，与 LyraIME 运行时无关。

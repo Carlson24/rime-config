@@ -19,11 +19,9 @@ rime-config/
     │   │   ├── palettes/              # latte / mocha 调色板
     │   │   ├── schemes.lua            # 配色方案汇总
     │   │   └── schemes/               # 各系列配色（hbhh/lzyy/xgsq/fgly/sld/zjsh/rainbow）
-    │   ├── style/
-    │   │   └── general.lua            # GeneralStyle 全局样式
-    │   └── ui/
-    │       ├── candidates.lua         # 候选工具栏
-    │       └── toolbar.lua            # 工具栏
+    │   ├── style.lua                  # GeneralStyle 全局样式
+    │   ├── candidates.lua             # 候选工具栏样式（含暂留的长按菜单配置）
+    │   └── toolbar.lua                # 顶部工具栏样式模板
     ├── layouts/
     │   └── NekoCatppuccin/            # 独立键盘布局包
     │       ├── layouts.lua            # 布局包入口
@@ -38,11 +36,10 @@ rime-config/
     │       │   └── lssp_factory.lua   # 李氏三拼动态布局生成工厂
     │       ├── keyboards/
     │       │   ├── base/              # 基础布局
-    │       │   ├── hints/             # 助记布局
+    │       │   ├── hints/             # 助记布局与 14keys_flypy 共享模块
     │       │   ├── lssp/              # 李氏三拼布局
     │       │   └── special/           # 计算器、编辑、数字、设置
     │       └── data/
-    │           ├── hints/             # 14 键小鹤助记数据
     │           ├── lssp.lua           # 李氏三拼共享拼音数据
     │           └── liquid/            # 液态键盘字符集数据
     ├── backgrounds/                   # 背景与九宫格图片资源
@@ -64,6 +61,9 @@ rime-config/
 - 按键列表与液态键盘分类不属于 `layout_package`：分别由 `<themes>/layouts/<id>/key_list.lua`、`<themes>/layouts/<id>/liquid_keyboards.lua` 独立加载并独立缓存，不写入 `layouts.lua`。
 - 侧栏结构、几何、符号与圆角参数（全部 `sidebar_*`）由布局包的 `TextKeyboard` 字段提供，App 不再提供侧栏覆盖。
 - 工具栏/候选栏/候选菜单的预设按键列表在 App 设置中以图形化界面选择启用项与顺序；视觉样式仍由主题提供。
+- 主题 `toolbar.lua` 与 `candidates.lua` 的 `buttons` 仅作为按钮样式模板（背景、前景颜色、字号、内边距、尺寸），不再定义 `action`、长按动作或图标；动作与图标由布局包 `key_list.lua` 提供。
+- 顶部工具栏默认不启用主按钮和普通按钮，需由 App 偏好 `toolbar_selected_keys` 选择；样式的 `primary_button`、`buttons` 与 `back_style` 仍由主题提供。
+- 候选栏按钮可通过 `key_list.lua` 中预设的 `default = true` 标记默认启用；候选长按菜单 `popup` / `popup_by_type` 的迁移暂缓，当前保留主题中的既有配置。
 - 液态键盘分类定义位于布局包，App 设置可启用及排序分类；网格 `columns`、`rows`、`bottom_padding` 由 App 设置提供。
 - 键盘高度由 App 设置以百分比提供（竖屏/横屏分别设置，基准为当前方向屏幕总高度），主题与布局不再提供 `keyboard_height` / `keyboard_height_land`。
 - 候选栏/注释区几何与显示参数、布局包默认选择均由 App 设置提供；主题不再包含 `layout_package` 与 `liquid_keyboard`。
@@ -83,7 +83,7 @@ local theme = theme {
   name = "MyTheme",
   version = "1.0",
   author = "Author",
-  style = require("style.general"),
+  style = require("style"),
   appearance = {
     light = "default",
     dark = "default_dark"
@@ -96,8 +96,8 @@ local theme = theme {
   key_styles = {
     -- 可选：覆盖或扩展内置按键样式
   },
-  candidates_tool = require("ui.candidates"),
-  tool_bar = require("ui.toolbar")
+  candidates_tool = require("candidates"),
+  tool_bar = require("toolbar")
 }
 
 return theme
@@ -137,7 +137,7 @@ return layout_package {
 
 - 布局包与视觉主题分别选择、分别缓存；默认布局包由 App 设置决定。
 - 布局顺序已迁移到 App 设置中管理（「主题 → 键盘布局顺序」）。
-- `key_list.lua` 声明 `toolbar`、`candidate_bar`、`candidate_popup` 三组预设按键，App 设置只负责选择启用项和排序。
+- `key_list.lua` 声明 `toolbar`、`candidate_bar`、`candidate_popup` 三组预设按键，App 设置只负责选择启用项和排序；`default = true` 可标记候选栏默认启用的预设。
 - `liquid_keyboards.lua` 聚合 `data/liquid/*` 中的分类数据，支持普通字符集、符号、历史记录等分类。
 - 旧主题中的 `keyboard_order`、`preset_keyboards`、`layout_package`、`liquid_keyboard` 字段会触发主题校验迁移提示。
 
@@ -219,7 +219,7 @@ local kb = K.keyboard {
 - `Kit.row(keys, opts)`：构造一行按键。
 - `Rows.number_row()` / `Rows.composing_row` / `Rows.action_row(opts)`：共享数字行、选字行和操作行。
 - 预设布局统一在 `lib/registry.lua` 中注册，派生变体（`english`、`t9_number`、动态 `lssp_*`）也在此集中处理。
-- 度量常量集中在 `lib/layout_metrics.lua`（`offset` / `width` / `size` / `scale` / `height`），布局中不要写散落的数字字面量。
+- 度量常量集中在 `themes/lib/layout_metrics.lua`（`offset` / `width` / `size` / `scale` / `height`），布局中不要写散落的数字字面量。
 
 ### 颜色与图片格式
 

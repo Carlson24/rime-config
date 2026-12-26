@@ -33,10 +33,10 @@ return key_list {
     { id = "paste", name = "粘贴", group = "编辑", icon = "ic@content-paste", action = A.Paste }
   },
   candidate_bar = {
-    { id = "cand_up", name = "上翻", icon = "ic@arrow-up-bold", action = A.Up },
-    { id = "cand_down", name = "下翻", icon = "ic@arrow-down-bold", action = A.Down },
-    { id = "cand_backspace", name = "退格", icon = "ic@backspace-outline", action = A.BackSpace },
-    { id = "cand_commit", name = "提交预编辑", icon = "ic@keyboard-return", action = A.CommitPreedit }
+    { id = "cand_up", name = "上翻", icon = "ic@arrow-up-bold", action = A.Up, default = true },
+    { id = "cand_down", name = "下翻", icon = "ic@arrow-down-bold", action = A.Down, default = true },
+    { id = "cand_backspace", name = "退格", icon = "ic@backspace-outline", action = A.BackSpace, default = true },
+    { id = "cand_commit", name = "提交预编辑", icon = "ic@keyboard-return", action = A.CommitPreedit, default = true }
   },
   candidate_popup = {
     { id = "pin", name = "置顶", label = "置顶", action = A.CandPin },

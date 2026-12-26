@@ -1,15 +1,14 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- 候选工具栏与长按菜单配置
+-- 候选工具栏样式与候选长按菜单配置
+-- 长按菜单（popup / popup_by_type）暂保留现状，后续单独重做迁移
 
 local A = require("actions")
 
 local BUTTON_FONT_SIZE = 14
 
-local function nav_button(action, style)
+local function button_style()
   return btn {
-    action = action,
     foreground = fg {
-      style = style,
       font_size = BUTTON_FONT_SIZE,
       padding = 2,
       normal = "text_color"
@@ -23,10 +22,7 @@ return {
   background = "back_color",
   separator_color = "back_color",
   buttons = {
-    nav_button(A.Up, "ic@arrow-up-bold"),
-    nav_button(A.Down, "ic@arrow-down-bold"),
-    nav_button(A.BackSpace, "ic@backspace-outline"),
-    nav_button(A.CommitPreedit, "ic@keyboard-return")
+    button_style()
   },
 
   -- 候选词长按菜单

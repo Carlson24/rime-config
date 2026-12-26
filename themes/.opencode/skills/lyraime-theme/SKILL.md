@@ -67,8 +67,9 @@ themes/
 │   │   ├── palettes/{latte,mocha}.lua
 │   │   └── schemes.lua
 │   ├── colors/schemes/*.lua
-│   ├── style/general.lua
-│   └── ui/{candidates,toolbar}.lua
+│   ├── style.lua
+│   ├── candidates.lua
+│   └── toolbar.lua
 ├── layouts/
 │   └── NekoCatppuccin/              # 独立布局包
 │       ├── layouts.lua              # 入口
@@ -83,11 +84,10 @@ themes/
 │       │   └── lssp_factory.lua     # 李氏三拼动态布局工厂
 │       ├── keyboards/
 │       │   ├── base/                # 基础布局
-│       │   ├── hints/               # 助记布局
+│       │   ├── hints/               # 助记布局与 14keys_flypy 共享模块
 │       │   ├── lssp/                # 李氏三拼布局
 │       │   └── special/             # 计算器、编辑、数字、设置
 │       └── data/
-│           ├── hints/14keys_flypy.lua
 │           ├── lssp.lua
 │           └── liquid/{symbols,emoji,scripts}.lua
 ├── backgrounds/
@@ -126,7 +126,7 @@ return theme {
   version = "5.6",
   author = "作者",
   extends = "BaseTheme",          -- 可选：字符串或字符串列表
-  style = require("style.general"),
+  style = require("style"),
   appearance = { light = "default", dark = "default_dark" },
   palettes = {
     latte = palette(require("colors.palettes.latte")),
@@ -134,8 +134,8 @@ return theme {
   },
   preset_color_schemes = require("colors.schemes"),
   key_styles = { ... },           -- 可选：覆盖或扩展内置按键样式
-  candidates_tool = require("ui.candidates"),
-  tool_bar = require("ui.toolbar")
+  candidates_tool = require("candidates"),
+  tool_bar = require("toolbar")
 }
 ```
 
@@ -146,10 +146,13 @@ return theme {
 - `appearance` 指定默认亮/暗配色方案 id。
 - 已移除的根字段（会由主题校验给出迁移提示）：`preset_keyboards`、`keyboard_order`、`layout_package`、`liquid_keyboard`、`preset_keys`、`fallback_colors`。
 - 侧栏、候选/注释几何、液态网格、键盘高度百分比、布局包选择均由 App 设置提供，不要写入主题或布局包。
+- 主题 `toolbar.lua` 与 `candidates.lua` 的 `buttons` 只作为按钮样式模板，不再填写 `action`、`long_press_action` 或图标；动作与图标由布局包 `key_list.lua` 提供。
+- 顶部工具栏默认不启用主按钮和普通按钮（App 偏好为空时不显示按钮）；`primary_button`、`buttons`、`back_style` 仅提供主题视觉样式。
+- 候选栏默认按钮由 `key_list.candidate_bar` 预设的 `default = true` 决定；候选长按菜单 `popup` / `popup_by_type` 迁移暂缓，当前保留既有配置。
 
 ## 动作 `action { ... }`
 
-动作定义与布局分离，通常放在共享库 `themes/lib/actions/`；主题 `ui/*` 和布局包都通过 `require("actions")` 引用。
+动作定义与布局分离，通常放在共享库 `themes/lib/actions/`；布局包通过 `require("actions")` 引用。主题 `toolbar.lua` 不再引用动作；暂留的候选长按菜单配置仍可引用 `actions`。
 
 ```lua
 local A = {}
@@ -277,7 +280,7 @@ return key_list {
     { id = "settings", name = "键盘设置", group = "常用", icon = "ic@cogs", action = A.KeyboardSettings }
   },
   candidate_bar = {
-    { id = "cand_up", name = "上翻", icon = "ic@arrow-up-bold", action = A.Up }
+    { id = "cand_up", name = "上翻", icon = "ic@arrow-up-bold", action = A.Up, default = true }
   },
   candidate_popup = {
     { id = "pin", name = "置顶", label = "置顶", action = A.CandPin }
@@ -286,8 +289,31 @@ return key_list {
 ```
 
 - 每组预设按键 `id` 必须唯一且非空。
+- `default = true` 标记候选栏默认启用的预设。
 - App 设置只选择启用项与顺序，不在其中修改图标或样式。
-- 视觉工具栏样式仍由主题 `tool_bar` / `candidates_tool` 提供。
+- 视觉工具栏样式仍由主题 `toolbar` / `candidates_tool` 提供。
+
+## 工具栏与候选栏样式
+
+主题 `toolbar.lua` / `candidates.lua` 只保留视觉样式：
+
+```lua
+return toolbar {
+  back_style = "ic@chevron-triple-left",
+  primary_button = btn {
+    background = bg { type = "circle", normal = "none", highlight = "hilited_candidate_button_color" },
+    foreground = fg { normal = "text_color", font_size = 18, padding = 2 }
+  },
+  buttons = {
+    btn { foreground = fg { normal = "text_color", font_size = 18, padding = 2 } }
+  }
+}
+```
+
+- `buttons` 是按钮样式模板列表，不包含动作或图标。
+- 顶部工具栏默认空，实际按钮来自 App 选择与 `key_list.toolbar`；样式模板由主题提供。
+- 候选栏按钮来自 App 选择或 `key_list.candidate_bar` 的 `default = true` 预设，样式模板由主题 `candidates_tool.buttons` 提供。
+- 候选长按菜单 `popup` / `popup_by_type` 暂不迁移，保留当前主题配置。
 
 ## 液态键盘分类 `liquid_keyboards`
 
@@ -378,7 +404,7 @@ key { style = "enter", actions = { click = "Return" } }
 ## 助记与动态布局
 
 - 助记布局通过 `lib/hint_overlay.lua` 的 `Overlay.apply(base, spec)` 叠加 `rows` 数据；只声明差异按键，其余字段沿用基础布局。
-- 14 键小鹤助记数据在 `data/hints/14keys_flypy.lua`，普通版与侧栏版共用。
+- 14 键小鹤助记共享模块在 `keyboards/hints/14keys_flypy.lua`，普通版与侧栏版共用。
 - 李氏三拼共享数据在 `data/lssp.lua`，动态布局生成逻辑在 `lib/lssp_factory.lua`；动态键盘模块位于 `keyboards/lssp/`。
 - 动态布局 id 由 `lib/registry.lua` 统一注册，供 App 的布局列表与布局切换使用。
 
@@ -405,11 +431,12 @@ key { style = "enter", actions = { click = "Return" } }
 
 1. 主题入口为 `<id>.lua` 或 `<id>/theme.lua`，顶层 `theme { ... }` 并 `return theme`。
 2. 布局包入口为 `layouts/<id>/layouts.lua`，顶层 `layout_package { ... }` 并 `return layout_package { ... }`。
-3. 模块使用相对 `require("...")`：主题内为 `style.general`/`ui.*`/`colors.*`，布局包内为 `lib.*`/`keyboards.*`/`data.*`，共享为 `actions`/`layout_metrics`。
+3. 模块使用相对 `require("...")`：主题内为 `style`/`candidates`/`toolbar`/`colors.*`，布局包内为 `lib.*`/`keyboards.*`/`data.*`，共享为 `actions`/`layout_metrics`。
 4. 按键动作用 `actions = { click = ... }`，动作定义用 `action { ... }`；不要使用 `preset_keys` / `pk`。
 5. 不写 `keyboard_order`、`preset_keyboards`、`layout_package`、`liquid_keyboard`、`keyboard_height`、`fallback_colors`、`lazy_double_click`、`light_scheme`、`dark_scheme` 等已移除字段。
 6. 配色角色/按键样式字段名与 `doc/theme-dsl.lua` 一致；优先使用 `style = "q"` / `"func"` 等内置样式。
 7. 配色中的图片路径必须存在于 `backgrounds/` 下对应位置。
-8. 修改 `key_list.lua` 后确认各组 `id` 唯一且非空；修改 `liquid_keyboards.lua` 后确认分类 `id` 唯一且非空。
+8. 修改 `key_list.lua` 后确认各组 `id` 唯一且非空；确认需要默认启用的候选栏按钮标有 `default = true`；修改 `liquid_keyboards.lua` 后确认分类 `id` 唯一且非空。
 9. 修改 `lib/registry.lua` 后确认所有布局 id 唯一，且 App 设置的布局引用仍然有效。
 10. 修改共享库 `themes/lib/` 或布局包后清除对应缓存，或依赖 App 的共享库修改时间检测自动失效缓存。
+11. 主题 `toolbar.lua` / `candidates.lua` 的按钮样式模板不要填写 `action`、`long_press_action` 或图标；动作与图标只放在 `key_list.lua`。

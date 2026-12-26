@@ -10,7 +10,7 @@ local theme = theme {
   version = "5.6",
   author = "Carlson24(鹤衔春雪)",
 
-  style = require("style.general"),
+  style = require("style"),
 
   palettes = {
     latte = palette(require("colors.palettes.latte")),
@@ -23,8 +23,8 @@ local theme = theme {
   },
 
   preset_color_schemes = require("colors.schemes"),
-  candidates_tool = require("ui.candidates"),
-  tool_bar = require("ui.toolbar")
+  candidates_tool = require("candidates"),
+  tool_bar = require("toolbar")
 }
 
 return theme

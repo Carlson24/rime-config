@@ -149,12 +149,13 @@ return theme {
 - 主题 `toolbar.lua` 与 `candidates.lua` 的 `buttons` 只作为按钮样式模板，不再填写 `action`、`long_press_action` 或图标；动作与图标由布局包 `key_list.lua` 提供。
 - 顶部工具栏默认不启用主按钮和普通按钮（App 偏好为空时不显示按钮）；`primary_button`、`buttons`、`back_style` 仅提供主题视觉样式。
 - 候选栏默认按钮由 `key_list.candidate_bar` 预设的 `default = true` 决定。
-- 主题 `candidates_tool` 只保留默认菜单 `popup`、默认 `popup_width` 和视觉样式；`popup_by_type` 已迁移到 App，主题中填写会触发校验迁移提示。
-- App 中可自定义候选类型、各类型菜单及 `popup_width`；类型宽度未设置（0）时回退主题默认宽度，候选类型未匹配时使用默认菜单与默认宽度。
+- 主题 `candidates_tool` 只保留视觉样式；默认菜单 `popup`、默认 `popup_width`、`popup_by_type` 均已迁移到 App，主题中填写会触发校验迁移提示。
+- App 中可自定义默认菜单、候选类型、各类型菜单及 `popup_width`；默认宽度是 App 固定常量 `65dp`，类型宽度未设置（0）时回退该固定默认值，候选类型未匹配时使用默认菜单与默认宽度。
+- 默认菜单为空时，候选长按显示“忘记此词”兜底项，需用户手动点击后才删除候选。
 
 ## 动作 `action { ... }`
 
-动作定义与布局分离，通常放在共享库 `themes/lib/actions/`；布局包通过 `require("actions")` 引用。主题 `toolbar.lua` 不再引用动作；主题默认候选长按菜单配置仍可引用 `actions`。
+动作定义与布局分离，放在共享库 `themes/lib/actions/`；布局包通过 `require("actions")` 引用。主题 `toolbar.lua` 与 `candidates.lua` 均不再引用动作。
 
 ```lua
 local A = {}
@@ -315,7 +316,8 @@ return toolbar {
 - `buttons` 是按钮样式模板列表，不包含动作或图标。
 - 顶部工具栏默认空，实际按钮来自 App 选择与 `key_list.toolbar`；样式模板由主题提供。
 - 候选栏按钮来自 App 选择或 `key_list.candidate_bar` 的 `default = true` 预设，样式模板由主题 `candidates_tool.buttons` 提供。
-- 候选长按菜单默认项 `popup`、默认宽度 `popup_width` 与菜单文字样式由主题提供；按候选类型区分的菜单与宽度由 App 设置保存并在运行时匹配。
+- 候选长按菜单默认项、按类型区分的菜单与宽度由 App 设置保存并在运行时匹配；主题只提供菜单文字样式。
+- 默认菜单为空时运行时显示“忘记此词”，手动点击后才删除候选。
 
 ## 液态键盘分类 `liquid_keyboards`
 

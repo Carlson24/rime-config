@@ -20,7 +20,7 @@ rime-config/
     │   │   ├── schemes.lua            # 配色方案汇总
     │   │   └── schemes/               # 各系列配色（hbhh/lzyy/xgsq/fgly/sld/zjsh/rainbow）
     │   ├── style.lua                  # GeneralStyle 全局样式
-    │   ├── candidates.lua             # 候选工具栏样式与默认候选长按菜单
+    │   ├── candidates.lua             # 候选工具栏与长按菜单样式
     │   └── toolbar.lua                # 顶部工具栏样式模板
     ├── layouts/
     │   └── NekoCatppuccin/            # 独立键盘布局包
@@ -64,8 +64,9 @@ rime-config/
 - 主题 `toolbar.lua` 与 `candidates.lua` 的 `buttons` 仅作为按钮样式模板（背景、前景颜色、字号、内边距、尺寸），不再定义 `action`、长按动作或图标；动作与图标由布局包 `key_list.lua` 提供。
 - 顶部工具栏默认不启用主按钮和普通按钮，需由 App 偏好 `toolbar_selected_keys` 选择；样式的 `primary_button`、`buttons` 与 `back_style` 仍由主题提供。
 - 候选栏按钮可通过 `key_list.lua` 中预设的 `default = true` 标记默认启用。
-- 主题 `candidates_tool` 只保留默认候选长按菜单（`popup`）、默认 `popup_width` 及菜单样式；`popup_by_type` 已迁移到 App，主题中旧的 `popup_by_type` 会触发主题校验迁移提示。
-- 用户可在 App 的候选长按菜单设置中自定义候选类型（如 `pinned`、`user_phrase`）、各类型对应的菜单项顺序和 `popup_width`；类型宽度为 0 或未设置时沿用主题默认 `popup_width`，未匹配类型时使用默认菜单和默认宽度。
+- 主题 `candidates_tool` 只保留候选栏按钮样式模板与长按菜单文字样式；默认 `popup` 菜单、默认 `popup_width`、`popup_by_type` 均已迁移到 App，主题中填写这些字段会触发校验迁移提示。
+- 默认候选长按菜单由 App 设置管理；默认宽度为 App 固定常量 `65dp`。用户可在 App 中自定义默认菜单、候选类型、各类型菜单和类型 `popup_width`；类型宽度为 0 或未设置时使用固定默认 `65dp`，未匹配类型时使用默认菜单与默认宽度。
+- 默认长按菜单为空时，长按候选显示仅含“忘记此词”的菜单，必须手动点击该项才会删除候选。
 - 液态键盘分类定义位于布局包，App 设置可启用及排序分类；网格 `columns`、`rows`、`bottom_padding` 由 App 设置提供。
 - 键盘高度由 App 设置以百分比提供（竖屏/横屏分别设置，基准为当前方向屏幕总高度），主题与布局不再提供 `keyboard_height` / `keyboard_height_land`。
 - 候选栏/注释区几何与显示参数、布局包默认选择均由 App 设置提供；主题不再包含 `layout_package` 与 `liquid_keyboard`。

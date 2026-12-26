@@ -1,8 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- 候选工具栏样式与默认候选长按菜单配置
--- 候选类型菜单由 App 设置管理
-
-local A = require("actions")
+-- 候选工具栏与候选长按菜单视觉样式
+-- 默认菜单、自定义类型菜单与类型宽度均由 App 设置管理
 
 local BUTTON_FONT_SIZE = 14
 
@@ -25,12 +23,8 @@ return {
     button_style()
   },
 
-  -- 默认候选词长按菜单
-  popup_width = 65,
+  -- 候选词长按菜单样式
   popup_text_size = 16,
   popup_text_color = "text_color",
-  popup_background_color = "back_color",
-  popup = {
-    { action = A.CandPin, label = "置顶" }
-  }
+  popup_background_color = "back_color"
 }

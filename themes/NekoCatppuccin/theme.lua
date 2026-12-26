@@ -28,7 +28,6 @@ local theme = theme {
   preset_color_schemes = require("colors.schemes"),
   candidates_tool = require("ui.candidates"),
   tool_bar = require("ui.toolbar"),
-  keyboard_order = require("keyboard_order"),
   preset_keyboards = require("layouts.presets"),
   liquid_keyboard = require("ui.liquid")
 }

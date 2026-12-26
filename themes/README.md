@@ -10,7 +10,6 @@ themes/
 ├── README.md
 ├── NekoCatppuccin/
 │   ├── theme.lua                  # 主主题入口（目录式主题）
-│   ├── keyboard_order.lua         # 选择布局对话框的布局顺序
 │   ├── actions/                   # 动作模块（basic/editing/navigation/input/calculator）
 │   ├── colors/
 │   │   ├── builder.lua            # 亮暗配对、图片路径与公共默认色
@@ -75,7 +74,6 @@ local theme = theme {
   key_styles = {
     -- 可选：覆盖或扩展内置按键样式
   },
-  keyboard_order = require("keyboard_order"),
   preset_keyboards = require("layouts.presets"),
   candidates_tool = require("ui.candidates"),
   tool_bar = require("ui.toolbar"),
@@ -115,24 +113,9 @@ return theme {
 }
 ```
 
-### 布局排序 `keyboard_order`
+### 布局排序
 
-主题根表可配置 `keyboard_order`，控制选择布局对话框、`.prior` / `.next` 切换以及智能匹配的布局遍历顺序。未列出的布局按默认顺序追加在末尾；重复、空值或未知布局 id 会在主题校验中报错。
-
-建议放在独立文件中维护，例如 `keyboard_order.lua`：
-
-```lua
-return {
-  "default",
-  "english",
-  "wanflypy",
-  "wanlssp"
-}
-```
-
-```lua
-keyboard_order = require("keyboard_order")
-```
+布局顺序已迁移到 App 设置中管理（「主题 → 键盘布局顺序」），不再属于主题字段；主题只提供 `preset_keyboards` 中存在的布局集合。旧主题中的 `keyboard_order` 字段会触发主题校验迁移提示。
 
 ### 动作
 

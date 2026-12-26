@@ -11,8 +11,7 @@ function K.keyboard(t)
   return keyboard(merge({
     author = "Carlson24(鹤衔春雪)",
     ascii_mode = false,
-    label_transform = "NONE",
-    lock = false
+    label_transform = "NONE"
   }, t))
 end
 

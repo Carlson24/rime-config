@@ -52,6 +52,5 @@ local rows = {
 
 return K.keyboard {
   name = "设置与导航",
-  navbar = true,
   rows = rows
 }

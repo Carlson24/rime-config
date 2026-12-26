@@ -24,7 +24,6 @@ local gs = style {
   popup_width = 38,
   popup_height = 50,
   popup_key_height = 52,
-  enter_label_mode = 3,
   enter_labels = { -- [EnterLabel] 回车键文本
     go = "ic@web",
     done = "ic@check",
@@ -35,8 +34,6 @@ local gs = style {
     default = "ic@keyboard_return"
   },
   sidebar_round_corner = -1,
-  auto_caps = false,
-  reset_ascii_mode_on_focus_change = false,
   fonts = {
     candidate = 19,
     candidate_label = 15,

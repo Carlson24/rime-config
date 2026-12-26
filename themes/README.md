@@ -21,8 +21,7 @@ rime-config/
 │   │   └── ui/
 │   │       ├── candidates.lua     # 候选工具栏
 │   │       ├── toolbar.lua        # 工具栏
-│   │       ├── liquid.lua         # 液态键盘组装
-│   │       └── liquid/            # 液态键盘字符集数据
+│   │       └── liquid.lua         # 液态键盘网格默认值
 │   ├── NekoCatppuccinPad.lua      # 平板变体（extends = "NekoCatppuccin"）
 │   ├── backgrounds/               # 背景与九宫格图片资源
 │   ├── doc/theme-dsl.lua          # DSL 权威类型/字段文档
@@ -32,12 +31,15 @@ rime-config/
 └── layouts/
     ├── NekoCatppuccin/
     │   ├── layouts.lua            # 独立键盘布局包入口
+    │   ├── key_list.lua           # 工具栏/候选菜单预设按键列表（独立加载）
+    │   ├── liquid_keyboards.lua   # 液态键盘分类入口（独立加载）
     │   └── layouts/
     │       ├── factory.lua        # K.keyboard/K.extend/K.key 等基础构造器
     │       ├── kit.lua            # 声明式按键与行构造辅助
     │       ├── hint_overlay.lua   # 助记布局差异覆盖
     │       ├── number_row.lua     # 共享数字行/选字行
     │       ├── action_row.lua     # 共享底部操作行
+    │       ├── liquid/            # 液态键盘分类与字符集数据
     │       ├── presets.lua        # 预设键盘注册表
     │       ├── base/              # 基础布局
     │       ├── hint/              # 助记布局
@@ -56,6 +58,9 @@ rime-config/
 - 键盘布局已与视觉主题分离为独立布局包：仓库中使用同级 `themes/` 与 `layouts/` 文件夹；设备运行时分别为 `<files>/themes/` 与 `<files>/layouts/`。
 - 布局包入口为 `<layouts>/<id>/layouts.lua`，返回 `layout_package { keyboards = ... }`；布局包搜索目录为包目录及其子目录，并可加载 `<layouts>/lib/` 下的共享模块（仓库中即 `layouts/lib/`）。
 - 主题与布局分别缓存：主题缓存位于 `<files>/themes/build/<id>.json`，布局包缓存位于 `<files>/layouts/build/<id>.json`；共享 `layouts/lib/` 变更会同时使相关主题与布局缓存失效。
+- 按键列表与液态键盘分类不属于 `layout_package`：分别由 `<layouts>/<id>/key_list.lua`、`<layouts>/<id>/liquid_keyboards.lua` 独立加载并独立缓存，不会写入 `layouts.lua`。
+- 工具栏/候选栏/候选菜单的预设按键列表在 App 设置中以图形化界面选择启用项与顺序；视觉样式仍由主题提供。
+- 液态键盘分类定义位于布局包，App 设置可启用及排序分类；主题 `liquid_keyboard` 只保留 `columns`、`rows`、`bottom_padding`。
 - 主题通过可选字段 `layout_package` 指定默认布局包 id；留空时使用主题 id，仍不存在时回退到内置布局包 `catppuccin`。
 - 旧版本设备上嵌套在 `<files>/themes/layouts`、`<files>/themes/lib` 的目录需分别移动到同级 `<files>/layouts`、`<files>/layouts/lib`；应用只读取新路径。
 - 主题根字段 `preset_keyboards` 已移除；旧主题中的该字段会触发主题校验迁移提示。

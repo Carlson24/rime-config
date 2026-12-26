@@ -150,7 +150,7 @@ return theme {
 - 顶部工具栏默认不启用主按钮和普通按钮（App 偏好为空时不显示按钮）；`primary_button`、`buttons`、`back_style` 仅提供主题视觉样式。
 - 候选栏默认按钮由 `key_list.candidate_bar` 预设的 `default = true` 决定。
 - 主题 `candidates_tool` 只保留视觉样式；默认菜单 `popup`、默认 `popup_width`、`popup_by_type` 均已迁移到 App，主题中填写会触发校验迁移提示。
-- App 中可自定义默认菜单、候选类型、各类型菜单及 `popup_width`；默认宽度是 App 固定常量 `65dp`，类型宽度未设置（0）时回退该固定默认值，候选类型未匹配时使用默认菜单与默认宽度。
+- App 中可自定义默认菜单、候选类型、各类型菜单及 `popup_width`；默认宽度由 App 设置提供（默认 `65dp`），类型宽度未设置（0）时回退该默认宽度，候选类型未匹配时使用默认菜单与默认宽度。
 - 默认菜单为空时，候选长按显示“忘记此词”兜底项，需用户手动点击后才删除候选。
 
 ## 动作 `action { ... }`

@@ -10,10 +10,7 @@ local theme = theme {
   version = "5.6",
   author = "Carlson24(鹤衔春雪)",
 
-  style = merge(require("style.general"), style {
-    keyboard_height = 255,
-    keyboard_height_land = 150
-  }),
+  style = require("style.general"),
 
   palettes = {
     latte = palette(require("colors.palettes.latte")),

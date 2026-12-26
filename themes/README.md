@@ -21,7 +21,6 @@ rime-config/
 │   │   └── ui/
 │   │       ├── candidates.lua     # 候选工具栏
 │   │       └── toolbar.lua        # 工具栏
-│   ├── NekoCatppuccinPad.lua      # 平板变体（extends = "NekoCatppuccin"）
 │   ├── backgrounds/               # 背景与九宫格图片资源
 │   ├── doc/theme-dsl.lua          # DSL 权威类型/字段文档
 │   ├── fcitx5-latte/              # 桌面端 fcitx5 主题（与 LyraIME 无关）
@@ -61,6 +60,7 @@ rime-config/
 - 侧栏结构、几何、符号与圆角参数（全部 `sidebar_*`）由布局包的 `TextKeyboard` 字段提供，App 不再提供侧栏覆盖。
 - 工具栏/候选栏/候选菜单的预设按键列表在 App 设置中以图形化界面选择启用项与顺序；视觉样式仍由主题提供。
 - 液态键盘分类定义位于布局包，App 设置可启用及排序分类；网格 `columns`、`rows`、`bottom_padding` 由 App 设置提供。
+- 键盘高度由 App 设置以百分比提供（竖屏/横屏分别设置，基准为当前方向屏幕总高度），主题与布局不再提供 `keyboard_height` / `keyboard_height_land`。
 - 候选栏/注释区几何与显示参数、布局包默认选择均由 App 设置提供；主题不再包含 `layout_package` 与 `liquid_keyboard`。
 - 旧版本设备上位于 `<files>/layouts/` 的布局目录会在启动时迁移到 `<files>/themes/layouts/`。
 - 主题根字段 `preset_keyboards` 已移除；旧主题中的该字段会触发主题校验迁移提示。
@@ -123,18 +123,7 @@ return layout_package {
 
 ### 主题继承
 
-`NekoCatppuccinPad.lua` 仅通过 `extends` 继承主主题：
-
-```lua
-return theme {
-  name = "NekoCatppuccinPad",
-  extends = "NekoCatppuccin",
-  style = {
-    keyboard_height = 285,
-    keyboard_height_land = 150
-  }
-}
-```
+主题可通过 `extends` 继承其他主题，子主题只需声明前 20 行差异字段；平板等变体可直接作为独立主题维护，旧 `NekoCatppuccinPad.lua` 已删除。
 
 ### 布局排序
 

@@ -20,34 +20,33 @@ rime-config/
 │   │   │   └── general.lua        # GeneralStyle 全局样式
 │   │   └── ui/
 │   │       ├── candidates.lua     # 候选工具栏
-│   │       ├── toolbar.lua        # 工具栏
-│   │       └── liquid.lua         # 液态键盘网格默认值
+│   │       └── toolbar.lua        # 工具栏
 │   ├── NekoCatppuccinPad.lua      # 平板变体（extends = "NekoCatppuccin"）
 │   ├── backgrounds/               # 背景与九宫格图片资源
 │   ├── doc/theme-dsl.lua          # DSL 权威类型/字段文档
 │   ├── fcitx5-latte/              # 桌面端 fcitx5 主题（与 LyraIME 无关）
 │   ├── fcitx5-mocha/
-│   └── old-theme.tar.zst          # 旧主题备份归档
-└── layouts/
-    ├── NekoCatppuccin/
-    │   ├── layouts.lua            # 独立键盘布局包入口
-    │   ├── key_list.lua           # 工具栏/候选菜单预设按键列表（独立加载）
-    │   ├── liquid_keyboards.lua   # 液态键盘分类入口（独立加载）
-    │   └── layouts/
-    │       ├── factory.lua        # K.keyboard/K.extend/K.key 等基础构造器
-    │       ├── kit.lua            # 声明式按键与行构造辅助
-    │       ├── hint_overlay.lua   # 助记布局差异覆盖
-    │       ├── number_row.lua     # 共享数字行/选字行
-    │       ├── action_row.lua     # 共享底部操作行
-    │       ├── liquid/            # 液态键盘分类与字符集数据
-    │       ├── presets.lua        # 预设键盘注册表
-    │       ├── base/              # 基础布局
-    │       ├── hint/              # 助记布局
-    │       ├── lssp/              # 李氏三拼动态布局
-    │       └── special/           # 计算器、编辑、数字、设置
-    └── lib/
-        ├── actions/               # 共享动作模块（basic/editing/navigation/input/calculator）
-        └── layout_metrics.lua     # 布局字号、宽度、偏移、行高
+│   ├── old-theme.tar.zst          # 旧主题备份归档
+│   └── layouts/
+│       ├── NekoCatppuccin/
+│       │   ├── layouts.lua        # 独立键盘布局包入口
+│       │   ├── key_list.lua       # 工具栏/候选菜单预设按键列表（独立加载）
+│       │   ├── liquid_keyboards.lua # 液态键盘分类入口（独立加载）
+│       │   └── layouts/
+│       │       ├── factory.lua    # K.keyboard/K.extend/K.key 等基础构造器
+│       │       ├── kit.lua        # 声明式按键与行构造辅助
+│       │       ├── hint_overlay.lua # 助记布局差异覆盖
+│       │       ├── number_row.lua # 共享数字行/选字行
+│       │       ├── action_row.lua # 共享底部操作行
+│       │       ├── liquid/        # 液态键盘分类与字符集数据
+│       │       ├── presets.lua    # 预设键盘注册表
+│       │       ├── base/          # 基础布局
+│       │       ├── hint/          # 助记布局
+│       │       ├── lssp/          # 李氏三拼动态布局
+│       │       └── special/       # 计算器、编辑、数字、设置
+│       └── lib/
+│           ├── actions/           # 共享动作模块（basic/editing/navigation/input/calculator）
+│           └── layout_metrics.lua # 布局字号、宽度、偏移、行高
 ```
 
 ## 运行时约束
@@ -55,14 +54,15 @@ rime-config/
 - 主题可以使用单文件 `<themes>/<id>.lua`，也可以使用目录式 `<themes>/<id>/theme.lua`。
 - 当前主主题 `NekoCatppuccin` 使用目录式入口 `NekoCatppuccin/theme.lua`。
 - 主题模块通过主题相对路径 `require("模块路径")` 加载，搜索目录为入口所在目录及其所有子目录；`safe_require` 是兼容别名。
-- 键盘布局已与视觉主题分离为独立布局包：仓库中使用同级 `themes/` 与 `layouts/` 文件夹；设备运行时分别为 `<files>/themes/` 与 `<files>/layouts/`。
-- 布局包入口为 `<layouts>/<id>/layouts.lua`，返回 `layout_package { keyboards = ... }`；布局包搜索目录为包目录及其子目录，并可加载 `<layouts>/lib/` 下的共享模块（仓库中即 `layouts/lib/`）。
-- 主题与布局分别缓存：主题缓存位于 `<files>/themes/build/<id>.json`，布局包缓存位于 `<files>/layouts/build/<id>.json`；共享 `layouts/lib/` 变更会同时使相关主题与布局缓存失效。
-- 按键列表与液态键盘分类不属于 `layout_package`：分别由 `<layouts>/<id>/key_list.lua`、`<layouts>/<id>/liquid_keyboards.lua` 独立加载并独立缓存，不会写入 `layouts.lua`。
+- 键盘布局已与视觉主题分离为独立布局包，但布局目录位于主题目录内部：仓库中为 `themes/layouts/`；设备运行时为 `<files>/themes/layouts/`。
+- 布局包入口为 `<themes>/layouts/<id>/layouts.lua`，返回 `layout_package { keyboards = ... }`；布局包搜索目录为包目录及其子目录，并可加载 `<themes>/layouts/lib/` 下的共享模块（仓库中即 `themes/layouts/lib/`）。
+- 主题与布局分别缓存：主题缓存位于 `<files>/themes/build/<id>.json`，布局包缓存位于 `<files>/themes/layouts/build/<id>.json`；共享 `themes/layouts/lib/` 变更会同时使相关主题与布局缓存失效。
+- 按键列表与液态键盘分类不属于 `layout_package`：分别由 `<themes>/layouts/<id>/key_list.lua`、`<themes>/layouts/<id>/liquid_keyboards.lua` 独立加载并独立缓存，不会写入 `layouts.lua`。
+- 侧栏结构、几何、符号与圆角参数（全部 `sidebar_*`）由布局包的 `TextKeyboard` 字段提供，App 不再提供侧栏覆盖。
 - 工具栏/候选栏/候选菜单的预设按键列表在 App 设置中以图形化界面选择启用项与顺序；视觉样式仍由主题提供。
-- 液态键盘分类定义位于布局包，App 设置可启用及排序分类；主题 `liquid_keyboard` 只保留 `columns`、`rows`、`bottom_padding`。
-- 主题通过可选字段 `layout_package` 指定默认布局包 id；留空时使用主题 id，仍不存在时回退到内置布局包 `catppuccin`。
-- 旧版本设备上嵌套在 `<files>/themes/layouts`、`<files>/themes/lib` 的目录需分别移动到同级 `<files>/layouts`、`<files>/layouts/lib`；应用只读取新路径。
+- 液态键盘分类定义位于布局包，App 设置可启用及排序分类；网格 `columns`、`rows`、`bottom_padding` 由 App 设置提供。
+- 候选栏/注释区几何与显示参数、布局包默认选择均由 App 设置提供；主题不再包含 `layout_package` 与 `liquid_keyboard`。
+- 旧版本设备上位于 `<files>/layouts/` 的布局目录会在启动时迁移到 `<files>/themes/layouts/`。
 - 主题根字段 `preset_keyboards` 已移除；旧主题中的该字段会触发主题校验迁移提示。
 - `backgrounds/` 中的资源由配色方案按相对路径引用，不能随意移动。
 - `fcitx5-*` 是桌面端 fcitx5 主题，与 LyraIME 运行时无关。
@@ -90,16 +90,14 @@ local theme = theme {
   key_styles = {
     -- 可选：覆盖或扩展内置按键样式
   },
-  layout_package = "NekoCatppuccin",
   candidates_tool = require("ui.candidates"),
-  tool_bar = require("ui.toolbar"),
-  liquid_keyboard = require("ui.liquid")
+  tool_bar = require("ui.toolbar")
 }
 
 return theme
 ```
 
-独立布局包入口 `layouts/<id>/layouts.lua`：
+独立布局包入口 `themes/layouts/<id>/layouts.lua`：
 
 ```lua
 return layout_package {
@@ -120,7 +118,6 @@ return layout_package {
 | `scheme(id, t)` / `palette(t)` | 声明配色方案、调色板 |
 | `key_styles(t)` | 声明按键颜色样式 |
 | `toolbar(t)` / `btn(t)` / `bg(t)` / `fg(t)` | 声明工具栏 |
-| `liquid(t)` | 声明液态键盘 |
 | `merge(a, b)` / `insert(t, pos, val)` | 深度合并 / 数组插入 |
 | `require(name)` | 加载主题相对模块 |
 
@@ -132,7 +129,6 @@ return layout_package {
 return theme {
   name = "NekoCatppuccinPad",
   extends = "NekoCatppuccin",
-  layout_package = "NekoCatppuccin",
   style = {
     keyboard_height = 285,
     keyboard_height_land = 150

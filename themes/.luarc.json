@@ -16,7 +16,16 @@
   "runtime.special": {
     "safe_require": "require"
   },
-  "runtime.path": ["NekoCatppuccin/?.lua", "NekoCatppuccin/?/init.lua", "?.lua", "?/init.lua", "../layouts/lib/?.lua", "../layouts/lib/?/init.lua", "../layouts/?.lua", "../layouts/?/init.lua"],
+  "runtime.path": [
+    "NekoCatppuccin/?.lua",
+    "NekoCatppuccin/?/init.lua",
+    "?.lua",
+    "?/init.lua",
+    "layouts/lib/?.lua",
+    "layouts/lib/?/init.lua",
+    "layouts/?.lua",
+    "layouts/?/init.lua"
+  ],
   "diagnostics.severity": {
     "undefined-field": "Warning",
     "missing-parameter": "Error",
@@ -39,12 +48,15 @@
     "btn",
     "bg",
     "fg",
-    "liquid",
     "merge",
     "insert",
-    "safe_require"
+    "safe_require",
+    "key_list",
+    "liquid_keyboards"
   ],
-  "diagnostics.disable": ["redundant-return"],
+  "diagnostics.disable": [
+    "redundant-return"
+  ],
   "hint.enable": true,
   "hint.paramName": "All",
   "hint.paramType": true,
@@ -64,5 +76,7 @@
     "align_chain_expr": "true",
     "trailing_table_separator": "never"
   },
-  "workspace.ignoreDir": ["old-backup"]
+  "workspace.ignoreDir": [
+    "old-backup"
+  ]
 }

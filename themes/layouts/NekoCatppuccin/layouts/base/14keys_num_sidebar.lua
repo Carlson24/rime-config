@@ -24,6 +24,7 @@ return K.keyboard {
   sidebar_width = F.width.sidebar_small,
   sidebar_text_size = 14,
   sidebar_position = "left",
+  sidebar_round_corner = -1,
   sidebar_span_rows = 4,
   sidebar_show_items = 4,
   sidebar_symbols = { "，", "。", "？", "！", "、", "：", "；" },

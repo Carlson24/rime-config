@@ -95,6 +95,7 @@ return K.keyboard {
   sidebar_layout = { keys = "keyboard", segment_alias = true },
   sidebar_width = F.width.sidebar,
   sidebar_position = "left",
+  sidebar_round_corner = -1,
   sidebar_span_rows = 3,
   sidebar_show_items = 4,
   sidebar_symbols = { "，", "。", "？", "！", "、", "：", "；" },

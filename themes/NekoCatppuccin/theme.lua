@@ -9,7 +9,6 @@ local theme = theme {
   name = "NekoCatppuccin",
   version = "5.6",
   author = "Carlson24(鹤衔春雪)",
-  layout_package = "NekoCatppuccin",
 
   style = merge(require("style.general"), style {
     keyboard_height = 255,
@@ -28,8 +27,7 @@ local theme = theme {
 
   preset_color_schemes = require("colors.schemes"),
   candidates_tool = require("ui.candidates"),
-  tool_bar = require("ui.toolbar"),
-  liquid_keyboard = require("ui.liquid")
+  tool_bar = require("ui.toolbar")
 }
 
 return theme

@@ -2,7 +2,7 @@
 local A = require("actions")
 local K = require("layouts.factory")
 local Kit = require("layouts.kit")
-local F = require("style.metrics")
+local F = require("layout_metrics")
 
 local rows = {
   Kit.row({

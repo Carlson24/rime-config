@@ -2,7 +2,7 @@
 -- 14 键小鹤双拼助记数据（普通版与侧栏版共用）
 
 local K = require("layouts.factory")
-local F = require("style.metrics")
+local F = require("layout_metrics")
 
 local HINTS = {
   [2] = {

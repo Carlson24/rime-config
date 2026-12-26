@@ -1,5 +1,5 @@
 local K = require("layouts.factory")
-local F = require("style.metrics")
+local F = require("layout_metrics")
 
 local hint_offset = key {
   offset = { text = { x = F.offset.auxhint_text_x, y = F.offset.auxhint_text_y }, hint = { y = F.offset.auxhint_hint_y } },

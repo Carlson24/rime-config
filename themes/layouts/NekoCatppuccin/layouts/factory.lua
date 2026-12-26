@@ -1,6 +1,6 @@
 -- 共享按键构造器：统一样式角色、功能键度量与常用片段
 local A = require("actions")
-local F = require("style.metrics")
+local F = require("layout_metrics")
 
 local K = {}
 

@@ -10,7 +10,7 @@
 
 local DATA = require("layouts.lssp._data")
 local K = require("layouts.factory")
-local F = require("style.metrics")
+local F = require("layout_metrics")
 
 ---@class LsspVariant
 ---@field tag string

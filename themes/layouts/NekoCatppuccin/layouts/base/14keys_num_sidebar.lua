@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local K = require("layouts.factory")
-local F = require("style.metrics")
+local F = require("layout_metrics")
 local number_row = require("layouts.number_row")
 local build_rows = require("layouts.base._14keys")
 

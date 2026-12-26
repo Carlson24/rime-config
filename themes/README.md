@@ -8,28 +8,32 @@
 themes/
 ├── .luarc.json                    # LuaLS 配置
 ├── README.md
+├── lib/
+│   ├── actions/                   # 共享动作模块（basic/editing/navigation/input/calculator）
+│   └── layout_metrics.lua         # 布局字号、宽度、偏移、行高
+├── layouts/
+│   └── NekoCatppuccin/
+│       ├── layouts.lua            # 独立键盘布局包入口
+│       └── layouts/
+│           ├── factory.lua        # K.keyboard/K.extend/K.key 等基础构造器
+│           ├── kit.lua            # 声明式按键与行构造辅助
+│           ├── hint_overlay.lua   # 助记布局差异覆盖
+│           ├── number_row.lua     # 共享数字行/选字行
+│           ├── action_row.lua     # 共享底部操作行
+│           ├── presets.lua        # 预设键盘注册表
+│           ├── base/              # 基础布局
+│           ├── hint/              # 助记布局
+│           ├── lssp/              # 李氏三拼动态布局
+│           └── special/           # 计算器、编辑、数字、设置
 ├── NekoCatppuccin/
 │   ├── theme.lua                  # 主主题入口（目录式主题）
-│   ├── actions/                   # 动作模块（basic/editing/navigation/input/calculator）
 │   ├── colors/
 │   │   ├── builder.lua            # 亮暗配对、图片路径与公共默认色
 │   │   ├── palettes/              # latte / mocha 调色板
 │   │   ├── schemes.lua            # 配色方案汇总
 │   │   └── schemes/               # 各系列配色（hbhh/lzyy/xgsq/fgly/sld/zjsh/rainbow）
-│   ├── layouts/
-│   │   ├── factory.lua            # K.keyboard/K.extend/K.key 等基础构造器
-│   │   ├── kit.lua                # 声明式按键与行构造辅助
-│   │   ├── hint_overlay.lua       # 助记布局差异覆盖
-│   │   ├── number_row.lua         # 共享数字行/选字行
-│   │   ├── action_row.lua         # 共享底部操作行
-│   │   ├── presets.lua            # 预设键盘注册表
-│   │   ├── base/                  # 基础布局
-│   │   ├── hint/                  # 助记布局
-│   │   ├── lssp/                  # 李氏三拼动态布局
-│   │   └── special/               # 计算器、编辑、数字、设置
 │   ├── style/
-│   │   ├── general.lua            # GeneralStyle 全局样式
-│   │   └── metrics.lua            # 字号、宽度、偏移、行高
+│   │   └── general.lua            # GeneralStyle 全局样式
 │   └── ui/
 │       ├── candidates.lua         # 候选工具栏
 │       ├── toolbar.lua            # 工具栏
@@ -48,6 +52,9 @@ themes/
 - 主题可以使用单文件 `<themes>/<id>.lua`，也可以使用目录式 `<themes>/<id>/theme.lua`。
 - 当前主主题 `NekoCatppuccin` 使用目录式入口 `NekoCatppuccin/theme.lua`。
 - 主题模块通过主题相对路径 `require("模块路径")` 加载，搜索目录为入口所在目录及其所有子目录；`safe_require` 是兼容别名。
+- 键盘布局已与视觉主题分离为独立布局包：`<themes>/layouts/<id>/layouts.lua` 返回 `layout_package { keyboards = ... }`；布局包搜索目录为包目录及其子目录，并可加载 `lib/` 下的共享模块。
+- 主题通过可选字段 `layout_package` 指定默认布局包 id；留空时使用主题 id，仍不存在时回退到内置布局包 `catppuccin`。
+- 主题根字段 `preset_keyboards` 已移除；旧主题中的该字段会触发主题校验迁移提示。
 - `backgrounds/` 中的资源由配色方案按相对路径引用，不能随意移动。
 - `fcitx5-*` 是桌面端 fcitx5 主题，与 LyraIME 运行时无关。
 - `preset_keys`、`fallback_colors`、`_key_colors.lua` 等旧结构已经移除；动作改用 `action { ... }`，颜色回退使用内置规则。
@@ -74,7 +81,7 @@ local theme = theme {
   key_styles = {
     -- 可选：覆盖或扩展内置按键样式
   },
-  preset_keyboards = require("layouts.presets"),
+  layout_package = "NekoCatppuccin",
   candidates_tool = require("ui.candidates"),
   tool_bar = require("ui.toolbar"),
   liquid_keyboard = require("ui.liquid")
@@ -83,11 +90,21 @@ local theme = theme {
 return theme
 ```
 
+独立布局包入口 `layouts/<id>/layouts.lua`：
+
+```lua
+return layout_package {
+  name = "NekoCatppuccin",
+  keyboards = require("layouts.presets")
+}
+```
+
 常用全局构造器：
 
 | 函数 | 用途 |
 | --- | --- |
 | `theme(t)` | 声明主题根表 |
+| `layout_package(t)` | 声明独立键盘布局包根表 |
 | `style(t)` | 声明全局样式 |
 | `action(t)` | 声明动作（ActionSpec） |
 | `keyboard(t)` / `row(t)` / `key(t)` | 声明键盘、行、按键 |
@@ -106,6 +123,7 @@ return theme
 return theme {
   name = "NekoCatppuccinPad",
   extends = "NekoCatppuccin",
+  layout_package = "NekoCatppuccin",
   style = {
     keyboard_height = 285,
     keyboard_height_land = 150
@@ -115,7 +133,7 @@ return theme {
 
 ### 布局排序
 
-布局顺序已迁移到 App 设置中管理（「主题 → 键盘布局顺序」），不再属于主题字段；主题只提供 `preset_keyboards` 中存在的布局集合。旧主题中的 `keyboard_order` 字段会触发主题校验迁移提示。
+布局顺序已迁移到 App 设置中管理（「主题 → 键盘布局顺序」），布局集合来自独立布局包，可在「主题 → 键盘布局包」中单独选择。旧主题中的 `keyboard_order`、`preset_keyboards` 字段会触发主题校验迁移提示。
 
 ### 动作
 

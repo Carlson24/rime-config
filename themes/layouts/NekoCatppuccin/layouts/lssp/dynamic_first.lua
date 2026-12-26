@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local K = require("layouts.factory")
 local Kit = require("layouts.kit")
-local F = require("style.metrics")
+local F = require("layout_metrics")
 
 local offset = {
   offset = { symbol = { y = F.offset.lssp_symbol_y }, hint = { y = F.offset.lssp_hint_y } }

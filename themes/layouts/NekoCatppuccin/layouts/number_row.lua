@@ -3,7 +3,7 @@
 
 local A = require("actions")
 local Kit = require("layouts.kit")
-local F = require("style.metrics")
+local F = require("layout_metrics")
 
 local NUMBERS = {
   { "1", "!", "①" }, { "2", "@", "②" }, { "3", "#", "③" }, { "4", "$", "④" }, { "5", "%", "⑤" },

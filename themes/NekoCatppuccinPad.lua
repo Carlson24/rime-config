@@ -5,6 +5,7 @@
 return theme {
   name = "NekoCatppuccinPad",
   extends = "NekoCatppuccin",
+  layout_package = "NekoCatppuccin",
 
   style = {
     keyboard_height = 285,      -- [int] 竖屏键盘高度 (px)

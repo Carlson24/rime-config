@@ -1,73 +1,78 @@
 # LyraIME 主题
 
-本目录包含 LyraIME/Trime 的 Lua 主题、配套背景资源、类型文档与编辑器配置。
+本目录包含 LyraIME/Trime 的 Lua 视觉主题、独立键盘布局包、共享 Lua 库、配套背景资源、类型文档与编辑器配置。
 
 ## 目录结构
 
 ```text
 rime-config/
-├── themes/
-│   ├── .luarc.json                # LuaLS 配置
-│   ├── README.md
-│   ├── NekoCatppuccin/
-│   │   ├── theme.lua              # 主主题入口（目录式主题）
-│   │   ├── colors/
-│   │   │   ├── builder.lua        # 亮暗配对、图片路径与公共默认色
-│   │   │   ├── palettes/          # latte / mocha 调色板
-│   │   │   ├── schemes.lua        # 配色方案汇总
-│   │   │   └── schemes/           # 各系列配色（hbhh/lzyy/xgsq/fgly/sld/zjsh/rainbow）
-│   │   ├── style/
-│   │   │   └── general.lua        # GeneralStyle 全局样式
-│   │   └── ui/
-│   │       ├── candidates.lua     # 候选工具栏
-│   │       └── toolbar.lua        # 工具栏
-│   ├── backgrounds/               # 背景与九宫格图片资源
-│   ├── doc/theme-dsl.lua          # DSL 权威类型/字段文档
-│   ├── fcitx5-latte/              # 桌面端 fcitx5 主题（与 LyraIME 无关）
-│   ├── fcitx5-mocha/
-│   ├── old-theme.tar.zst          # 旧主题备份归档
-│   └── layouts/
-│       ├── NekoCatppuccin/
-│       │   ├── layouts.lua        # 独立键盘布局包入口
-│       │   ├── key_list.lua       # 工具栏/候选菜单预设按键列表（独立加载）
-│       │   ├── liquid_keyboards.lua # 液态键盘分类入口（独立加载）
-│       │   └── layouts/
-│       │       ├── factory.lua    # K.keyboard/K.extend/K.key 等基础构造器
-│       │       ├── kit.lua        # 声明式按键与行构造辅助
-│       │       ├── hint_overlay.lua # 助记布局差异覆盖
-│       │       ├── number_row.lua # 共享数字行/选字行
-│       │       ├── action_row.lua # 共享底部操作行
-│       │       ├── liquid/        # 液态键盘分类与字符集数据
-│       │       ├── presets.lua    # 预设键盘注册表
-│       │       ├── base/          # 基础布局
-│       │       ├── hint/          # 助记布局
-│       │       ├── lssp/          # 李氏三拼动态布局
-│       │       └── special/       # 计算器、编辑、数字、设置
-│       └── lib/
-│           ├── actions/           # 共享动作模块（basic/editing/navigation/input/calculator）
-│           └── layout_metrics.lua # 布局字号、宽度、偏移、行高
+└── themes/
+    ├── .luarc.json                    # LuaLS 配置
+    ├── README.md
+    ├── lib/                           # 主题与布局共享运行时库
+    │   ├── actions/                   # 动作库（basic/editing/navigation/input/calculator）
+    │   └── layout_metrics.lua         # 布局字号、宽度、偏移、行高、缩放常量
+    ├── NekoCatppuccin/                # 视觉主题（目录式入口）
+    │   ├── theme.lua                  # 主主题入口
+    │   ├── colors/
+    │   │   ├── builder.lua            # 亮暗配对、图片路径与公共默认色
+    │   │   ├── palettes/              # latte / mocha 调色板
+    │   │   ├── schemes.lua            # 配色方案汇总
+    │   │   └── schemes/               # 各系列配色（hbhh/lzyy/xgsq/fgly/sld/zjsh/rainbow）
+    │   ├── style/
+    │   │   └── general.lua            # GeneralStyle 全局样式
+    │   └── ui/
+    │       ├── candidates.lua         # 候选工具栏
+    │       └── toolbar.lua            # 工具栏
+    ├── layouts/
+    │   └── NekoCatppuccin/            # 独立键盘布局包
+    │       ├── layouts.lua            # 布局包入口
+    │       ├── key_list.lua           # 工具栏/候选菜单预设按键列表
+    │       ├── liquid_keyboards.lua   # 液态键盘分类入口
+    │       ├── lib/
+    │       │   ├── factory.lua        # K.keyboard/K.extend/K.key 等基础构造器
+    │       │   ├── kit.lua            # Kit.letter/Kit.row/Kit.text 声明式辅助
+    │       │   ├── hint_overlay.lua   # 助记布局差异覆盖
+    │       │   ├── rows.lua           # 数字行、选字行与底部操作行
+    │       │   ├── registry.lua       # 预设键盘注册表
+    │       │   └── lssp_factory.lua   # 李氏三拼动态布局生成工厂
+    │       ├── keyboards/
+    │       │   ├── base/              # 基础布局
+    │       │   ├── hints/             # 助记布局
+    │       │   ├── lssp/              # 李氏三拼布局
+    │       │   └── special/           # 计算器、编辑、数字、设置
+    │       └── data/
+    │           ├── hints/             # 14 键小鹤助记数据
+    │           ├── lssp.lua           # 李氏三拼共享拼音数据
+    │           └── liquid/            # 液态键盘字符集数据
+    ├── backgrounds/                   # 背景与九宫格图片资源
+    ├── doc/theme-dsl.lua              # DSL 权威类型/字段文档（自动生成）
+    ├── fcitx5-latte/                  # 桌面端 fcitx5 主题（与 LyraIME 无关）
+    ├── fcitx5-mocha/
+    └── old-theme.tar.zst              # 旧主题备份归档
 ```
 
 ## 运行时约束
 
-- 主题可以使用单文件 `<themes>/<id>.lua`，也可以使用目录式 `<themes>/<id>/theme.lua`。
+- 主题可使用单文件 `<themes>/<id>.lua` 或目录式 `<themes>/<id>/theme.lua`。
 - 当前主主题 `NekoCatppuccin` 使用目录式入口 `NekoCatppuccin/theme.lua`。
 - 主题模块通过主题相对路径 `require("模块路径")` 加载，搜索目录为入口所在目录及其所有子目录；`safe_require` 是兼容别名。
-- 键盘布局已与视觉主题分离为独立布局包，但布局目录位于主题目录内部：仓库中为 `themes/layouts/`；设备运行时为 `<files>/themes/layouts/`。
-- 布局包入口为 `<themes>/layouts/<id>/layouts.lua`，返回 `layout_package { keyboards = ... }`；布局包搜索目录为包目录及其子目录，并可加载 `<themes>/layouts/lib/` 下的共享模块（仓库中即 `themes/layouts/lib/`）。
-- 主题与布局分别缓存：主题缓存位于 `<files>/themes/build/<id>.json`，布局包缓存位于 `<files>/themes/layouts/build/<id>.json`；共享 `themes/layouts/lib/` 变更会同时使相关主题与布局缓存失效。
-- 按键列表与液态键盘分类不属于 `layout_package`：分别由 `<themes>/layouts/<id>/key_list.lua`、`<themes>/layouts/<id>/liquid_keyboards.lua` 独立加载并独立缓存，不会写入 `layouts.lua`。
+- 共享 Lua 库位于 `<themes>/lib/`，主题和布局包均可通过 `require("actions")`、`require("layout_metrics")` 等引用；运行时同时保留 `<themes>/layouts/lib/` 兼容搜索路径。共享库变更会使主题、布局包、按键列表与液态分类缓存失效。
+- 键盘布局包与视觉主题独立：仓库中位于 `themes/layouts/<id>/`，运行时位于 `<files>/themes/layouts/<id>/`。
+- 布局包入口为 `<themes>/layouts/<id>/layouts.lua`，返回 `layout_package { keyboards = ... }`；布局包搜索目录为包目录及其子目录。包内模块使用命名空间路径，例如 `require("lib.factory")`、`require("keyboards.base.26keys_num")`、`require("data.liquid.symbols")`。
+- 主题缓存位于 `<files>/themes/build/<id>.json`，布局包缓存位于 `<files>/themes/layouts/build/<id>.json`。
+- 按键列表与液态键盘分类不属于 `layout_package`：分别由 `<themes>/layouts/<id>/key_list.lua`、`<themes>/layouts/<id>/liquid_keyboards.lua` 独立加载并独立缓存，不写入 `layouts.lua`。
 - 侧栏结构、几何、符号与圆角参数（全部 `sidebar_*`）由布局包的 `TextKeyboard` 字段提供，App 不再提供侧栏覆盖。
 - 工具栏/候选栏/候选菜单的预设按键列表在 App 设置中以图形化界面选择启用项与顺序；视觉样式仍由主题提供。
 - 液态键盘分类定义位于布局包，App 设置可启用及排序分类；网格 `columns`、`rows`、`bottom_padding` 由 App 设置提供。
 - 键盘高度由 App 设置以百分比提供（竖屏/横屏分别设置，基准为当前方向屏幕总高度），主题与布局不再提供 `keyboard_height` / `keyboard_height_land`。
 - 候选栏/注释区几何与显示参数、布局包默认选择均由 App 设置提供；主题不再包含 `layout_package` 与 `liquid_keyboard`。
 - 旧版本设备上位于 `<files>/layouts/` 的布局目录会在启动时迁移到 `<files>/themes/layouts/`。
-- 主题根字段 `preset_keyboards` 已移除；旧主题中的该字段会触发主题校验迁移提示。
+- 主题根字段 `preset_keyboards` 与 `keyboard_order` 已移除；旧主题中的这些字段会触发主题校验迁移提示。
 - `backgrounds/` 中的资源由配色方案按相对路径引用，不能随意移动。
 - `fcitx5-*` 是桌面端 fcitx5 主题，与 LyraIME 运行时无关。
 - `preset_keys`、`fallback_colors`、`_key_colors.lua` 等旧结构已经移除；动作改用 `action { ... }`，颜色回退使用内置规则。
-- 字段定义以 `doc/theme-dsl.lua` 为准；该文件由 LyraIME 的 `script/generate_theme_schema.py` 生成。
+- 字段定义以 `doc/theme-dsl.lua` 为准；该文件由 LyraIME 的 `script/generate_theme_schema.py` 根据 `schema/theme-schema.json` 自动生成，修改 schema 后运行 `./gradlew :app:generateThemeSchema` 并同步本目录副本。
 
 ## 当前 DSL 速览
 
@@ -84,7 +89,8 @@ local theme = theme {
     dark = "default_dark"
   },
   palettes = {
-    latte = palette(require("colors.palettes.latte"))
+    latte = palette(require("colors.palettes.latte")),
+    mocha = palette(require("colors.palettes.mocha"))
   },
   preset_color_schemes = require("colors.schemes"),
   key_styles = {
@@ -102,7 +108,7 @@ return theme
 ```lua
 return layout_package {
   name = "NekoCatppuccin",
-  keyboards = require("layouts.presets")
+  keyboards = require("lib.registry")
 }
 ```
 
@@ -118,16 +124,22 @@ return layout_package {
 | `scheme(id, t)` / `palette(t)` | 声明配色方案、调色板 |
 | `key_styles(t)` | 声明按键颜色样式 |
 | `toolbar(t)` / `btn(t)` / `bg(t)` / `fg(t)` | 声明工具栏 |
+| `key_list(t)` | 声明布局包按键列表预设 |
+| `liquid_keyboards(t)` | 声明液态键盘分类列表 |
 | `merge(a, b)` / `insert(t, pos, val)` | 深度合并 / 数组插入 |
-| `require(name)` | 加载主题相对模块 |
+| `require(name)` | 加载相对模块（`safe_require` 为兼容别名） |
 
 ### 主题继承
 
 主题可通过 `extends` 继承其他主题，子主题只需声明前 20 行差异字段；平板等变体可直接作为独立主题维护，旧 `NekoCatppuccinPad.lua` 已删除。
 
-### 布局排序
+### 布局包与按键列表
 
-布局顺序已迁移到 App 设置中管理（「主题 → 键盘布局顺序」），布局集合来自独立布局包，可在「主题 → 键盘布局包」中单独选择。旧主题中的 `keyboard_order`、`preset_keyboards` 字段会触发主题校验迁移提示。
+- 布局包与视觉主题分别选择、分别缓存；默认布局包由 App 设置决定。
+- 布局顺序已迁移到 App 设置中管理（「主题 → 键盘布局顺序」）。
+- `key_list.lua` 声明 `toolbar`、`candidate_bar`、`candidate_popup` 三组预设按键，App 设置只负责选择启用项和排序。
+- `liquid_keyboards.lua` 聚合 `data/liquid/*` 中的分类数据，支持普通字符集、符号、历史记录等分类。
+- 旧主题中的 `keyboard_order`、`preset_keyboards`、`layout_package`、`liquid_keyboard` 字段会触发主题校验迁移提示。
 
 ### 动作
 
@@ -177,32 +189,37 @@ local k = keyboard {
 
 ### 布局构造器
 
-新布局优先使用 `layouts/factory.lua` 和 `layouts/kit.lua`：
+新布局优先使用 `layouts/NekoCatppuccin/lib/factory.lua`、`layouts/NekoCatppuccin/lib/kit.lua`、`layouts/NekoCatppuccin/lib/rows.lua` 与 `themes/lib/layout_metrics.lua`：
 
 ```lua
-local K = require("layouts.factory")
-local Kit = require("layouts.kit")
-local F = require("style.metrics")
+local K = require("lib.factory")
+local Kit = require("lib.kit")
+local F = require("layout_metrics")
+local Rows = require("lib.rows")
 
 local kb = K.keyboard {
   name = "示例布局",
   rows = {
+    Rows.number_row(),
     Kit.row({
-      Kit.letter("q", { tap = "q", label = "Q", popup = { "Q" } }),
-      Kit.letter("w", { tap = "w", label = "W", popup = { "W" } }),
+      Kit.letter("q", { tap = "q", up = "`", label = "Q", symbol = "`", popup = { "Q" } }),
+      Kit.letter("w", { tap = "w", up = "~", label = "W", symbol = "~", popup = { "W" } }),
       K.backspace {}
-    })
+    }),
+    Rows.action_row({ mode_switch = true })
   }
 }
 ```
 
 - `K.keyboard(t)`：填充公共键盘字段。
 - `K.extend(base, t)`：基于已有布局派生变体。
-- `K.key(id, opts)`：按键样式 + 局部覆盖。
+- `K.key(id, opts)`：指定样式角色并合并局部覆盖。
 - `K.shift` / `K.backspace` / `K.space` / `K.text` / `K.spacer`：常用按键。
 - `Kit.letter(style, spec)`：紧凑声明式按键，支持 `tap`、`long`、`up`/`down`、`label`、`symbol`、`popup`、`hint`、`font`、`width` 等。
 - `Kit.row(keys, opts)`：构造一行按键。
-- 度量常量集中在 `style/metrics.lua`（`offset` / `width` / `size` / `height`），布局中不要写散落的数字字面量。
+- `Rows.number_row()` / `Rows.composing_row` / `Rows.action_row(opts)`：共享数字行、选字行和操作行。
+- 预设布局统一在 `lib/registry.lua` 中注册，派生变体（`english`、`t9_number`、动态 `lssp_*`）也在此集中处理。
+- 度量常量集中在 `lib/layout_metrics.lua`（`offset` / `width` / `size` / `scale` / `height`），布局中不要写散落的数字字面量。
 
 ### 颜色与图片格式
 
@@ -219,6 +236,7 @@ lua-language-server --check=. --checklevel=Hint --logpath=/tmp/luals
 
 说明：
 
-- `.luarc.json` 已配置 Lua 5.5，并忽略旧备份目录；`doc/theme-dsl.lua` 提供类型补全和字段文档。
+- `.luarc.json` 已配置 Lua 5.5、共享库与包内模块搜索路径，并忽略旧备份目录；`doc/theme-dsl.lua` 提供类型补全和字段文档。
 - 旧脚本 `rime-config/tools/theme_check.lua` 是重构前的检查器，已不适用于当前目录式主题。
 - 主题内容完整校验以 LyraIME 的 `ThemeChecker` 与 `theme_stdlib.lua` 为准。
+- 修改共享库或布局包后，可在真机清除 `<files>/themes/build` 与 `<files>/themes/layouts/build` 后重启 App 触发缓存重建。

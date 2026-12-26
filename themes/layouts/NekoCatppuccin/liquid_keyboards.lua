@@ -2,9 +2,9 @@
 -- 液态键盘分类数据（独立于键盘布局与视觉主题）
 
 local GROUPS = {
-  require("layouts.liquid.symbols"),
-  require("layouts.liquid.emoji"),
-  require("layouts.liquid.scripts")
+  require("data.liquid.symbols"),
+  require("data.liquid.emoji"),
+  require("data.liquid.scripts")
 }
 
 local keyboards = {}

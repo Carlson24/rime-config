@@ -17,14 +17,16 @@
     "safe_require": "require"
   },
   "runtime.path": [
+    "lib/?.lua",
+    "lib/?/init.lua",
     "NekoCatppuccin/?.lua",
     "NekoCatppuccin/?/init.lua",
-    "?.lua",
-    "?/init.lua",
-    "layouts/lib/?.lua",
-    "layouts/lib/?/init.lua",
     "layouts/?.lua",
-    "layouts/?/init.lua"
+    "layouts/?/init.lua",
+    "layouts/NekoCatppuccin/?.lua",
+    "layouts/NekoCatppuccin/?/init.lua",
+    "?.lua",
+    "?/init.lua"
   ],
   "diagnostics.severity": {
     "undefined-field": "Warning",

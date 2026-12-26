@@ -3,5 +3,5 @@
 
 return layout_package {
   name = "NekoCatppuccin",
-  keyboards = require("layouts.presets")
+  keyboards = require("lib.registry")
 }

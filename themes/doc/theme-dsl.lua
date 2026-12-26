@@ -20,7 +20,8 @@
    key_styles(t)       声明按键颜色样式
    toolbar(t)          声明工具栏
    btn(t) / bg(t) / fg(t) 声明工具栏按钮及其背景/前景
-   liquid(t)           声明液态键盘
+   key_list(t)         声明布局包按键列表预设
+   liquid_keyboards(t) 声明液态键盘分类列表
    merge(a, b)         深度合并两个表
    insert(t, pos, val) 在数组指定位置插入值
    require(name)       加载主题相对模块（safe_require 为兼容别名）
@@ -635,15 +636,36 @@
 ---@field author? string # 主题作者
 ---@field extends? string|string[] # 继承的父主题 id，可为字符串或字符串列表
 ---@field style? GeneralStyle # 全局样式
----@field liquid_keyboard? LiquidKeyboard # 液态键盘配置
 ---@field preset_color_schemes? ColorScheme[] # 配色方案列表
 ---@field palettes? Palettes # 调色板表：palette 名 → 颜色 token → 颜色值
 ---@field appearance? Appearance # 默认亮/暗配色方案
 ---@field key_styles? table<string, KeyStyle> # 按键颜色样式角色
 ---@field tool_bar? ToolBar # 工具栏
 ---@field candidates_tool? CandidatesTool # 候选工具栏
----@field preset_keyboards? table<string, TextKeyboard> # 预设键盘布局表
----@field keyboard_order? string[] # 选择布局对话框中的键盘顺序（布局 id 列表，未列出的布局追加在末尾）
+
+---@class LayoutPackage
+--- 键盘布局包根表
+---@field name? string # 布局包名称
+---@field version? string # 布局包版本
+---@field author? string # 布局包作者
+---@field keyboards table<string, TextKeyboard> # 键盘布局映射表
+
+---@class KeyPreset
+--- 工具栏或候选菜单预设按键
+---@field id string # 预设按键唯一 id
+---@field name? string # 界面显示名称
+---@field group? string # 预设分组
+---@field action string|ActionSpec # 按键动作
+---@field long_press_action? string|ActionSpec # 长按动作
+---@field icon? string # 前景图标或文本样式
+---@field option_icons? string[] # 双态按钮图标
+---@field label? string # 候选菜单显示文本
+
+---@class KeyList
+--- 布局按键列表（独立于键盘布局）
+---@field toolbar? KeyPreset[] # 顶部工具栏预设按键
+---@field candidate_bar? KeyPreset[] # 候选工具栏预设按键
+---@field candidate_popup? KeyPreset[] # 候选长按菜单预设
 
 ---@class Appearance
 --- 主题默认亮/暗配色方案 id
@@ -773,32 +795,15 @@
 ---@field round_corner? StyleRoundCorner # 按键圆角
 ---@field shadow? StyleShadow # 按键阴影
 ---@field border? StyleBorder # 按键边框
----@field auto_caps? boolean # 自动句首大写
----@field candidate_border? integer # 候选边框宽度
----@field candidate_border_round? number # 候选边框圆角
----@field candidate_padding? integer # 候选项内边距
----@field candidate_spacing? number # 候选间距
----@field candidate_text_vertical_bias? number # 候选文字垂直偏移
----@field candidate_view_height? integer # 候选区高度
----@field candidate_corner_radius? number # 候选项圆角半径
----@field comment_height? integer # 编码注释区高度
----@field comment_position? "RIGHT"|"TOP"|"OVERLAY" # 编码注释位置
----@field candidate_label? boolean # 显示候选序号
----@field comment_vertical_bias? number # 注释垂直偏移
 ---@field horizontal_gap? integer # 键水平间距
----@field keyboard_height? integer # 竖屏键盘高度
----@field keyboard_height_land? integer # 横屏键盘高度
 ---@field popup_bottom_margin? integer # 弹出气泡底部边距
 ---@field popup_width? integer # 弹出气泡宽度
 ---@field popup_height? integer # 弹出气泡高度
 ---@field popup_key_height? integer # 弹出按键高度
----@field reset_ascii_mode_on_focus_change? boolean # 焦点变更时重置 ascii 模式
 ---@field content_padding? integer # 裁切边距
 ---@field vertical_gap? integer # 键盘行距
 ---@field background_folder? string # 背景图子目录
----@field enter_label_mode? integer # 回车键文本模式
 ---@field enter_labels? EnterLabel # 回车键文本映射
----@field sidebar_round_corner? number # 侧栏圆角（-1 跟随 round_corner）
 
 ---@class KeyboardRow
 --- 键盘行
@@ -859,8 +864,6 @@
 --- 键盘布局
 ---@field name? string # 键盘名称
 ---@field author? string # 键盘作者
----@field keyboard_height? integer # 键盘高度
----@field keyboard_height_land? integer # 横屏键盘高度
 ---@field auto_height_index? integer # 自动高度索引
 ---@field horizontal_gap? integer # 键水平间距
 ---@field vertical_gap? integer # 键盘行距
@@ -869,16 +872,11 @@
 ---@field shadow? KeyboardShadow # 键盘级阴影
 ---@field border? KeyboardBorder # 键盘级边框
 ---@field ascii_mode? boolean # 默认 ASCII 模式
----@field reset_ascii_mode? boolean # 重置 ASCII 模式
 ---@field label_transform? string # 标签大小写转换：none/uppercase
----@field lock? boolean # 切换应用时锁定键盘
 ---@field ascii_keyboard? string # ASCII 模式切换的键盘 id
 ---@field landscape_keyboard? string # 横屏键盘 id
 ---@field key_xlit? string # 按键映射表
 ---@field sound_theme? string # 音效主题
----@field landscape_split_percent? integer # 横屏分体比例
----@field import_preset? string # 导入预设键盘
----@field navbar? boolean # 显示系统导航栏
 ---@field sidebar_mode? boolean # 侧栏模式
 ---@field sidebar_layout? any # 侧栏布局配置
 ---@field keyboard_padding_top? integer # 键盘顶部留白
@@ -888,9 +886,8 @@
 ---@field sidebar_show_items? integer # 侧栏显示项数
 ---@field sidebar_text_size? number # 侧栏字号
 ---@field sidebar_symbols? string[] # 侧栏符号表
----@field dynamic_mode? boolean # 动态键盘模式
----@field dynamic_original? string # 动态键盘原始键盘 id
 ---@field rows? KeyboardRow[] # 键盘行列表
+---@field sidebar_round_corner? number # 侧栏圆角（-1 跟随全局圆角）
 
 ---@class ActionSpec
 --- 动作定义
@@ -981,16 +978,13 @@
 ---@field name? string # 分类名称
 ---@field keys? (string|LiquidKeyItem)[] # 按键列表（字符串或对象）
 
----@class LiquidKeyboard
---- 液态键盘
----@field columns? integer # 列数
----@field rows? integer # 行数
----@field bottom_padding? integer # 底部内边距
----@field keyboards? LiquidKeyboardEntry[] # 分类列表
-
 ---@param t Theme
 ---@return Theme
 function theme(t) return t end
+
+---@param t LayoutPackage
+---@return LayoutPackage
+function layout_package(t) return t end
 
 ---@param t GeneralStyle
 ---@return GeneralStyle
@@ -1044,9 +1038,13 @@ function bg(t) return t end
 ---@return ButtonForeground
 function fg(t) return t end
 
----@param t LiquidKeyboard
----@return LiquidKeyboard
-function liquid(t) return t end
+---@param t KeyList
+---@return KeyList
+function key_list(t) return t end
+
+---@param t LiquidKeyboardEntry[]
+---@return LiquidKeyboardEntry[]
+function liquid_keyboards(t) return t end
 
 ---@generic T
 ---@param a T

@@ -143,7 +143,7 @@ return layout_package {
 
 - 布局包与视觉主题分别选择、分别缓存；默认布局包由 App 设置决定。
 - 布局顺序已迁移到 App 设置中管理（「主题 → 键盘布局顺序」）。
-- `key_list.lua` 声明 `toolbar`、`candidate_bar`、`candidate_popup` 三组预设按键，App 设置只负责选择启用项和排序；`default = true` 可标记候选栏默认启用的预设。
+- `key_list.lua` 声明 `toolbar`、`candidate_bar`、`candidate_popup` 三组预设按键；每个 section 支持旧扁平数组或新的分组表 `{ ["组名"] = KeyPreset[] }`。`["default"]` 是保留关键字，未分组条目和 `default` 组均归一化为 `group = "默认"`，分组顺序为 `"默认"` 优先、其余按组名排序。App 设置只负责选择启用项和排序；`default = true` 可标记候选栏默认启用的预设。
 - `liquid_keyboards.lua` 聚合 `data/liquid/*` 中的分类数据，支持普通字符集、符号、历史记录等分类。
 - 旧主题中的 `keyboard_order`、`preset_keyboards`、`layout_package`、`liquid_keyboard` 字段会触发主题校验迁移提示。
 

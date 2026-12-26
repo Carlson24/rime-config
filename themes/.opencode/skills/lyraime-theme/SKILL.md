@@ -280,17 +280,30 @@ local A = require("actions")
 
 return key_list {
   toolbar = {
-    { id = "settings", name = "键盘设置", group = "常用", icon = "ic@cogs", action = A.KeyboardSettings }
+    ["常用"] = {
+      { id = "settings", name = "键盘设置", icon = "ic@cogs", action = A.KeyboardSettings }
+    }
   },
   candidate_bar = {
-    { id = "cand_up", name = "上翻", icon = "ic@arrow-up-bold", action = A.Up, default = true }
+    ["default"] = {
+      { id = "cand_up", name = "上翻", icon = "ic@arrow-up-bold", action = A.Up, default = true }
+    }
   },
   candidate_popup = {
-    { id = "pin", name = "置顶", label = "置顶", action = A.CandPin }
+    ["编辑"] = {
+      { id = "pin", name = "置顶", label = "置顶", action = A.CandPin }
+    }
   }
 }
 ```
 
+- `toolbar` / `candidate_bar` / `candidate_popup` 三个 section 都支持两种写法：
+  - 新分组表：`{ ["组名"] = { KeyPreset, ... }, ... }`
+  - 旧扁平数组：`{ { id = ..., group = "组名", ... }, ... }`
+- 新格式中 `["default"]` 为保留关键字，表示默认分组；归一化为 `group = "默认"`。
+- 未分组条目（旧的空 `group`、缺失 `group` 或新格式空键）归入 `"默认"` 组。
+- 分组顺序固定为 `"默认"` 组优先，其余组按组名排序；组内保持数组顺序。
+- 组名表的值必须是 `KeyPreset` 数组；归一化后仍输出扁平 `KeyPreset[]`，并写入每项的 `group`。
 - 每组预设按键 `id` 必须唯一且非空。
 - `default = true` 标记候选栏默认启用的预设。
 - App 设置只选择启用项与顺序，不在其中修改图标或样式。

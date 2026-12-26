@@ -47,7 +47,7 @@ local rows = {
         font = F.size.func,
         symbol = "ic@calculator-variant",
         symbol_as_text = true,
-        popup = { A.Calculator, A.ThemeReload, A.Deploy },
+        popup = { A.Calculator, A.ReloadAll, A.Deploy },
         width =
             F.width.wide_func
       }),

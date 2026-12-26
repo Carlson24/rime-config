@@ -65,7 +65,7 @@ function Rows.action_row(opts)
       font = F.size.func,
       symbol = "ic@calculator-variant",
       symbol_as_text = true,
-      popup = { A.Calculator, A.LiquidEmoji, A.ThemeReload, A.Deploy },
+      popup = { A.Calculator, A.LiquidEmoji, A.ReloadAll, A.Deploy },
       width = F.width.wide_func
     }),
     Kit.letter("switch", {

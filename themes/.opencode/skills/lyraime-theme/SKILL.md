@@ -177,7 +177,7 @@ A.Calculator = action {
 `ActionSpec` 常用字段：
 
 - `send`：发送键码，支持 `"Control+a"` 形式。
-- `command` / `option`：功能命令及参数（如 `set_theme`、`apply`、`set_schema`、`sidebar_clear`、`liquid_keyboard`）。
+- `command` / `option`：功能命令及参数（如 `set_theme`、`set_layout`、`reload_all`、`apply`、`set_schema`、`sidebar_clear`、`liquid_keyboard`）；`set_layout` 的 `option = "$reload"` 强制刷新当前布局包、`key_list` 与液态键盘缓存，`option` 为布局包 id 或名称时切换布局包；`reload_all`（动作 `A.ReloadAll`）同时刷新主题与布局包缓存并只重建一次输入视图。
 - `select`：键盘切换目标（如 `".default"`、`".prior"`、`".next"` 或自定义键盘 id）。
 - `toggle`：Rime 开关切换目标；`states = { "关标签", "开标签" }`。
 - `commit` / `text`：直接上屏 / 模拟输入文本。
@@ -236,7 +236,7 @@ local kb = K.keyboard {
 `TextKeyboard` 常用字段：
 
 - `name`、`author`、`horizontal_gap`、`vertical_gap`
-- `ascii_mode`、`label_transform`
+- `ascii_mode`、`label_transform`、`navbar`
 - `key_xlit`、`auto_height_index`
 - `sidebar_mode`、`sidebar_layout`、`sidebar_layout_config`、`sidebar_width`、`sidebar_position`、`sidebar_span_rows`、`sidebar_show_items`、`sidebar_text_size`、`sidebar_symbols`、`sidebar_round_corner`
 - `rows`（`KeyboardRow` 数组，行内 `height` / `split` / `keys`）

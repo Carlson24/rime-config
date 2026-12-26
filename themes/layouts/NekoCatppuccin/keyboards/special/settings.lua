@@ -37,7 +37,7 @@ local rows = {
   setting_row({
     { A.Deploy, "部署" },
     { A.Sync, "同步" },
-    { A.ThemeReload, "刷新" },
+    { A.ReloadAll, "刷新" },
     { A.Restart, "重启" },
     { A.OpenLogcat, "日志" }
   }),
@@ -52,5 +52,6 @@ local rows = {
 
 return K.keyboard {
   name = "设置与导航",
+  navbar = true,
   rows = rows
 }

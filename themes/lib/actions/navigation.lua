@@ -3,6 +3,8 @@
 
 return function(M)
   M.ThemeReload = action { label = "ic@cookie-refresh-outline", command = "set_theme", option = "$reload" }
+  M.LayoutReload = action { label = "ic@cookie-refresh-outline", command = "set_layout", option = "$reload" }
+  M.ReloadAll = action { label = "ic@cookie-refresh-outline", command = "reload_all" }
   M.Deploy = action { label = "ic@archive-refresh-outline", command = "apply", option = "DEPLOY" }
   M.Sync = action { label = "ic@sync", command = "apply", option = "SYNC_USER_DATA" }
   M.Restart = action { label = "ic@restart", command = "apply", option = "RESTART_RIME" }

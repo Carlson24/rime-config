@@ -49,6 +49,7 @@ punctuator:
 
 translator:
   dictionary: wanxiang.tone.zian
+  packs: ["user_phrase"]
   prism: wanlssp # 多方案唯一标识
   enable_completion: true # 开启编码补全
   enable_user_dict: true # 启用用户词典

@@ -8,17 +8,19 @@ flypy:
   insert_count: 128
   tags: [abc]
   files:
-    - rewriter/flypy/00_user.txt
-    - rewriter/flypy/00_xh.txt
-    - rewriter/flypy/11_fl.txt
-    - rewriter/flypy/21_yj.txt
-    - rewriter/flypy/22_ej.txt
-    - rewriter/flypy/31_vt.txt
-    - rewriter/flypy/41_fh.txt
-    - rewriter/flypy/51_qmc.txt
-    - rewriter/flypy/52_upz.txt
-    - rewriter/flypy/53_qmz.txt
-    - rewriter/flypy/82_upj.txt
+    - flypy/00_user.tsv
+    - flypy/00_xh.tsv
+    - flypy/11_fl.tsv
+    - flypy/21_yj.tsv
+    - flypy/22_ej.tsv
+    - flypy/31_vt.tsv
+    - flypy/41_fh.tsv
+    - flypy/42_xz.tsv
+    - flypy/51_qmc.tsv
+    - flypy/52_upz.tsv
+    - flypy/53_qmz.tsv
+    - flypy/82_upj.tsv
+    - flypy/83_pz.tsv
 
 engine:
   processors:

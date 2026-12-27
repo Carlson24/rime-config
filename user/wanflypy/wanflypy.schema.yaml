@@ -57,6 +57,7 @@ punctuator:
 
 translator:
   dictionary: wanxiang.zian
+  packs: ["user_phrase"]
   prism: wanflypy # 多方案唯一标识
   enable_completion: true # 开启编码补全
   enable_user_dict: true # 启用用户词典

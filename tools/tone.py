@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-# 批量处理词库：将数字声调拼音列还原为带调拼音，输出完整词库结构。
-# 这是 tools/tone_convert.py 的逆转换。
+# 批量处理词库：在「带调拼音」与「数字声调」之间互转，输出完整词库结构。
 #
-# 转换规则:
+# 用法（词库批处理，输入可为多个文件，支持 shell glob 展开）:
+#   python3 tools/tone.py to-digit -i dicts/*.dict.yaml -o dicts-base
+#   python3 tools/tone.py to-tone  -i dicts-base/*.dict.yaml -o dicts-tone
+#
+# to-digit（带调拼音 → 数字声调）转换规则:
+#   xiǎng → xiang3        (声调 1-4 转末尾数字)
+#   lǜ   → lv4            (ü → v，j/q/x/y 后的 u 也转为 v)
+#   bà   → ba4
+#   无调 → 补 5           (轻声/无调补 5)
+#   已带数字 → 原样返回   (a1 ba4 保持不动，脚本可重复运行)
+#
+# to-tone（数字声调 → 带调拼音）转换规则:
 #   xiang3 → xiǎng        (声调数字还原到韵母正确位置)
 #   lv4   → lǜ            (非 j/q/x/y 后的 v 还原为 ü)
 #   jv2   → jú            (j/q/x/y 后的 v 还原为无点 u)
@@ -12,13 +22,9 @@
 #   n2    → ń             (鼻音 n/m/ng/hm 带调预置映射)
 #   已带调 → 原样返回     (脚本可重复运行)
 #
-# 用法（词库批处理，输入可为多个文件，支持 shell glob 展开）:
-#   python3 tools/tone_reverse.py -i dicts-base/*.dict.yaml -o dicts-tone
-#   python3 tools/tone_reverse.py -i dicts-base/a.dict.yaml dicts-base/b.dict.yaml -o dicts-tone
-#
 # 行为:
-#   - 头部透传；数据行「汉字\t拼音列\t权重」仅把拼音列还原带调，其余列保持不变
-#   - 输出文件与输入同名（jichu.dict.yaml → dicts-tone/jichu.dict.yaml）
+#   - 头部透传；数据行「汉字\t拼音列\t权重」仅转换拼音列，其余列保持不变
+#   - 输出文件与输入同名（jichu.dict.yaml → dicts-base/jichu.dict.yaml）
 #   - 权重列前置（`一  a  重`）也正确处理
 #   - 空行与 # 注释行原样保留
 #   - 字数与拼音数不匹配、或拼音列含无效字符的数据行：写 # 警告: 注释行并跳过
@@ -26,12 +32,17 @@
 
 import os
 import re
+import glob
+import shutil
 import argparse
 import unicodedata
-from typing import List, Tuple
+from typing import Callable, List
 
 # ================= 用户配置区 =================
-OUTPUT_DIR_DEFAULT = "dicts-tone"
+OUTPUT_DIR_DEFAULT = {
+    "to-digit": "dicts-base",
+    "to-tone": "dicts-tone",
+}
 # 非拼音编码词库：直接原样复制，不做转换
 COPY_AS_IS_FILES = {
     "en.dict.yaml",
@@ -48,10 +59,74 @@ IGNORE_CHARS = set("，。？！、：～·＆“”（）「」『』…")
 
 # 仅允许的汉字读音字符（含声调符号），用于校验拼音列合法性
 PINYIN_CHARS = (
-    "a-z" "āáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜ" "üv" "ńňǹḿm̀" "0-9" ";"
+    "a-z" "āáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜ" "üv" "ńňǹḿm̀" "0-9"
 )
-PINYIN_TOKEN_RE = re.compile(rf"^[{PINYIN_CHARS}]+$")
+PINYIN_TOKEN_RE = {
+    "to-digit": re.compile(rf"^[{PINYIN_CHARS}]+$"),
+    # to-tone 额外允许分号辅助码
+    "to-tone": re.compile(rf"^[{PINYIN_CHARS};]+$"),
+}
 
+# ---------- 带调拼音 → 数字声调 ----------
+COMBINING_TONE = {
+    "\u0304": "1",  # combining macron → 一声
+    "\u0301": "2",  # combining acute → 二声
+    "\u030c": "3",  # combining caron → 三声
+    "\u0300": "4",  # combining grave → 四声
+    "\u0307": "5",  # combining dot above → 轻声（第五声）
+}
+
+
+def convert_tone(pinyin: str, add_tone5: bool = True) -> str:
+    """
+    将带声调的拼音转换为数字声调表示。
+    已经带有声调数字（1-5）的拼音不会被处理。
+    声调数字始终放在末尾。
+    """
+    if re.search(r"[1-5]$", pinyin):
+        return pinyin
+
+    nfd = unicodedata.normalize("NFD", pinyin)
+    has_tone = False
+    tone_digit = ""
+    result = []
+    i = 0
+
+    while i < len(nfd):
+        char = nfd[i]
+        if char in COMBINING_TONE:
+            has_tone = True
+            tone_digit = COMBINING_TONE[char]
+            i += 1
+            continue
+        if unicodedata.category(char).startswith("M"):
+            i += 1
+            continue
+        if char == "u" and i + 1 < len(nfd) and nfd[i + 1] == "\u0308":
+            result.append("v")  # u + combining diaeresis = ü
+            i += 2
+            continue
+        result.append(char)
+        i += 1
+
+    if has_tone:
+        result.append(tone_digit)
+    elif add_tone5:
+        result.append("5")
+
+    # j/q/x/y 声母后的 u 实为 ü，转为 v
+    if len(result) >= 2 and result[0] in "jqxy" and result[1] == "u":
+        result[1] = "v"
+
+    return "".join(result)
+
+
+def convert_to_digit(pinyin: str) -> str:
+    """单 token：带调拼音 → 数字声调。"""
+    return convert_tone(pinyin)
+
+
+# ---------- 数字声调 → 带调拼音 ----------
 # 已带调标记：输入若已含声调符号则原样保留（不重复转换）
 TONE_MARK_RE = re.compile(r"[āáǎàōóǒòēéěèīíǐìūúǔùǖǘǚǜńňǹḿ]")
 
@@ -74,7 +149,6 @@ NASAL_TONE_MAP = {
 }
 
 
-# ---------- 数字声调 → 带调拼音 ----------
 def find_tone_pos(base: str) -> int:
     """定位标调元音位置：a > o > e，否则取最后一个 i/u/ü。无则 -1。"""
     for ch in "aoe":
@@ -133,16 +207,24 @@ def convert_digit_to_tone(pinyin: str) -> str:
     return apply_tone(base, tone)
 
 
-def convert_pinyin_tokens(tokens: List[str]) -> List[str]:
-    """将拼音 token 列表逐项还原（含分号辅助码保留）。"""
-    result = []
-    for tok in tokens:
-        if ";" in tok:
-            pinyin, rest = tok.split(";", 1)
-            result.append(convert_digit_to_tone(pinyin) + ";" + rest)
-        else:
-            result.append(convert_digit_to_tone(tok))
-    return result
+def convert_to_tone(pinyin: str) -> str:
+    """单 token：数字声调 → 带调拼音（含分号辅助码保留）。"""
+    if ";" in pinyin:
+        base, rest = pinyin.split(";", 1)
+        return convert_digit_to_tone(base) + ";" + rest
+    return convert_digit_to_tone(pinyin)
+
+
+CONVERTERS = {
+    "to-digit": convert_to_digit,
+    "to-tone": convert_to_tone,
+}
+
+
+def convert_pinyin_tokens(tokens: List[str], mode: str) -> List[str]:
+    """将拼音 token 列表逐项转换。"""
+    converter = CONVERTERS[mode]
+    return [converter(tok) for tok in tokens]
 
 
 # ---------- 词库行处理 ----------
@@ -158,8 +240,14 @@ def extract_cn_chars(word: str) -> List[str]:
     return [ch for ch in word if CJK_PATTERN.match(ch)]
 
 
-def process_dict_file(in_file, out_file, warnings):
-    """转换单个词库：数字声调拼音列 → 带调拼音列。"""
+def process_dict_file(
+    in_file: str,
+    out_file: str,
+    warnings: List[str],
+    mode: str,
+    token_re: re.Pattern,
+):
+    """转换单个词库：仅转换拼音列，其余列保持不变。"""
     try:
         fin = open(in_file, "r", encoding="utf-8-sig")
         fout = open(out_file, "w", encoding="utf-8", newline="\n")
@@ -200,7 +288,7 @@ def process_dict_file(in_file, out_file, warnings):
 
             # 拼音列合法性：任一 token 含拼音/声调字符之外的内容则跳过（如第三列混入汉字）
             if not pinyin_tokens or not all(
-                PINYIN_TOKEN_RE.match(tok) for tok in pinyin_tokens
+                token_re.match(tok) for tok in pinyin_tokens
             ):
                 warn = f"# 警告: 拼音列含无效字符，跳过（{os.path.basename(in_file)}): {raw}"
                 warnings.append(warn)
@@ -214,7 +302,7 @@ def process_dict_file(in_file, out_file, warnings):
                 fout.write(warn + "\n")
                 continue
 
-            new_col2 = " ".join(convert_pinyin_tokens(pinyin_tokens))
+            new_col2 = " ".join(convert_pinyin_tokens(pinyin_tokens, mode))
 
             if col4:
                 fout.write(
@@ -230,23 +318,37 @@ def process_dict_file(in_file, out_file, warnings):
     print(f"已处理: {os.path.basename(out_file)}")
 
 
+def glob_has_magic(s: str) -> bool:
+    """判断字符串是否含 glob 通配符。"""
+    return any(ch in s for ch in "*?[")
+
+
 def main():
     parser = argparse.ArgumentParser(
-        description="批量处理词库：数字声调拼音列 → 带调拼音列（xiang3 → xiǎng）。"
+        description="批量处理词库：带调拼音与数字声调互转。"
     )
-    parser.add_argument(
-        "-i",
-        "--input",
-        nargs="*",
-        required=True,
-        help="输入词库文件，可多个（支持 shell glob 展开）",
-    )
-    parser.add_argument(
-        "-o",
-        "--output-dir",
-        default=OUTPUT_DIR_DEFAULT,
-        help=f"输出目录，文件与输入同名（默认：{OUTPUT_DIR_DEFAULT}）",
-    )
+    subparsers = parser.add_subparsers(dest="mode", required=True)
+
+    descriptions = {
+        "to-digit": "带调拼音列 → 数字声调列（xiǎng → xiang3）。",
+        "to-tone": "数字声调列 → 带调拼音列（xiang3 → xiǎng）。",
+    }
+    for mode in ("to-digit", "to-tone"):
+        sub = subparsers.add_parser(mode, description=descriptions[mode])
+        sub.add_argument(
+            "-i",
+            "--input",
+            nargs="*",
+            required=True,
+            help="输入词库文件，可多个（支持 shell glob 展开）",
+        )
+        sub.add_argument(
+            "-o",
+            "--output-dir",
+            default=OUTPUT_DIR_DEFAULT[mode],
+            help=f"输出目录，文件与输入同名（默认：{OUTPUT_DIR_DEFAULT[mode]}）",
+        )
+
     args = parser.parse_args()
 
     if not args.input:
@@ -259,13 +361,12 @@ def main():
     input_files = []
     for item in args.input:
         if glob_has_magic(item):
-            import glob
-
             input_files.extend(sorted(glob.glob(item)))
         else:
             input_files.append(item)
 
     warnings = []
+    token_re = PINYIN_TOKEN_RE[args.mode]
     for path in input_files:
         if not os.path.isfile(path):
             print(f"跳过不存在的文件: {path}")
@@ -273,22 +374,15 @@ def main():
         name = os.path.basename(path)
         out_path = os.path.join(args.output_dir, name)
         if name in COPY_AS_IS_FILES:
-            import shutil
-
             shutil.copy2(path, out_path)
             print(f"跳过并原样复制: {name}")
             continue
-        process_dict_file(path, out_path, warnings)
+        process_dict_file(path, out_path, warnings, args.mode, token_re)
 
     if warnings:
         print(f"\n共 {len(warnings)} 条警告（已作为 # 注释行写入输出）:")
         for w in warnings:
             print(f"  {w}")
-
-
-def glob_has_magic(s: str) -> bool:
-    """判断字符串是否含 glob 通配符。"""
-    return any(ch in s for ch in "*?[")
 
 
 if __name__ == "__main__":

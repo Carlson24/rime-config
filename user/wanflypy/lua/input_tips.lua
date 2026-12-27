@@ -1,9 +1,7 @@
 local wanxiang = require("wanxiang")
 
 local DB_FORMAT_VERSION = "4"
-local DEFAULT_FILES = {
-  "lua/data/flypy_chaifen.txt",
-  "lua/data/flypy_fixed.txt" }
+local DEFAULT_FILES = { "flypy/chaifen_tips.tsv", "flypy/fixed_tips.tsv" }
 
 -- 模块私有 store 池：相同签名的数据共享同一份内存 store，引用计数管理生命周期。
 local STORE_CACHE = {}

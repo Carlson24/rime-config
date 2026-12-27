@@ -3564,6 +3564,7 @@ brmh	傍人门户
 brmq	被人卖了还帮着数钱
 brne	不然呢
 brqi	哺乳期
+brrf	不饶人
 brry	不如人意
 brtu	逼人太甚
 brtw	不如退而结网
@@ -3793,7 +3794,7 @@ buid	不是吃素的
 bujb	不仅
 buji	不急
 bujk	布景
-bujm	不见
+bujm	部件
 bujp	不解
 bujq	不久
 bujt	不觉
@@ -3849,6 +3850,7 @@ buml	不甚明了
 bumu	背山面水
 bung	不能
 bunj	不难
+buni	不腻
 bunm	不念
 bund	八十年代
 buou	布偶
@@ -3958,7 +3960,7 @@ buyb	不说也罢
 buyj	冰山一角
 buym	榜上有名
 buyp	不是鱼死，就是网破
-buyr	不远
+buyr	不愿
 buys	不用
 buyt	不悦
 buyu	不予
@@ -3966,6 +3968,7 @@ buyv	背水一战
 buyy	败事有余
 buyz	不由
 buzd	不在
+buzz	不走
 buzi	步子
 buzo	不做
 buzu	不足
@@ -4336,6 +4339,7 @@ bxlq	必先利其器
 bxly	标新立异
 bxlw	本小利微
 bxma	不行吗
+bxmo	保鲜膜
 bxni	不像你
 bxnl	不懈努力
 bxny	本性难移
@@ -7135,7 +7139,7 @@ dcsi	到死
 dcsv	捣碎
 dctv	倒退
 dctp	倒贴
-dcta	到他
+dcta	倒塌
 dcts	导通
 dctd	倒台
 dctg	倒腾
@@ -7817,7 +7821,7 @@ diiu	抵触
 diiv	低垂
 dijq	第九
 dijb	递进
-diji	第几
+diji	低级
 dijm	递减
 dijn	递交
 dijp	地界
@@ -10353,6 +10357,7 @@ erdg	二等
 erdk	而定
 erdo	耳朵
 erdu	二度
+erdh	二挡
 erds	耳洞
 erfw	而非
 erff	二分
@@ -11611,7 +11616,6 @@ fhth	方糖
 fhta	放他
 fhtj	访谈
 fhtk	芳烃
-fhtp	房贴
 fhtd	飞黄腾达
 fhuc	放哨
 fhud	防晒
@@ -11626,7 +11630,6 @@ fhuk	防摔
 fhul	发号施令
 fhuv	防水
 fhuz	放手
-fhux	福慧双修
 fhvc	仿照
 fhvd	放债
 fhve	放着
@@ -12706,10 +12709,11 @@ fysz	敷衍塞责
 fysq	烽烟四起
 fytv	风雨同舟
 fytb	风云突变
-fyuh	腹有诗书气自华
+fyuo	非要说
 fyux	繁衍生息
 fyuz	俯仰生姿
 fyuw	浮游生物
+fyuh	腹有诗书气自华
 fyvi	复印纸
 fyvu	扶摇直上
 fyvj	俯仰之间
@@ -20533,7 +20537,7 @@ iekr	车款
 iell	车辆
 ielk	车龄
 iele	撤了
-ieli	撤离
+ieli	车里
 ielq	车流
 iely	车轮
 ielp	车裂
@@ -20661,6 +20665,7 @@ ifru	沉入
 ifrf	趁人
 ifsi	沉思
 ifsu	陈诉
+ifta	趁他
 ifto	衬托
 ifts	沉痛
 iftu	尘土
@@ -20680,6 +20685,7 @@ ifvi	称职
 ifvo	沉着
 ifvs	沉重
 ifvz	郴州
+ifwo	趁我
 ifwf	沉稳
 ifwu	晨雾
 ifwx	茶饭无心
@@ -21633,7 +21639,9 @@ irlg	常任理事国
 irmf	串门
 irmw	传媒
 irmz	串谋
+irmc	船锚
 irmm	愁容满面
+irni	传你
 irpn	船票
 irpo	穿破
 irqi	传奇
@@ -21650,6 +21658,7 @@ irso	穿梭
 irsu	船速
 irsy	诚如斯言
 irts	串通
+irta	传他
 irtz	穿透
 irti	船体
 irth	穿堂
@@ -21675,6 +21684,7 @@ irvu	船主
 irva	船闸
 irvw	趁人之危
 irwf	传闻
+irwo	传我
 irwh	船王
 irww	超然物外
 irwu	船坞
@@ -23233,8 +23243,9 @@ jbde	见不得
 jbdc	近道
 jbdg	见不得光
 jbdj	金丹
-jbee	金额
+jbe	今儿
 jber	进而
+jbee	金额
 jbex	结伴而行
 jbfw	加班费
 jbfa	金发
@@ -23541,12 +23552,14 @@ jfj	解放军
 jfjy	见风就是雨
 jfjp	劫富济贫
 jfjz	见缝就钻
+jfjc	疾风劲草
 jfle	解放了
 jflj	街坊邻居
 jfmm	几方面
 jfor	绝非偶然
 jfqm	解放前
 jfqi	肩负起
+jfsl	街坊四邻
 jfsy	疾风扫落叶
 jfsu	金风送爽
 jfti	简繁体
@@ -24840,7 +24853,7 @@ jnso	教唆
 jnsi	绞死
 jnsu	酵素
 jnts	交通
-jnta	叫他
+jnta	脚踏
 jnth	教堂
 jnti	交替
 jntj	交谈
@@ -25279,7 +25292,7 @@ jqxk	就行
 jqxl	就像
 jqxn	九霄
 jqxu	就绪
-jqxm	就先
+jqxm	酒仙
 jqxy	九旬
 jqxw	鸡犬相闻
 jqyc	就要
@@ -25295,7 +25308,7 @@ jqyr	救援
 jqyt	九月
 jqyu	交浅言深
 jqyy	究其原因
-jqzd	就在
+jqzd	救灾
 jqzz	就走
 jqzc	酒糟
 jqzo	就座
@@ -26723,7 +26736,7 @@ ki	开车
 kb	恐怖
 kp	可怕
 kq	况且
-kw	看完
+kw	可恶
 kacc	卡槽
 kady	卡顿
 kada	咔哒
@@ -30615,7 +30628,7 @@ llww	两位
 llxb	良心
 llxi	凉席
 llxk	良性
-llxl	两箱
+llxl	亮相
 llxn	良宵
 llxp	凉鞋
 llxx	两下
@@ -31762,6 +31775,7 @@ lwda	雷达
 lwdc	累到
 lwdm	雷电
 lwdi	泪滴
+lweq	离我而去
 lwfg	雷锋
 lwfj	累犯
 lwgl	泪光
@@ -35369,6 +35383,7 @@ naqu	拿去
 naqy	那群
 naqm	拿钱
 narf	那人
+nari	那日
 naru	纳入
 naso	哪所
 nasz	那艘
@@ -35703,6 +35718,7 @@ nhyu	那还用说
 nhyx	拈花一笑
 nhz	女孩子
 nhzi	男孩子
+niaa	你啊
 niai	溺爱
 niba	你把
 nibw	你被
@@ -35721,6 +35737,7 @@ nifg	逆风
 nifj	逆反
 nigw	你给
 nigf	你跟
+nigd	你该
 nigr	你管
 nigj	你敢
 nigh	你刚
@@ -35735,10 +35752,12 @@ nihc	你好
 nihv	你会
 nihd	你还
 nihf	你很
+nihk	你坏
 nihs	霓虹
 nihe	你和
 niig	昵称
 niia	逆差
+niiv	你吹
 niih	霓裳
 niif	逆臣
 nijq	你就
@@ -35754,6 +35773,7 @@ nikg	泥坑
 nil	拿出来
 nild	你来
 nilx	你俩
+nilm	你连
 nile	腻了
 nilb	逆鳞
 nilq	逆流
@@ -35781,6 +35801,7 @@ niro	你若
 nirs	呢绒
 nirf	拟人
 nisr	你算
+niso	你所
 nisu	泥塑
 nitk	你听
 nitj	泥潭
@@ -35792,7 +35813,7 @@ nith	泥塘
 niui	你是
 niuo	你说
 niuw	你谁
-niua	你傻
+niua	泥沙
 niuv	溺水
 niug	拟声
 nivr	逆转
@@ -35805,6 +35826,7 @@ niwu	拟物
 niwj	泥丸
 niwh	溺亡
 nixl	你想
+nixm	你先
 nixk	逆行
 nixi	逆袭
 nixu	逆序
@@ -35815,7 +35837,9 @@ niys	你用
 niyu	拧成一股绳
 niyy	霓裳羽衣
 nizd	你在
+nizv	你最
 niza	你咋
+nizs	你总
 nizi	逆子
 nizw	逆贼
 njai	难捱
@@ -36202,6 +36226,7 @@ nnly	男女老幼
 nnlu	男女老少
 nnmk	鸟鸣
 nnnn	尿尿
+nnni	鸟你
 nnno	袅娜
 nnny	哪年哪月
 nnpb	尿频
@@ -36717,6 +36742,7 @@ nwce	内侧
 nwcy	内存
 nwcj	内参
 nwcg	内层
+nwdm	那点
 nwdi	内地
 nwdr	那段
 nwdn	内调
@@ -36784,7 +36810,8 @@ nwql	内墙
 nwqr	内圈
 nwqp	内切
 nwrs	内容
-nwrf	内人
+nwrf	那人
+nwri	那日
 nwre	内热
 nwso	内缩
 nwtv	内退
@@ -37439,7 +37466,7 @@ phaf	鳑
 pncx	薸
 puhn	穙
 pzfb	抔
-pbkk	品
+pbk	品
 pkau	平
 pouy	破
 pczs	跑
@@ -37555,6 +37582,7 @@ pbjm	贫贱
 pbju	姘居
 pbku	贫苦
 pbks	品控
+pbkk	拼块
 pbky	贫困
 pbln	跑不了
 pblv	频率
@@ -45701,9 +45729,10 @@ tx	同学
 tq	天气
 tt	天天
 tf	头发
+taaa	他啊
 taba	他爸
 tabj	踏板
-tabu	他不
+tabu	踏步
 tabw	他被
 tabf	拓本
 tabp	凸凹不平
@@ -45717,6 +45746,7 @@ tafa	挞伐
 tafh	塌方
 tagw	他给
 tagf	他跟
+tagd	他该
 tagr	他管
 tagj	他敢
 tagh	他刚
@@ -45738,6 +45768,7 @@ taks	踏空
 tale	太矮了
 tald	他来
 talx	他俩
+talm	他连
 talb	塔林
 talz	塔楼
 talh	踏浪
@@ -45760,6 +45791,7 @@ taro	他若
 tari	他日
 taru	踏入
 tasr	他算
+taso	他所
 tasv	踏碎
 tatu	它途
 tatd	塔台
@@ -45780,7 +45812,9 @@ tayc	他要
 tays	他用
 tayb	拓印
 tazd	他在
+tazv	他最
 taza	他咋
+tazs	他总
 tazu	踏足
 tbbu	退半步
 tbco	挺不错
@@ -45832,7 +45866,6 @@ tbvl	推波助澜
 tbwz	提笔忘字
 tbwj	土崩瓦解
 tbxx	太不小心
-tbxh	太不像话
 tbxu	逃避现实
 tbxl	同病相怜
 tbxd	同胞兄弟
@@ -48926,7 +48959,6 @@ uamc	傻帽
 uanq	傻妞
 uanv	傻女
 uann	傻鸟
-uani	杀你
 uapj	沙盘
 uaqi	杀气
 uaqq	沙丘
@@ -48938,7 +48970,6 @@ uasi	杀死
 uatj	沙滩
 uate	沙特
 uath	砂糖
-uata	杀他
 uatu	沙土
 uatz	杀头
 uatv	杀退
@@ -48953,7 +48984,6 @@ uavu	杀猪
 uavi	砂纸
 uavc	杀招
 uavz	沙洲
-uawo	杀我
 uawz	少安毋躁
 uaxn	傻笑
 uaxk	煞星
@@ -49674,6 +49704,7 @@ ughv	省会
 ughx	升华
 ughc	生蚝
 ughj	睡个好觉
+ughk	山高海阔
 ughy	山高皇帝远
 ugif	生辰
 ugig	生成
@@ -49762,7 +49793,7 @@ uguh	升上
 uguy	山高水远
 ugud	时高时低
 ugux	上纲上线
-ugug	生生
+ugug	省省
 uguv	圣水
 uguj	上个世纪
 ugui	省事
@@ -51087,6 +51118,7 @@ utyh	晒太阳
 utyl	世态炎凉
 utyr	顺天应人
 utys	水天一色
+utyz	守土有责
 utzr	神态自若
 uuan	书案
 uuay	叔叔阿姨
@@ -53123,7 +53155,7 @@ vedm	这点
 vedj	这单
 vedd	这代
 vedp	折叠
-vedr	这段
+vedr	折断
 vedg	这等
 vedk	这顶
 veds	这栋
@@ -53192,6 +53224,7 @@ veqi	这期
 veqy	这群
 verh	折让
 verf	这人
+veri	这日
 veru	折辱
 vesr	折算
 vesy	折损
@@ -53280,6 +53313,7 @@ vffj	真烦
 vffu	振幅
 vffw	诊费
 vfgv	珍贵
+vfgz	真够
 vfgc	真高
 vfgr	针管
 vfge	真格
@@ -53334,7 +53368,7 @@ vfmi	缜密
 vfmj	真慢
 vfmk	真名
 vfmu	装疯卖傻
-vfmw	真美
+vfmw	真没
 vfmg	真猛
 vfmn	真妙
 vfmd	诊脉
@@ -55300,6 +55334,7 @@ vwqi	这期
 vwqy	这群
 vwqc	支吾其词
 vwrf	这人
+vwri	这日
 vwso	这所
 vwsz	这艘
 vwsg	众望所归
@@ -55377,6 +55412,7 @@ vxlq	忠孝两全
 vxmw	珍馐美味
 vxmv	珍馐美馔
 vxnm	这些年
+vxni	抓你
 vxnc	抓挠
 vxnl	这些年来
 vxnf	抓心挠肺
@@ -55399,6 +55435,7 @@ vxrh	宅心仁厚
 vxsx	中心思想
 vxtm	这些天
 vxtd	主席台
+vxta	抓他
 vxtu	抓图
 vxug	中学生
 vxuz	抓手
@@ -55414,6 +55451,7 @@ vxvy	真心真意
 vxvv	专心致志
 vxvh	只许州官放火
 vxvd	只许州官放火，不许百姓点灯
+vxwo	抓我
 vxxx	抓瞎
 vxxt	中小学
 vxxy	中下旬
@@ -56988,7 +57026,8 @@ wnvu	污泥浊水
 wnwl	无能为力
 wnyv	玩弄于股掌之中
 wnyj	玩弄于股掌之间
-woan	窝案
+woaa	我啊
+woai	我爱
 woba	我把
 wobu	我不
 wobk	卧病
@@ -57008,6 +57047,7 @@ wodm	窝点
 wofh	卧房
 wogw	我给
 wogf	我跟
+wogd	我该
 wogr	我管
 wogj	我敢
 wogh	我刚
@@ -57033,6 +57073,7 @@ woke	我可
 wokz	倭寇
 wold	我来
 wolx	我俩
+wolm	我连
 wols	卧龙
 woli	窝里
 woly	涡轮
@@ -57053,6 +57094,7 @@ woqr	握拳
 worh	我让
 woro	我若
 wosr	我算
+woso	我所
 wosy	莴笋
 wotm	我天
 wotk	我听
@@ -57070,6 +57112,7 @@ wove	握着
 wovu	握住
 wowf	我问
 woxl	我想
+woxm	我先
 woxb	窝心
 woxr	斡旋
 woye	我也
@@ -57077,7 +57120,9 @@ woyz	我有
 woyc	我要
 woys	我用
 wozd	我在
+wozv	我最
 woza	我咋
+wozs	我总
 wozi	卧姿
 wozh	窝赃
 wply	威迫利诱
@@ -58706,7 +58751,7 @@ xbvh	新张
 xbvx	相比之下
 xbvd	选边站队
 xbwf	新闻
-xbwo	信我
+xbwo	心窝
 xbwu	信物
 xbww	欣慰
 xbwl	下不为例
@@ -62169,7 +62214,6 @@ yhop	旸
 yhwp	玚
 yhky	咉
 yipw	祎
-ytwo	玥
 yevv	也
 yoku	哟
 yq	要求
@@ -63313,9 +63357,9 @@ yibh	一帮
 yibi	一笔
 yibj	一般
 yibk	一并
-yibm	一遍
+yibm	以便
 yibn	仪表
-yibo	一波
+yibo	衣钵
 yibp	一别
 yibu	一步
 yibw	一倍
@@ -63383,7 +63427,7 @@ yihy	已婚
 yihz	以后
 yiig	议程
 yiif	阴沉沉
-yiih	一场
+yiih	异常
 yiij	遗产
 yiir	遗传
 yiil	一床
@@ -63396,7 +63440,7 @@ yijn	移交
 yijl	已将
 yijp	一届
 yijq	依旧
-yiju	一句
+yiju	依据
 yijx	一家
 yijt	一绝
 yijr	语出惊人
@@ -63448,6 +63492,7 @@ yinm	意念
 yinv	义女
 yinw	以内
 ying	异能
+yini	旖旎
 yipm	一篇
 yipb	一品
 yipd	一排
@@ -63502,7 +63547,7 @@ yiug	医生
 yiuh	以上
 yiui	意识
 yiuj	一闪
-yiul	遗孀
+yiul	一双
 yiuo	一说
 yiuv	一睡
 yiuu	艺术
@@ -63541,7 +63586,7 @@ yixk	异性
 yixm	一线
 yixn	一笑
 yixp	一些
-yixl	一箱
+yixl	意向
 yixq	衣袖
 yixs	疑凶
 yixt	医学
@@ -63669,6 +63714,7 @@ yjjp	眼界
 yjjq	研究
 yjjr	厌倦
 yjjy	严峻
+yjjx	严加
 yjju	盐焗
 yjjc	有奖竞猜
 yjjv	一击即中
@@ -64889,6 +64935,7 @@ ytmh	越忙
 ytmn	有头没脑
 ytmo	月末
 ytmu	岳母
+ytni	约你
 ytnw	月内
 ytnj	越南
 ytne	英特纳雄耐尔
@@ -64912,6 +64959,7 @@ ytrj	跃然
 ytse	月色
 ytsc	月嫂
 ytsu	一潭死水
+ytta	约他
 yttd	月台
 yttr	乐团
 yttx	一统天下
@@ -64923,6 +64971,7 @@ ytug	跃升
 ytuc	越少
 ytui	越是
 ytuo	越说
+ytuf	月神
 ytuz	乐手
 ytuh	约上
 ytun	窈窕淑女
@@ -64935,6 +64984,7 @@ ytvr	月赚
 ytvx	晕头转向
 ytvf	扬汤止沸
 ytwh	因特网
+ytwo	约我
 ytwf	仪态万方
 ytwq	仪态万千
 ytwj	以退为进
@@ -66504,10 +66554,10 @@ zcie	造车
 zciu	造出
 zciy	早春
 zcic	早朝
+zcjq	早就
 zcji	遭际
 zcjm	糟践
 zcjp	遭劫
-zcjq	早就
 zcju	造句
 zcjx	造价
 zcjn	早教
@@ -68907,7 +68957,6 @@ ysh	拥护
 yzg	油锅
 zav	杂质
 zcf	造反
-zcj	造就
 zcl	糟了
 zcq	早起
 zdk	宰客
@@ -68949,7 +68998,6 @@ usx	食色性也
 usy	生死攸关
 wbf	我必犯人
 wqb	为期不远
-wvu	万丈深渊
 wyh	毋庸讳言
 xgw	霞光万道
 yfb	有法必依
@@ -68977,4 +69025,5 @@ maco	macOS
 ioes	iOS
 linu	Linux
 harm	HarmonyOS
+esc	Esc
 xhg	$CC("小鹤官网：flypy.cc", type("https://flypy.cc"))

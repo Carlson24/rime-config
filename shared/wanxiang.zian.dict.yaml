@@ -32,7 +32,6 @@ import_tables:
   - dicts/suzi # 各类简化字、民间俗字扩展包
   - dicts/yidu # 异读词库
   - dicts/moegirl # 萌娘百科
-  - dicts/user # 用户词库
 
   # 尖音拓展
   - dicts_zian/zi.zian # 基础字表
@@ -52,5 +51,4 @@ import_tables:
   - dicts_zian/suzi.zian # 各类简化字、民间俗字扩展包
   - dicts_zian/yidu.zian # 异读词库
   - dicts_zian/moegirl.zian # 萌娘百科
-  - dicts_zian/user.zian # 用户词库
 ...

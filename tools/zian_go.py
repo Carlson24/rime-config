@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # 按尖音映射表转换词库拼音，生成尖音版本词库补丁（自动派生声调5组合）。
 #
-# 输入: 数字声调词库（如 dicts-base/，由 tools/tone_convert.py 生成）
+# 输入: 数字声调词库（如 dicts-base/，由 tools/tone.py to-digit 生成）
 # 输出: 补丁词库（只含被尖音替换的词条），文件名 *.zian.dict.yaml，name 改为 *.zian
 #       与 shared/wanxiang.zian.dict.yaml 的 import_tables（dicts_zian/*.zian）对应。
 #

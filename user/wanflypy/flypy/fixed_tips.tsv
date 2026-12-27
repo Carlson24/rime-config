@@ -2905,7 +2905,6 @@ fhrl 	风和日丽
 fhsj 	繁花似锦
 fhtd 	飞黄腾达
 fhul 	发号施令
-fhux 	福慧双修
 fhvm 	风华正茂
 fhwj 	分化瓦解
 fhwr 	防患未然
@@ -3295,10 +3294,10 @@ fysz 	敷衍塞责
 fysq 	烽烟四起
 fytv 	风雨同舟
 fytb 	风云突变
-fyuh 	腹有诗书气自华
 fyux 	繁衍生息
 fyuz 	俯仰生姿
 fyuw 	浮游生物
+fyuh 	腹有诗书气自华
 fyvu 	扶摇直上
 fyvj 	俯仰之间
 fywz 	风雨无阻
@@ -5459,6 +5458,7 @@ jbbb 	骄兵必败
 jbbw 	津巴布韦
 jbdl 	记不得了
 jbdg 	见不得光
+jbe 	今儿
 jbex 	结伴而行
 jbfu 	绝不放手
 jbff 	旧病复发
@@ -5594,8 +5594,10 @@ jfj 	解放军
 jfjy 	见风就是雨
 jfjp 	劫富济贫
 jfjz 	见缝就钻
+jfjc 	疾风劲草
 jflj 	街坊邻居
 jfor 	绝非偶然
+jfsl 	街坊四邻
 jfsy 	疾风扫落叶
 jfsu 	金风送爽
 jfud 	见风使舵
@@ -6425,7 +6427,7 @@ ki 	开车
 kb 	恐怖
 kp 	可怕
 kq 	况且
-kw 	看完
+kw 	可恶
 kbdx 	口不对心
 kbfz 	恐怖分子
 kbge 	刻薄寡恩
@@ -7409,6 +7411,7 @@ lvyx 	乱中有序
 lwbj 	临危不惧
 lwbl 	临危不乱
 lwbr 	里外不是人
+lweq 	离我而去
 lwjy 	了无惧意
 lwkl 	力挽狂澜
 lwll 	老吾老以及人之老
@@ -10862,7 +10865,6 @@ tbvl 	推波助澜
 tbwz 	提笔忘字
 tbwj 	土崩瓦解
 tbxx 	太不小心
-tbxh 	太不像话
 tbxu 	逃避现实
 tbxl 	同病相怜
 tbxd 	同胞兄弟
@@ -11702,6 +11704,7 @@ ugeg 	善贾而沽
 ugfc 	升官发财
 ugfy 	生根发芽
 ughj 	睡个好觉
+ughk 	山高海阔
 ughy 	山高皇帝远
 ugjc 	硕果仅存
 ugjg 	说干就干
@@ -12182,6 +12185,7 @@ utxx 	上吐下泻
 utyl 	世态炎凉
 utyr 	顺天应人
 utys 	水天一色
+utyz 	守土有责
 utzr 	神态自若
 uuay 	叔叔阿姨
 uubq 	授受不亲
@@ -17442,7 +17446,6 @@ ysh 	拥护
 yzg 	油锅
 zav 	杂质
 zcf 	造反
-zcj 	造就
 zcl 	糟了
 zcq 	早起
 zdk 	宰客
@@ -17484,7 +17487,6 @@ usx 	食色性也
 usy 	生死攸关
 wbf 	我必犯人
 wqb 	为期不远
-wvu 	万丈深渊
 wyh 	毋庸讳言
 xgw 	霞光万道
 yfb 	有法必依
@@ -17510,6 +17512,7 @@ andr 	Andriod
 maco 	macOS
 linu 	Linux
 harm 	HarmonyOS
+esc 	Esc
 xhg 	$CC("小鹤官网：flypy.cc", type("https://flypy.cc"))
 aj 	按键
 bj 	背景
@@ -17819,7 +17822,6 @@ glhx 	告老还乡
 glxi 	寡廉鲜耻
 gmll 	功名利禄
 gsdj 	哥斯达黎加
-gulu 	高山流水
 guui 	鬼使神差
 guyi 	更胜一筹
 guyr 	孤身一人
@@ -18473,5 +18475,3 @@ jlw 	距离
 vjb 	整句
 hgj 	回改
 cpv 	词频
-pyb 	便宜
-yxp 	意向

@@ -2,6 +2,7 @@
 local A = require("actions")
 local K = require("lib.factory")
 local Kit = require("lib.kit")
+local Rows = require("lib.rows")
 local F = require("layout_metrics")
 
 local rows = {
@@ -41,7 +42,7 @@ local rows = {
     Kit.letter({ tap = "n", up = "}", symbol = { text = { " ", "ic@ideogram-cjk", "}" }, align = "justify" }, popup = { A.ZiTools, "N" } }),
     K.backspace {}
   }),
-  require("lib.rows").action_row({ mode_switch = true })
+  Rows.action_row({ mode_switch = true })
 }
 
 return K.keyboard {

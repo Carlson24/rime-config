@@ -1,10 +1,10 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local K = require("lib.factory")
 local F = require("layout_metrics")
-local number_row = require("lib.rows")
+local Rows = require("lib.rows")
 local build_rows = require("keyboards.base._14keys")
 
-local base_number = number_row.number_row()
+local base_number = Rows.number_row()
 local rows = {
   row {
     height = base_number.height,
@@ -14,7 +14,7 @@ local rows = {
 for _, r in ipairs(build_rows(true)) do
   rows[#rows + 1] = r
 end
-rows[#rows + 1] = require("lib.rows").action_row({})
+rows[#rows + 1] = Rows.action_row({})
 
 return K.keyboard {
   name = "14键·数字行·侧栏",

@@ -15,7 +15,7 @@ local function calc_row(keys)
 end
 
 local function calc_label(label, click, opts)
-  return K.text(label, click, opts)
+  return Kit.text(label, click, opts)
 end
 
 local function plain(click, long, label_symbol, opts)

@@ -1,4 +1,6 @@
+-- SPDX-License-Identifier: GPL-3.0-or-later
 local K = require("lib.factory")
+local Rows = require("lib.rows")
 local F = require("layout_metrics")
 
 local hint_offset = key {
@@ -12,7 +14,7 @@ local keyboard = K.extend(require("keyboards.base.26keys_num"), {
   name = "小鹤音形·26键·数字行",
   label_transform = "UPPERCASE",
   rows = {
-    [1] = require("lib.rows").composing_row,
+    [1] = Rows.composing_row,
     [2] = row {
       keys = {
         [1] = hint {

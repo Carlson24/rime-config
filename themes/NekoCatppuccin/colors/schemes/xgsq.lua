@@ -3,11 +3,14 @@
 
 local B = require("colors.builder")
 
+local DIR_LIGHT = "思无邪/国风·贰/元 · 弦歌三千/"
+local DIR_DARK = "思无邪/国风·贰/元 · 弦歌三千  •  深色/"
+
 return B.pair(
   {
     id = "j3",
     name = "元 · 弦歌三千",
-    dir = "思无邪/国风·贰/元 · 弦歌三千/",
+    dir = DIR_LIGHT,
     colors = {
       back_color = "#CDD9E6",
       keyboard_back_color = "#CDD9E6",
@@ -42,7 +45,7 @@ return B.pair(
   {
     id = "j4",
     name = "元 · 弦歌三千  •  深色",
-    dir = "思无邪/国风·贰/元 · 弦歌三千  •  深色/",
+    dir = DIR_DARK,
     colors = {
       back_color = "#272B2F",
       keyboard_back_color = "#272B2F",

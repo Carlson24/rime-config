@@ -7,10 +7,10 @@
 ```text
 rime-config/
 └── themes/
-    ├── .luarc.json                    # LuaLS 配置
+    ├── .luarc.json                    # LuaLS 配置（类型、模块路径与格式化规则）
     ├── README.md
     ├── lib/                           # 主题与布局共享运行时库
-    │   ├── actions/                   # 动作库（basic/editing/navigation/input/calculator）
+    │   ├── actions/                   # 共享动作库（basic/editing/keyboards/navigation/input/calculator）
     │   └── layout_metrics.lua         # 布局字号、宽度、偏移、行高、缩放常量
     ├── NekoCatppuccin/                # 视觉主题（目录式入口）
     │   ├── theme.lua                  # 主主题入口
@@ -51,6 +51,7 @@ rime-config/
 
 ## 运行时约束
 
+- 当前 App 包名为 `com.carlson.lyraime`：正式输入法组件为 `com.carlson.lyraime/com.carlson.lyraime.ime.core.TrimeInputMethodService`，调试版为 `com.carlson.lyraime.debug/com.carlson.lyraime.ime.core.TrimeInputMethodService`；调试版主题目录为 `<files>/themes`（`com.carlson.lyraime.debug` 的应用专属外部目录）。
 - 主题可使用单文件 `<themes>/<id>.lua` 或目录式 `<themes>/<id>/theme.lua`。
 - 当前主主题 `NekoCatppuccin` 使用目录式入口 `NekoCatppuccin/theme.lua`。
 - 主题模块通过主题相对路径 `require("模块路径")` 加载，搜索目录为入口所在目录及其所有子目录；`safe_require` 是兼容别名。
@@ -59,7 +60,7 @@ rime-config/
 - 布局包入口为 `<themes>/layouts/<id>/layouts.lua`，返回 `layout_package { keyboards = ... }`；布局包搜索目录为包目录及其子目录。包内模块使用命名空间路径，例如 `require("lib.factory")`、`require("keyboards.base.26keys_num")`、`require("data.liquid.symbols")`。
 - 主题缓存位于 `<files>/themes/build/<id>.json`，布局包缓存位于 `<files>/themes/layouts/build/<id>.json`。
 - 按键列表与液态键盘分类不属于 `layout_package`：分别由 `<themes>/layouts/<id>/key_list.lua`、`<themes>/layouts/<id>/liquid_keyboards.lua` 独立加载并独立缓存，不写入 `layouts.lua`。
-- 布局包未提供 `keyboard_height` / `keyboard_height_land`（由 App 百分比设置提供）。
+- 主题与布局包不再提供 `keyboard_height` / `keyboard_height_land`，键盘高度由 App 百分比设置提供。
 - 键盘导航栏由布局包 `TextKeyboard.navbar`（默认 `false`）控制；例如“设置与导航”键盘设置 `navbar = true`。
 - 布局包存在 `A.LayoutReload` / `A.ReloadAll` 动作：`LayoutReload` 使用 `command = "set_layout", option = "$reload"` 强制刷新当前布局包及关联缓存；`ReloadAll` 使用 `command = "reload_all"` 同时刷新主题与布局包，只重建一次输入视图。设置键盘“刷新”与默认弹出菜单使用 `A.ReloadAll`。
 - 侧栏结构、几何、符号与圆角参数（全部 `sidebar_*`）由布局包的 `TextKeyboard` 字段提供，App 不再提供侧栏覆盖。
@@ -143,7 +144,7 @@ return layout_package {
 
 - 布局包与视觉主题分别选择、分别缓存；默认布局包由 App 设置决定。
 - 布局顺序已迁移到 App 设置中管理（「主题 → 键盘布局顺序」）。
-- `key_list.lua` 声明 `toolbar`、`candidate_bar`、`candidate_popup` 三组预设按键；每个 section 支持旧扁平数组或新的分组表 `{ ["组名"] = KeyPreset[] }`。`["default"]` 是保留关键字，未分组条目和 `default` 组均归一化为 `group = "默认"`，分组顺序为 `"默认"` 优先、其余按组名排序。App 设置只负责选择启用项和排序；`default = true` 可标记候选栏默认启用的预设。
+- `key_list.lua` 声明 `toolbar`、`candidate_bar`、`candidate_popup` 三个 section；推荐统一使用分组表 `{ ["组名"] = KeyPreset[] }`（兼容旧扁平数组）。`["default"]` 是保留关键字，未分组条目和 `default` 组均归一化为 `group = "默认"`，分组顺序为 `"默认"` 优先、其余按组名排序。App 设置只负责选择启用项和排序；`default = true` 可标记候选栏默认启用的预设。
 - `liquid_keyboards.lua` 聚合 `data/liquid/*` 中的分类数据，支持普通字符集、符号、历史记录等分类。
 - 旧主题中的 `keyboard_order`、`preset_keyboards`、`layout_package`、`liquid_keyboard` 字段会触发主题校验迁移提示。
 
@@ -182,6 +183,8 @@ local k = keyboard {
 ```
 
 `KeyActions` 支持 `click`、`long_click`、`double_click`、`combo`、`extra`、`swipe.{up,down,left,right}`、`state.{composing,has_menu,paging,ascii}`。`ActionSpec` 支持 `send`、`command`、`option`、`select`、`toggle`、`commit`、`text`、`sequence`、`label`、`states` 等字段，详见 `doc/theme-dsl.lua`。
+
+共享动作库位于 `themes/lib/actions/`，各模块返回动作表，由 `init.lua` 聚合为 `require("actions")` 门面；布局包只引用 `actions`，不直接依赖模块内部加载顺序。`A.OpenLogcat` 使用当前应用组件 `com.carlson.lyraime/com.carlson.lyraime.ui.main.LogActivity`。
 
 ### 配色与内置逐键样式
 
@@ -228,12 +231,16 @@ local kb = K.keyboard {
 - `K.keyboard(t)`：填充公共键盘字段。
 - `K.extend(base, t)`：基于已有布局派生变体。
 - `K.key(id, opts)`：指定样式角色并合并局部覆盖。
-- `K.shift` / `K.backspace` / `K.space` / `K.text` / `K.spacer`：常用按键。
+- `K.shift` / `K.backspace` / `K.space` / `K.spacer`：常用按键构造器。
+- `K.simple_hint(text)` / `K.hint_builder(base)`：简短助记与分段助记构造器。
 - `Kit.letter(spec)`：紧凑声明式按键，支持 `tap`、`long`、`up`/`down`、`label`、`symbol`、`popup`、`hint`、`font`、`width` 等；省略样式时由 `click` 自动派生。需要覆盖样式时使用 `Kit.letter(style, spec)`（如 `"kp1"`）。
+- `Kit.text(label, click, opts)`：简单文字标签按键。
 - `Kit.row(keys, opts)`：构造一行按键。
+- `lib/hint_overlay.lua` 的 `Overlay.apply(base, spec)` 使用 `hints = { [行] = { [列] = 文本 } }` 声明助记覆盖、`rows = { [行] = KeyboardRow }` 声明显式行覆盖，其余顶层字段作为键盘字段覆盖（如 `sidebar_layout`）。
 - `Rows.number_row()` / `Rows.composing_row` / `Rows.action_row(opts)`：共享数字行、选字行和操作行。
 - 预设布局统一在 `lib/registry.lua` 中注册，派生变体（`english`、`t9_number`、动态 `lssp_*`）也在此集中处理。
 - 度量常量集中在 `themes/lib/layout_metrics.lua`（`offset` / `width` / `size` / `scale` / `height`），布局中不要写散落的数字字面量。
+- 修改主题或布局 Lua 文件后可使用 LuaLS（读取 `themes/.luarc.json` 中的 `format.defaultConfig`）格式化；不要手改自动生成的 `doc/theme-dsl.lua`。
 
 ### 颜色与图片格式
 
@@ -250,7 +257,7 @@ lua-language-server --check=. --checklevel=Hint --logpath=/tmp/luals
 
 说明：
 
-- `.luarc.json` 已配置 Lua 5.5、共享库与包内模块搜索路径，并忽略旧备份目录；`doc/theme-dsl.lua` 提供类型补全和字段文档。
+- `.luarc.json` 已配置 Lua 5.5、共享库与包内模块搜索路径以及格式化规则（2 空格缩进、双引号、80 列等）；`doc/theme-dsl.lua` 提供类型补全和字段文档。
 - 旧脚本 `rime-config/tools/theme_check.lua` 是重构前的检查器，已不适用于当前目录式主题。
 - 主题内容完整校验以 LyraIME 的 `ThemeChecker` 与 `theme_stdlib.lua` 为准。
 - 修改共享库或布局包后，可在真机清除 `<files>/themes/build` 与 `<files>/themes/layouts/build` 后重启 App 触发缓存重建。

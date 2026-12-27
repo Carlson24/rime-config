@@ -14,8 +14,8 @@ description: LyraIME/Trime 键盘主题 Lua DSL 的中文参考与检查清单�
 字段级细节（类型、默认值、回退链、完整字段表）以以下文件为准：
 
 - **`doc/theme-dsl.lua`**：DSL 类型/字段文档副本，由 LyraIME `script/generate_theme_schema.py` 根据 `schema/theme-schema.json` 生成；修改 schema 后同步本文件。
-- **`.luarc.json`**：LuaLS 配置。Lua 5.5，忽略 `old-backup`，`runtime.path` 覆盖 `themes/lib`、`NekoCatppuccin/` 与布局包目录。
-- **LyraIME 侧源码**：`schema/theme-schema.json`、`app/src/main/builtin-assets/theme/theme_stdlib.lua`、`app/src/main/java/com/osfans/trime/data/theme/`。
+- **`.luarc.json`**：LuaLS 配置。Lua 5.5，`runtime.path` 覆盖 `themes/lib`、`NekoCatppuccin/` 与布局包目录；`format.defaultConfig` 规定 2 空格缩进、双引号、80 列等格式化规则。
+- **LyraIME 侧源码**：`schema/theme-schema.json`、`app/src/main/builtin-assets/theme/theme_stdlib.lua`、`app/src/main/java/com/carlson/lyraime/data/theme/`。
 
 不要在正文中臆造字段名；遇到未覆盖的字段或行为，回到 `doc/theme-dsl.lua` 查原文。
 
@@ -53,12 +53,13 @@ themes/
 ├── README.md
 ├── lib/
 │   ├── actions/                     # 共享动作库
-│   │   ├── init.lua                 # 聚合导出 A
-│   │   ├── basic.lua
-│   │   ├── editing.lua
-│   │   ├── navigation.lua
-│   │   ├── input.lua
-│   │   └── calculator.lua
+│   │   ├── init.lua                 # 聚合各模块并导出 A
+│   │   ├── basic.lua                # 基础按键/编辑命令
+│   │   ├── editing.lua              # 标点、候选项与状态清理
+│   │   ├── keyboards.lua            # 键盘切换与开关
+│   │   ├── navigation.lua           # 应用命令、方案与外部入口
+│   │   ├── input.lua                # 候选与声调选择
+│   │   └── calculator.lua           # 计算器数学函数
 │   └── layout_metrics.lua           # offset / width / size / scale / height
 ├── NekoCatppuccin/                  # 视觉主题
 │   ├── theme.lua
@@ -155,7 +156,7 @@ return theme {
 
 ## 动作 `action { ... }`
 
-动作定义与布局分离，放在共享库 `themes/lib/actions/`；布局包通过 `require("actions")` 引用。主题 `toolbar.lua` 与 `candidates.lua` 均不再引用动作。
+动作定义与布局分离，放在共享库 `themes/lib/actions/`；布局包通过 `require("actions")` 引用。每个动作模块直接返回 `{ [名称] = ActionSpec }` 表，由 `init.lua` 按顺序聚合导出，不再使用 `return function(M)` 的副作用注入写法。主题 `toolbar.lua` 与 `candidates.lua` 均不再引用动作。
 
 ```lua
 local A = {}
@@ -178,6 +179,7 @@ A.Calculator = action {
 
 - `send`：发送键码，支持 `"Control+a"` 形式。
 - `command` / `option`：功能命令及参数（如 `set_theme`、`set_layout`、`reload_all`、`apply`、`set_schema`、`sidebar_clear`、`liquid_keyboard`）；`set_layout` 的 `option = "$reload"` 强制刷新当前布局包、`key_list` 与液态键盘缓存，`option` 为布局包 id 或名称时切换布局包；`reload_all`（动作 `A.ReloadAll`）同时刷新主题与布局包缓存并只重建一次输入视图。
+- 外部入口动作 `A.OpenLogcat` 使用 `command = "run"` 与当前应用组件 `com.carlson.lyraime/com.carlson.lyraime.ui.main.LogActivity`；应用包名已迁移到 `com.carlson.lyraime`。
 - `select`：键盘切换目标（如 `".default"`、`".prior"`、`".next"` 或自定义键盘 id）。
 - `toggle`：Rime 开关切换目标；`states = { "关标签", "开标签" }`。
 - `commit` / `text`：直接上屏 / 模拟输入文本。
@@ -249,9 +251,11 @@ local variant = K.extend(base, { name = "变体", ascii_mode = true })
 ```
 
 - `merge` / `insert` 均为纯函数。
-- `lib/hint_overlay.lua` 用于助记布局只覆盖差异 `hint` 数据，保留基础布局字段。
+- `lib/hint_overlay.lua` 的 `Overlay.apply(base, spec)` 中：`hints = { [行] = { [列] = 文本 } }` 覆盖差异助记键；`rows = { [行] = KeyboardRow }` 覆盖显式行；`name` / `label_transform` 及 `sidebar_layout` 等其它顶层字段作为键盘字段覆盖。
 - 预设布局统一在 `lib/registry.lua` 注册；新增布局需同步更新该注册表。
 - 度量常量集中在 `themes/lib/layout_metrics.lua`，不要在布局中散落数字字面量。
+- 共享构造器分层：`lib/factory.lua` 提供 `K.keyboard/extend/key/shift/backspace/space/spacer/simple_hint/hint_builder`；`lib/kit.lua` 提供 `Kit.letter/text/row`；`lib/rows.lua` 提供 `Rows.number_row/composing_row/action_row`。
+- 修改 Lua 文件后按 `themes/.luarc.json` 的 `format.defaultConfig` 使用 LuaLS 格式化（2 空格缩进、双引号、80 列等）。
 
 ## 独立布局包 `layout_package`
 
@@ -433,14 +437,14 @@ key { actions = { click = "q" }, key_back_color = "#66ccff" }
 
 ## 助记与动态布局
 
-- 助记布局通过 `lib/hint_overlay.lua` 的 `Overlay.apply(base, spec)` 叠加 `rows` 数据；只声明差异按键，其余字段沿用基础布局。
+- 助记布局通过 `lib/hint_overlay.lua` 的 `Overlay.apply(base, spec)` 叠加 `hints`（助记文本）与 `rows`（显式行）数据；只声明差异按键，其余字段沿用基础布局。`sidebar_layout` 等键盘字段可直接写在顶层 spec 中。
 - 14 键小鹤助记共享模块在 `keyboards/hints/14keys_flypy.lua`，普通版与侧栏版共用。
 - 李氏三拼共享数据在 `data/lssp.lua`，动态布局生成逻辑在 `lib/lssp_factory.lua`；动态键盘模块位于 `keyboards/lssp/`。
 - 动态布局 id 由 `lib/registry.lua` 统一注册，供 App 的布局列表与布局切换使用。
 
 ## 校验流程
 
-1. 在 `themes/` 下运行 LuaLS：
+1. 在 `themes/` 下运行 LuaLS（会加载 `.luarc.json` 的类型路径、全局定义与格式化配置）：
    ```bash
    lua-language-server --check=. --checklevel=Hint --logpath=/tmp/luals
    ```
@@ -459,7 +463,7 @@ key { actions = { click = "q" }, key_back_color = "#66ccff" }
 
 ## 检查清单
 
-1. 主题入口为 `<id>.lua` 或 `<id>/theme.lua`，顶层 `theme { ... }` 并 `return theme`。
+1. 主题入口为 `<id>.lua` 或 `<id>/theme.lua`，顶层 `theme { ... }` 并 `return theme`；布局入口保留现有公开 id（当前主题/布局包均为 `NekoCatppuccin`）。
 2. 布局包入口为 `layouts/<id>/layouts.lua`，顶层 `layout_package { ... }` 并 `return layout_package { ... }`。
 3. 模块使用相对 `require("...")`：主题内为 `style`/`candidates`/`toolbar`/`colors.*`，布局包内为 `lib.*`/`keyboards.*`/`data.*`，共享为 `actions`/`layout_metrics`。
 4. 按键动作用 `actions = { click = ... }`，动作定义用 `action { ... }`；不要使用 `preset_keys` / `pk`。

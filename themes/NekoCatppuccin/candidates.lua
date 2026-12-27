@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- 候选工具栏与候选长按菜单视觉样式
--- 默认菜单、自定义类型菜单与类型宽度均由 App 设置管理
+-- 默认菜单、自定义类型菜单与类型宽度均由 App 设置管理。
 
 local BUTTON_FONT_SIZE = 14
 

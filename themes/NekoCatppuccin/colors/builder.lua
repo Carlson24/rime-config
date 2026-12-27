@@ -1,8 +1,9 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- 配色方案构造器：统一图片路径、亮暗配对与公共默认角色
+-- 配色方案构造器：统一背景图片路径、亮暗配对与公共默认颜色
 
 local Builder = {}
 
+---@class SchemeImageRoles
 local IMAGE_ROLES = {
   candidate_background = "ztl",
   key_back_color = "zj",
@@ -18,12 +19,17 @@ local IMAGE_ROLES = {
   func_key_back_color = "gn"
 }
 
+---@class SchemeLiteralDefaults
 local LITERAL_DEFAULTS = {
   hilited_candidate_back_color = "0x00",
   label_color = "#2E81FF",
   hilited_label_color = "#2E81FF"
 }
 
+--- 将仅含文件名（无子目录）的 .9.png 相对当前方案目录解析。
+---@param dir string
+---@param value string
+---@return string
 local function resolve_image(dir, value)
   if type(value) == "string"
       and value:sub(-6) == ".9.png"
@@ -33,9 +39,11 @@ local function resolve_image(dir, value)
   return value
 end
 
-local function build(spec, mode, pair)
-  local colors = {}
-  local dir = spec.dir or ""
+--- 根据方案覆盖值补全公共图片与派生颜色角色。
+---@param colors table<string, string>
+---@param dir string
+---@param spec table
+local function fill_defaults(colors, dir, spec)
   for role, name in pairs(IMAGE_ROLES) do
     colors[role] = dir .. name .. ".9.png"
   end
@@ -47,25 +55,38 @@ local function build(spec, mode, pair)
   end
 
   local function fill(role, value)
-    if colors[role] == nil and value ~= nil then colors[role] = value end
+    if colors[role] == nil and value ~= nil then
+      colors[role] = value
+    end
   end
+
   fill("candidate_text_color", colors.text_color)
   fill("key_symbol_color", colors.key_text_color)
   fill("hilited_comment_text_color", colors.hilited_candidate_text_color)
   fill("comment_text_color", colors.hilited_text_color)
   fill("popup_back_color", colors.back_color)
   fill("liquid_keyboard_divider_color", colors.back_color)
+end
+
+---@param spec table
+---@param appearance string
+---@param pair string
+---@return ColorScheme
+local function build(spec, appearance, pair)
+  local colors = {}
+  local dir = spec.dir or ""
+  fill_defaults(colors, dir, spec)
 
   return {
     name = spec.name or "",
-    appearance = spec.appearance or mode,
+    appearance = spec.appearance or appearance,
     pair = spec.pair or pair or "",
-    palette = spec.palette or (mode == "dark" and "mocha" or "latte"),
+    palette = spec.palette or (appearance == "dark" and "mocha" or "latte"),
     colors = colors
   }
 end
 
---- 生成一对亮/暗方案，自动建立 pair 引用
+--- 生成一对亮/暗方案，自动建立 pair 引用。
 ---@return { id: string, spec: ColorScheme }[]
 function Builder.pair(light, dark)
   return {
@@ -74,7 +95,7 @@ function Builder.pair(light, dark)
   }
 end
 
---- 生成单个方案
+--- 生成单个方案。
 ---@return { id: string, spec: ColorScheme }[]
 function Builder.single(spec)
   return {

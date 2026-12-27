@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: GPL-3.0-or-later
 local A = require("actions")
 local K = require("lib.factory")
 local F = require("layout_metrics")

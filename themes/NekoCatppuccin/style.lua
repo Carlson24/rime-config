@@ -1,19 +1,23 @@
--- ========================================================================
+-- SPDX-License-Identifier: GPL-3.0-or-later
 -- 全局样式 (GeneralStyle)
--- 每个属性后注释说明其类型和用途，可注释掉使用默认值
--- ========================================================================
-local gs = style {
+-- 仅包含视觉默认值；用户偏好与设备相关设置由 App 设置统一管理。
+
+return style {
   shadow = { radius = 0, direction = { "right", "down" } },
   border = { width = 1 },
   round_corner = { all = 6 },
   horizontal_gap = 2,
   vertical_gap = 1,
   content_padding = 4,
+
+  -- 弹出气泡
   popup_bottom_margin = 68,
   popup_width = 38,
   popup_height = 50,
   popup_key_height = 52,
-  enter_labels = { -- [EnterLabel] 回车键文本
+
+  -- 回车键标签
+  enter_labels = {
     go = "ic@web",
     done = "ic@check",
     next = "ic@keyboard_return",
@@ -22,6 +26,8 @@ local gs = style {
     send = "ic@keyboard_return",
     default = "ic@keyboard_return"
   },
+
+  -- 全局字号
   fonts = {
     candidate = 19,
     candidate_label = 15,
@@ -38,5 +44,3 @@ local gs = style {
     clipboard_category = 14
   }
 }
-
-return gs

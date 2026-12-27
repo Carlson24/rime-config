@@ -2,6 +2,7 @@
 -- 14 键小鹤双拼助记数据（普通版与侧栏版共用）
 
 local K = require("lib.factory")
+local Rows = require("lib.rows")
 local F = require("layout_metrics")
 
 local HINTS = {
@@ -40,7 +41,7 @@ return function(sidebar)
   end
   hints[4] = last
 
-  local composing = require("lib.rows").composing_row
+  local composing = Rows.composing_row
   if sidebar then
     composing = row {
       keys = insert(composing.keys, 1, K.spacer(F.width.sidebar_small))

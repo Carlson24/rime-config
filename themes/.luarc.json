@@ -78,7 +78,5 @@
     "align_chain_expr": "true",
     "trailing_table_separator": "never"
   },
-  "workspace.ignoreDir": [
-    "old-backup"
-  ]
+  "workspace.ignoreDir": []
 }

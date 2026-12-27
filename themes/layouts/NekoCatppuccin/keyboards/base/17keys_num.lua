@@ -2,10 +2,11 @@
 local A = require("actions")
 local K = require("lib.factory")
 local Kit = require("lib.kit")
+local Rows = require("lib.rows")
 local F = require("layout_metrics")
 
 local rows = {
-  require("lib.rows").number_row(),
+  Rows.number_row(),
   Kit.row({
     Kit.letter("lookup",
       { tap = A.ReverseLookup, width = F.width.narrow_func }),
@@ -52,7 +53,7 @@ local rows = {
       { tap = "t", up = "~", label = " T ", label_symbol = { { text = { " ", "ic@ideogram-cjk", "~" }, align = "justify" } }, popup = { A.ZiTools, "T", "t" } }),
     K.backspace {}
   }),
-  require("lib.rows").action_row({})
+  Rows.action_row({})
 }
 
 return K.keyboard {

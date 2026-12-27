@@ -1,10 +1,11 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
--- 预设键盘注册表：模块组装与派生变体集中在此
+-- 预设键盘注册表：集中声明基础键盘、派生变体与动态键盘
 
 local A = require("actions")
 local K = require("lib.factory")
 
-local MODULES = {
+--- 基础布局 id -> 布局模块路径
+local BASE_LAYOUTS = {
   default = "keyboards.base.26keys_num",
   calculator = "keyboards.special.calculator",
   editor = "keyboards.special.editor",
@@ -25,32 +26,35 @@ local MODULES = {
   wanlssp = "keyboards.lssp.dynamic_first"
 }
 
-local GENERATED_MODULES = {
+--- 生成式动态布局模块（每个模块导出若干 layout id）
+local GENERATED_LAYOUT_MODULES = {
   "keyboards.lssp.dynamic_second",
   "keyboards.lssp.dynamic_third"
 }
 
-local function build_presets()
+local function build_layouts()
   ---@type { [string]: TextKeyboard }
-  local tk = {}
-  for id, module in pairs(MODULES) do
-    tk[id] = require(module)
+  local layouts = {}
+
+  for id, module in pairs(BASE_LAYOUTS) do
+    layouts[id] = require(module)
   end
 
-  tk.t9_number = K.extend(require("keyboards.special.number"), { ascii_mode = true })
-  tk.english = K.extend(require("keyboards.base.26keys_num"), {
+  layouts.t9_number = K.extend(require("keyboards.special.number"),
+    { ascii_mode = true })
+  layouts.english = K.extend(require("keyboards.base.26keys_num"), {
     name = "英文",
     ascii_mode = true,
     rows = { [5] = { keys = { [6] = key { actions = { click = A.KeyboardDefault } } } } }
   })
 
-  for _, module in ipairs(GENERATED_MODULES) do
+  for _, module in ipairs(GENERATED_LAYOUT_MODULES) do
     for id, layout in pairs(require(module)) do
-      tk[id] = layout
+      layouts[id] = layout
     end
   end
 
-  return tk
+  return layouts
 end
 
-return build_presets()
+return build_layouts()

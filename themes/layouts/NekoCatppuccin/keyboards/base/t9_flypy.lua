@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: GPL-3.0-or-later
 local K = require("lib.factory")
 
 local keyboard = K.extend(require("keyboards.base.t9"), {

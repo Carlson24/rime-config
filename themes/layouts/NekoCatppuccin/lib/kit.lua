@@ -25,6 +25,8 @@ local LETTER_FIELDS = {
   "shift_lock"
 }
 
+---@param value string|table|nil
+---@return LabelSegment[]|nil
 local function to_segments(value)
   if type(value) == "string" then
     return { { text = value } }
@@ -38,6 +40,8 @@ local function to_segments(value)
   return value
 end
 
+---@param spec table
+---@return table
 local function build_actions(spec)
   if spec.actions then
     return spec.actions
@@ -58,6 +62,8 @@ local function build_actions(spec)
   }
 end
 
+---@param spec table
+---@return LabelSegment[]|nil
 local function build_symbol(spec)
   if spec.label_symbol ~= nil then
     return spec.label_symbol
@@ -66,24 +72,21 @@ local function build_symbol(spec)
   if value == nil then
     return nil
   end
-  local segment
   if type(value) == "string" then
     if spec.symbol_as_text then
-      segment = { text = value }
-    else
-      segment = { text = { " ", value }, align = "justify" }
+      return { { text = value } }
     end
-  elseif value.text ~= nil then
-    segment = value
-  else
-    segment = { text = value, align = "justify" }
+    return { { text = { " ", value }, align = "justify" } }
   end
-  return { segment }
+  if value.text ~= nil then
+    return { value }
+  end
+  return { { text = value, align = "justify" } }
 end
 
 --- 声明式字母/功能键
 ---@param style string|table|nil 显式样式 id；传入 spec 表时省略样式，由 click 自动派生
----@param spec? table 紧凑规格（click/long/up/down/label/symbol/popup/hint/fonts/width 等）
+---@param spec? table 紧凑规格（tap/long/up/down/label/symbol/popup/hint/fonts/width 等）
 ---@return TextKey
 function Kit.letter(style, spec)
   if type(style) == "table" then
@@ -91,6 +94,7 @@ function Kit.letter(style, spec)
     style = nil
   end
   spec = spec or {}
+
   local opts = {
     actions = build_actions(spec),
     label = to_segments(spec.label),
@@ -108,6 +112,7 @@ function Kit.letter(style, spec)
   for k, v in pairs(spec.extra or {}) do
     opts[k] = v
   end
+
   if style == nil then
     return key(opts)
   end
@@ -130,15 +135,6 @@ end
 ---@return KeyboardRow
 function Kit.row(keys, opts)
   return row(merge({ keys = keys }, opts or {}))
-end
-
---- 生成公共修饰/侧栏占位列表
-function Kit.spacers(count, width)
-  local list = {}
-  for i = 1, count do
-    list[i] = K.spacer(width)
-  end
-  return list
 end
 
 return Kit

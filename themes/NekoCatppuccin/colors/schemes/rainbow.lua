@@ -3,10 +3,12 @@
 
 local B = require("colors.builder")
 
+local DIR_LIGHT = "思无邪/纯真/彩虹/"
+
 return B.single({
   id = "e1",
   name = "彩虹",
-  dir = "思无邪/纯真/彩虹/",
+  dir = DIR_LIGHT,
   appearance = "light",
   palette = "latte",
   colors = {

@@ -1,4 +1,6 @@
--- 共享按键构造器：统一样式角色、功能键度量与常用片段
+-- SPDX-License-Identifier: GPL-3.0-or-later
+-- 布局基础构造器：键盘公共字段、键盘继承与常用按键片段
+
 local A = require("actions")
 local F = require("layout_metrics")
 
@@ -23,12 +25,12 @@ function K.extend(base, t)
   return keyboard(merge(base, keyboard(t)))
 end
 
---- 通用按键：显式指定 style 角色 + 局部覆盖（仅用于无法自动派生的样式）
----@param id string
+--- 通用按键：显式指定 style 角色并合并局部覆盖
+---@param style string
 ---@param opts? TextKey
 ---@return TextKey
-function K.key(id, opts)
-  return key(merge({ style = id }, opts or {}))
+function K.key(style, opts)
+  return key(merge({ style = style }, opts or {}))
 end
 
 --- Shift / CapsLock
@@ -57,23 +59,15 @@ end
 ---@return TextKey
 function K.space(opts)
   return key(merge({
-    actions = { click = A.Space, long_click = A.VoiceAssist, swipe = { down = A.LiquidEmoji } },
+    actions = {
+      click = A.Space,
+      long_click = A.VoiceAssist,
+      swipe = { down = A.LiquidEmoji }
+    },
     offset = { text = { y = F.offset.space_text_y } },
     fonts = { key = F.size.space },
     label = { { text = "schema_name" } },
     hint = { { text = "◕ ‿ ◕" } }
-  }, opts or {}))
-end
-
---- 纯文字标签键
----@param label string
----@param click string|ActionSpec
----@param opts? TextKey
----@return TextKey
-function K.text(label, click, opts)
-  return key(merge({
-    actions = { click = click },
-    label = { { text = label } }
   }, opts or {}))
 end
 
@@ -95,11 +89,11 @@ function K.simple_hint(text)
 end
 
 --- 复杂助记：返回以指定偏移为基础的构造函数
----@param offset TextKey
+---@param base TextKey
 ---@return fun(parts: LabelSpec, opts?: TextKey): TextKey
-function K.hint_builder(offset)
+function K.hint_builder(base)
   return function(parts, opts)
-    local t = key(merge(offset, key {
+    local t = key(merge(base, key {
       label = { { align = "left", valign = "top" } },
       hint = parts
     }))

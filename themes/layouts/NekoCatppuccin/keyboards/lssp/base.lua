@@ -2,6 +2,7 @@
 local A = require("actions")
 local K = require("lib.factory")
 local Kit = require("lib.kit")
+local Rows = require("lib.rows")
 local F = require("layout_metrics")
 
 local FUNC = F.size.lssp_func
@@ -13,7 +14,7 @@ local function main(style, spec)
 end
 
 local rows = {
-  require("lib.rows").number_row(),
+  Rows.number_row(),
   Kit.row({
     Kit.letter("lookup",
       { tap = A.ReverseLookup, font = FUNC, width = F.width.narrow_func }),
@@ -60,7 +61,7 @@ local rows = {
       { tap = "b", up = "~", label = "ŝ s", label_symbol = { { text = { "U/S", "ic@ideogram-cjk", "~" }, align = "justify" } }, popup = { A.ZiTools, "U", "S", "u", "s" } }),
     K.backspace { fonts = { key = FUNC }, width = F.width.narrow_func }
   }),
-  require("lib.rows").action_row({})
+  Rows.action_row({})
 }
 
 return K.keyboard {

@@ -1,7 +1,9 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- 配色方案汇总（顺序即主题中的展示顺序）
 
-local MODULES = {
+-- 每个模块按配对顺序返回配色方案定义；这里统一转成主题根表要求的
+-- `preset_color_schemes = { scheme(id, spec), ... }` 结构。
+local SCHEME_MODULES = {
   "colors.schemes.hbhh",
   "colors.schemes.rainbow",
   "colors.schemes.lzyy",
@@ -12,8 +14,8 @@ local MODULES = {
 }
 
 local schemes = {}
-for _, name in ipairs(MODULES) do
-  for _, entry in ipairs(require(name)) do
+for _, module in ipairs(SCHEME_MODULES) do
+  for _, entry in ipairs(require(module)) do
     schemes[#schemes + 1] = scheme(entry.id, entry.spec)
   end
 end

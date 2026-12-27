@@ -2,10 +2,11 @@
 local A = require("actions")
 local K = require("lib.factory")
 local Kit = require("lib.kit")
+local Rows = require("lib.rows")
 local F = require("layout_metrics")
 
 local rows = {
-  require("lib.rows").number_row(),
+  Rows.number_row(),
   Kit.row({
     Kit.letter({ tap = "q", up = "`", symbol = { text = { " ", "`" }, align = "justify", scale = F.scale.q_symbol }, popup = { "Q" } }),
     Kit.letter({ tap = "w", up = "~", symbol = "~", popup = { "W" } }),
@@ -42,7 +43,7 @@ local rows = {
     Kit.letter({ tap = "m", symbol = { text = { " ", "ic@page-last" }, align = "justify" }, popup = { A.Page_Down, "M" } }),
     K.backspace { width = F.width.wide_func }
   }),
-  require("lib.rows").action_row({ mode_switch = true })
+  Rows.action_row({ mode_switch = true })
 }
 
 return K.keyboard {

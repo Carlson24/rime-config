@@ -1,10 +1,11 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 local Overlay = require("lib.hint_overlay")
-local composing_row = require("lib.rows").composing_row
+local Rows = require("lib.rows")
+local composing_row = Rows.composing_row
 
 return Overlay.apply(require("keyboards.base.17keys_num"), {
   name = "乱序17·数字行",
-  rows = {
+  hints = {
     [2] = {
       [2] = "a ia ua",
       [3] = "en in",
@@ -29,5 +30,5 @@ return Overlay.apply(require("keyboards.base.17keys_num"), {
       [6] = "er ong"
     }
   },
-  opts = { rows = { [1] = composing_row } }
+  rows = { [1] = composing_row }
 })

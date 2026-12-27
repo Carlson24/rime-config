@@ -1,12 +1,12 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 -- LSSP 动态第二码 / 第三码键盘工厂（共享逻辑）
--- 3x5b1 / 3x5b2 共用同一份拼音数据 data.lssp，
--- 由 variant 参数决定命名前缀、列序、显示名与基础模板。
--- variant = { tag, label, order, base }
---   tag   命名前缀标记，如 "" / "b2_"
---   label 显示名变体，如 "3x5b1" / "3x5b2"
---   order 每行 5 键的列序映射（b1 恒等 {1,2,3,4,5}，b2 {1,2,4,5,3}）
---   base  基础动态键盘模块名（如 keyboards.lssp.dynamic_first）
+--
+-- 3x5b1 / 3x5b2 共用 data.lssp，由 variant 参数决定命名前缀、列序、显示名
+-- 与基础模板：
+--   tag    命名标记，如 "b1_" / "b2_"
+--   label  显示名变体，如 "3x5b1"
+--   order  每行 5 键的列序映射（b1 为 { 1, 2, 3, 4, 5 }）
+--   base   基础动态键盘模块名（如 keyboards.lssp.dynamic_first）
 
 local DATA = require("data.lssp")
 local K = require("lib.factory")
@@ -24,16 +24,9 @@ local F = require("layout_metrics")
 ---@field prefix string
 ---@field label string
 
----@class LsspVariantSpec
----@field title string
----@field data table
----@field key_prefix fun(tag: string): string
----@field template fun(ctx: LsspVariantContext): table[]
----@field rows fun(ctx: LsspVariantContext, rows_data: table): table[]
-
---- 生成一组动态键盘：公共的命名、模板合并与结果循环只保留一份
+--- 生成一组动态键盘：公共命名、模板合并与结果遍历只保留一份
 ---@param variant LsspVariant
----@param spec LsspVariantSpec
+---@param spec table
 ---@return { [string]: TextKeyboard }
 local function make_variant(variant, spec)
   local ctx = {
@@ -59,7 +52,7 @@ local function make_variant(variant, spec)
 end
 
 local function make_second(variant)
-  local default_rows = {
+  local DEFAULT_ROWS = {
     { "default_aanang",    "default_aieiao",  "default_oouong",   "default_eeneng",  "default_ervan" },
     { "default_iaianiang", "default_iaiiiao", "default_ioiuiong", "default_ieining", "default_v" },
     { "default_uauanuang", "default_uaiui",   "default_uou",      "default_unueng",  "default_vevn" }
@@ -73,34 +66,34 @@ local function make_second(variant)
     end,
     template = function(ctx)
       local template_rows = {}
-      for ri, row_defaults in ipairs(default_rows) do
+      for row_index, row_defaults in ipairs(DEFAULT_ROWS) do
         local keys = {}
-        for ci, df in ipairs(row_defaults) do
-          keys[ctx.order[ci] + 1] = key {
+        for column_index, default_key in ipairs(row_defaults) do
+          keys[ctx.order[column_index] + 1] = key {
             fonts = { key = F.size.lssp_template },
             label = { { text = "∅" } },
-            dynamic = ctx.prefix .. df
+            dynamic = ctx.prefix .. default_key
           }
         end
-        template_rows[ri + 1] = row { keys = keys }
+        template_rows[row_index + 1] = row { keys = keys }
       end
       return template_rows
     end,
     rows = function(ctx, rows_data)
       local rows = {}
-      for idx, row_cells in ipairs(rows_data) do
+      for row_index, row_cells in ipairs(rows_data) do
         local keys = {}
-        for ci, cell in ipairs(row_cells) do
+        for column_index, cell in ipairs(row_cells) do
           if cell == false then
-            keys[ctx.order[ci] + 1] = key { label = { { color = "overlay1" } } }
+            keys[ctx.order[column_index] + 1] = key { label = { { color = "overlay1" } } }
           else
-            keys[ctx.order[ci] + 1] = key {
+            keys[ctx.order[column_index] + 1] = key {
               dynamic = ctx.prefix .. cell.d,
               label = { { text = cell.t } }
             }
           end
         end
-        rows[idx + 1] = row { keys = keys }
+        rows[row_index + 1] = row { keys = keys }
       end
       return rows
     end
@@ -143,13 +136,14 @@ local function make_third(variant)
     end,
     rows = function(ctx, rows_data)
       local rows = {}
-      for idx, cells in ipairs(rows_data) do
+      for row_index, cells in ipairs(rows_data) do
         local keys = {}
-        for i, val in ipairs(cells) do
-          keys[ctx.order[i] + 1] = val and key { label = { { text = val } } }
+        for column_index, value in ipairs(cells) do
+          keys[ctx.order[column_index] + 1] = value
+              and key { label = { { text = value } } }
               or key { label = { { color = "overlay1" } } }
         end
-        rows[idx + 1] = row { keys = keys }
+        rows[row_index + 1] = row { keys = keys }
       end
       return rows
     end

@@ -12,14 +12,36 @@ return key_list {
     },
     ["切换"] = {
       { id = "settings", name = "键盘设置", icon = "ic@cogs", action = A.KeyboardSettings },
-      { id = "voice_switch", name = "语音输入", icon = "ic@microphone", option_icons = { "ic@microphone", "ic@stop-circle" }, action = A.VoiceSwitch },
+      {
+        id = "voice_switch",
+        name = "语音输入",
+        icon = "ic@microphone",
+        option_icons = { "ic@microphone", "ic@stop-circle" },
+        action = A.VoiceSwitch
+      },
       { id = "liquid_history", name = "常用符号", icon = "ic@symbol", action = A.LiquidHistory },
       { id = "liquid_emoji", name = "表情符号", icon = "ic@cat", action = A.LiquidEmoji },
-      { id = "window_clipboard", name = "剪贴板", icon = "ic@clipboard-list-outline", action = A.WindowClipboard },
-      { id = "floating_switch", name = "悬浮键盘", icon = "ic@dock-window", option_icons = { "ic@dock-window", "ic@keyboard-outline" }, action = A.FloatingSwitch },
+      {
+        id = "window_clipboard",
+        name = "剪贴板",
+        icon = "ic@clipboard-list-outline",
+        action = A.WindowClipboard
+      },
+      {
+        id = "floating_switch",
+        name = "悬浮键盘",
+        icon = "ic@dock-window",
+        option_icons = { "ic@dock-window", "ic@keyboard-outline" },
+        action = A.FloatingSwitch
+      },
       { id = "keyboard_default", name = "默认键盘", icon = "ic@keyboard", action = A.KeyboardDefault },
       { id = "keyboard_number", name = "数字键盘", icon = "ic@numeric", action = A.KeyboardNumber },
-      { id = "keyboard_calculator", name = "计算器键盘", icon = "ic@calculator-variant", action = A.KeyboardCalculator }
+      {
+        id = "keyboard_calculator",
+        name = "计算器键盘",
+        icon = "ic@calculator-variant",
+        action = A.KeyboardCalculator
+      }
     },
     ["功能"] = {
       { id = "schema_list", name = "方案列表", icon = "ic@list-box-outline", action = A.SchemeList },
@@ -32,11 +54,36 @@ return key_list {
     }
   },
   candidate_bar = {
-    { id = "cand_up", name = "上翻", icon = "ic@arrow-up-bold", action = A.Up, default = true },
-    { id = "cand_down", name = "下翻", icon = "ic@arrow-down-bold", action = A.Down, default = true },
-    { id = "cand_backspace", name = "退格", icon = "ic@backspace-outline", action = A.BackSpace, default = true },
-    { id = "cand_commit", name = "提交预编辑", icon = "ic@keyboard-return", action = A.CommitPreedit, default = true }
-
+    ["默认"] = {
+      {
+        id = "cand_up",
+        name = "上翻",
+        icon = "ic@arrow-up-bold",
+        action = A.Up,
+        default = true
+      },
+      {
+        id = "cand_down",
+        name = "下翻",
+        icon = "ic@arrow-down-bold",
+        action = A.Down,
+        default = true
+      },
+      {
+        id = "cand_backspace",
+        name = "退格",
+        icon = "ic@backspace-outline",
+        action = A.BackSpace,
+        default = true
+      },
+      {
+        id = "cand_commit",
+        name = "提交预编辑",
+        icon = "ic@keyboard-return",
+        action = A.CommitPreedit,
+        default = true
+      }
+    }
   },
   candidate_popup = {
     ["通用"] = {

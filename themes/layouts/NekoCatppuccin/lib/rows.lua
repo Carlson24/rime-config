@@ -14,7 +14,7 @@ local NUMBERS = {
 }
 
 local function num_key(digit, symbol, state_action)
-  return Kit.letter("num" .. digit, {
+  return Kit.letter({
     tap = digit,
     long = symbol,
     up = symbol,
@@ -79,7 +79,7 @@ function Rows.action_row(opts)
       hint = "ic@lightbulb-outline",
       width = F.width.narrow_func
     }),
-    Kit.letter("comma", {
+    Kit.letter({
       tap = ",",
       long = "[",
       up = "[",
@@ -91,7 +91,7 @@ function Rows.action_row(opts)
       width = F.width.action_key
     }),
     K.space { offset = { hint = { y = F.offset.func_hint_y } } },
-    Kit.letter("period", {
+    Kit.letter({
       tap = ".",
       long = "]",
       up = "]",
@@ -112,7 +112,7 @@ function Rows.action_row(opts)
       hint = "ic@web",
       width = F.width.narrow_func
     }),
-    Kit.letter("enter", {
+    Kit.letter({
       tap = A.Enter,
       long = A.ColorList,
       font = F.size.func,

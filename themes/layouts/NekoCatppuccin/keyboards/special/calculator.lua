@@ -19,7 +19,7 @@ local function calc_label(label, click, opts)
 end
 
 local function plain(click, long, label_symbol, opts)
-  return Kit.letter(nil, merge({
+  return Kit.letter(merge({
     tap = click,
     long = long,
     label_symbol = label_symbol and { { text = label_symbol } } or nil
@@ -73,7 +73,7 @@ local rows = {
     plain(","),
     plain("0"),
     plain("."),
-    Kit.letter("enter", { tap = A.Enter, font = F.size.calc })
+    Kit.letter({ tap = A.Enter, font = F.size.calc })
   }
 }
 

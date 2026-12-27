@@ -27,7 +27,7 @@ local rows = {
       { tap = "r", up = ":", label = "r f", label_symbol = { { text = { "R/F", " ", ":" }, align = "justify" } }, popup = { "R", "F", "r", "f" } }),
     main("u",
       { tap = "t", up = "\\", label = "ẑ z", label_symbol = { { text = { "V/Z", " ", "\\" }, align = "justify" } }, popup = { "V", "Z", "v", "z" } }),
-    Kit.letter("up",
+    Kit.letter(
       { tap = A.Up, font = FUNC, width = F.width.narrow_func })
   }),
   Kit.row({
@@ -43,7 +43,7 @@ local rows = {
       { tap = "f", up = "?", down = "N", label = "l", label_symbol = { { text = { "L", "丶", "?" }, align = "justify", color = { "text", "mauve", "text" } } }, popup = { "L", "l" } }),
     main("j",
       { tap = "g", up = ";", down = "Z", label = "ĉ c", label_symbol = { { text = { "I/C", "𠃋", ";" }, align = "justify", color = { "text", "mauve", "text" } } }, popup = { "I", "C", "i", "c", "·", "§" } }),
-    Kit.letter("down",
+    Kit.letter(
       { tap = A.Down, font = FUNC, width = F.width.narrow_func })
   }),
   Kit.row({

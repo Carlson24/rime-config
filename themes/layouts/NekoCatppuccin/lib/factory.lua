@@ -23,7 +23,7 @@ function K.extend(base, t)
   return keyboard(merge(base, keyboard(t)))
 end
 
---- 通用按键：通过 style 角色逐键/分组配色 + 局部覆盖
+--- 通用按键：显式指定 style 角色 + 局部覆盖（仅用于无法自动派生的样式）
 ---@param id string
 ---@param opts? TextKey
 ---@return TextKey
@@ -35,7 +35,7 @@ end
 ---@param opts? TextKey
 ---@return TextKey
 function K.shift(opts)
-  return K.key("shift", merge({
+  return key(merge({
     actions = { click = A.Shift, double_click = A.CapsLock },
     fonts = { key = F.size.func },
     label_symbol = { { text = "ic@keyboard-caps" } }
@@ -46,7 +46,7 @@ end
 ---@param opts? TextKey
 ---@return TextKey
 function K.backspace(opts)
-  return K.key("backspace", merge({
+  return key(merge({
     actions = { click = A.BackSpace },
     fonts = { key = F.size.func }
   }, opts or {}))
@@ -56,7 +56,7 @@ end
 ---@param opts? TextKey
 ---@return TextKey
 function K.space(opts)
-  return K.key("space", merge({
+  return key(merge({
     actions = { click = A.Space, long_click = A.VoiceAssist, swipe = { down = A.LiquidEmoji } },
     offset = { text = { y = F.offset.space_text_y } },
     fonts = { key = F.size.space },

@@ -33,7 +33,7 @@ local rows = {
       { tap = "y", up = "<", down = A.KeyboardEditor, label = " Y ", symbol = "<", popup = { "Y", "y" } }),
     Kit.letter("h",
       { tap = "w", up = "=", label = "W Z", symbol = "=", popup = { "W", "Z", "E", "w", "z", "e" } }),
-    Kit.letter("j",
+    Kit.letter(
       { tap = "j", up = ">", label = "J K", symbol = ">", popup = { "J", "K", "I", "j", "k", "i" } }),
     Kit.letter("k",
       { tap = "n", up = ";", label = "N R", symbol = ";", popup = { "N", "R", "n", "r", "·", "§" } })

@@ -216,8 +216,8 @@ local kb = K.keyboard {
   rows = {
     Rows.number_row(),
     Kit.row({
-      Kit.letter("q", { tap = "q", up = "`", symbol = "`", popup = { "Q" } }),
-      Kit.letter("w", { tap = "w", up = "~", symbol = "~", popup = { "W" } }),
+      Kit.letter({ tap = "q", up = "`", symbol = "`", popup = { "Q" } }),
+      Kit.letter({ tap = "w", up = "~", symbol = "~", popup = { "W" } }),
       K.backspace {}
     }),
     Rows.action_row({ mode_switch = true })
@@ -227,11 +227,11 @@ local kb = K.keyboard {
 
 `TextKey` 常用字段：
 
-- `style`：内置按键样式 id（如 `q`、`func`、`enter`、`num0`）或主题自定义 `key_styles` 名称。
+- `style`：内置按键样式 id（如 `q`、`func`、`enter`、`num0`、`colon`）或主题自定义 `key_styles` 名称；省略或留空时从 `actions.click` 自动派生（如 `click = "q"` → `q`、`click = ","` → `comma`），显式 `style = "default"` 可强制默认样式。
 - `label` / `ascii_label` / `label_symbol` / `hint`：`LabelSpec`（字符串、`LabelSegment` 或分段数组）。
 - `actions`：动作分组（见上节）。
 - `offset`、`round_corner`、`shadow`、`fonts`、`border`：按键级覆盖。
-- `width`、`spacer`、`popup`、`dynamic`、`send_bindings`，以及 `key_text_color` / `key_back_color` / `hilited_*` 等颜色覆盖字段。
+- `width`、`spacer`、`popup`、`dynamic`、`send_bindings`，以及 `key_text_color` / `key_back_color` / `key_symbol_color` / `hilited_key_*` / `border.color` 等颜色覆盖字段；优先级为逐键独立颜色 > 显式样式 > 派生样式。
 
 `TextKeyboard` 常用字段：
 
@@ -398,19 +398,32 @@ colors = {
 }
 ```
 
-样式在按键上直接引用：
+样式可以显式声明，也可以从 `actions.click` 自动派生：
 
 ```lua
-key { style = "q", actions = { click = "q" } }
-key { style = "func", actions = { click = "Escape" } }
-key { style = "enter", actions = { click = "Return" } }
+key { actions = { click = "q" } }                         -- 自动使用 q 样式
+key { style = "w", actions = { click = "q" } }            -- 显式 style 优先，使用 w
+key { style = "default", actions = { click = "q" } }      -- 显式 default，不派生
+key { actions = { click = "," } }                         -- ASCII 符号 "," → comma 样式
+key { actions = { click = "q" }, key_back_color = "#66ccff" }
+-- key_back_color 覆盖背景，其余角色仍使用 q 样式
 ```
 
-解析规则：
+自动派生规则：
 
-1. 主题显式定义的 `key_styles[name]` 优先；
+- 字母 `q`/`Q` → `q`；数字 `0`–`9` → `num0`–`num9`；小键盘 → `kp0`–`kp9`。
+- 功能键/方向键映射到同名内置样式（如 `space`、`enter`、`backspace`、`shift`、`ctrl`、`alt`、`tab`、`escape`、`delete`、`up`/`down`/`left`/`right` 等）。
+- 32 个可打印 ASCII 符号映射到规范名：`,`→`comma`、`.`→`period`、`/`→`slash`、`;`→`semicolon`、`:`→`colon`、`'`→`apostrophe`、`"`→`quotedbl`、`[`/`]`→`bracketleft`/`bracketright`、`{`/`}`→`braceleft`/`braceright`、`\`→`backslash`、`|`→`bar`、`` ` ``→`grave`、`~`→`asciitilde`、`!`→`exclam`、`@`→`at`、`#`→`numbersign`、`$`→`dollar`、`%`→`percent`、`^`→`asciicircum`、`&`→`ampersand`、`*`→`asterisk`、`(`/`)`→`parenleft`/`parenright`、`-`→`minus`、`_`→`underscore`、`+`→`plus`、`=`→`equal`、`<`/`>`→`less`/`greater`、`?`→`question`。
+- 全部 ASCII 符号样式父级为 `func`，各自拥有 7 个颜色角色（如 `colon_key_back_color`、`colon_hilited_key_text_color`），未配置时回退 `func` 颜色。
+- 带修饰键的 `send` 取最终按键（如 `Control+Return` → `enter`）；仅含 `command` / `select` 的动作不派生，回退 `default`。
+- `style` 为空或省略时才派生；未知动作回退 `default`。
+- 明确优先级：逐键独立颜色 > 显式 `style`（含 `default`） > 从 `click` 派生样式 > `default`。
+
+样式解析规则：
+
+1. 主题显式定义的 `key_styles[name]` 优先于内置样式；
 2. 未显式定义时使用内置样式（`ThemeBuiltinKeyStyles`）；
-3. 缺失的角色沿样式父链回退（如 `q → top_row → mainkey → default`）；
+3. 缺失的角色沿样式父链回退（如 `q → top_row → mainkey → default`，`colon → func → default`）；
 4. 主题自定义 `key_styles` 可 `extends` 内置样式或自定义样式，并支持循环检测；
 5. 内置样式的 `off_*` / `on_*` 角色仅在方案定义了 `{id}_off_key_*` / `{id}_on_key_*` 时生效，否则继承父级。
 

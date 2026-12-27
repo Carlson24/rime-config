@@ -51,7 +51,7 @@ local rows = {
         width =
             F.width.wide_func
       }),
-    Kit.letter("slash",
+    Kit.letter(
       {
         tap = "/",
         up = "[",
@@ -75,7 +75,7 @@ local rows = {
         "ic@web",
         width = F.width.t9_side
       }),
-    Kit.letter("enter",
+    Kit.letter(
       {
         tap = A.Enter,
         long = A.ColorList,

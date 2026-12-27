@@ -43,7 +43,7 @@ local rows = {
       { tap = "0", long = "X" }),
     Kit.letter("func",
       { tap = ".", long = "S", label_symbol = { { text = "金额" } } }),
-    Kit.letter("enter",
+    Kit.letter(
       { tap = A.Enter, font = F.size.func })
   })
 }

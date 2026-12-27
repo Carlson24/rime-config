@@ -25,7 +25,7 @@ return function(sidebar)
       { tap = "q", up = "\"", label = "Q W", symbol = "\"", popup = { "Q", "W", "q", "w" } }),
     Kit.letter("r",
       { tap = "e", up = "+", label = "E R", symbol = "+", popup = { "E", "R", "e", "r" } }),
-    Kit.letter("t",
+    Kit.letter(
       { tap = "t", up = "-", label = "T Y", symbol = "-", popup = { "T", "Y", "t", "y" } }),
     Kit.letter("y",
       { tap = "u", up = ":", label = "U I", symbol = ":", popup = { "U", "I", "u", "i" } }),
@@ -38,15 +38,15 @@ return function(sidebar)
   end
 
   local second_row = {
-    Kit.letter("a",
+    Kit.letter(
       { tap = "a", up = "<", label = "A S", symbol = "<", popup = { "A", "S", "a", "s" } }),
     Kit.letter("f",
       { tap = "d", up = "=", label = "D F", symbol = "=", popup = { "D", "F", "d", "f" } }),
-    Kit.letter("g",
+    Kit.letter(
       { tap = "g", up = ">", down = A.KeyboardEditor, label = "G H", symbol = ">", popup = { "G", "H", "g", "h" } }),
     Kit.letter("h",
       { tap = "j", up = "?", label = "J K", symbol = "?", popup = { "J", "K", "j", "k", "?", "¿" } }),
-    Kit.letter("l",
+    Kit.letter(
       { tap = "l", up = ";", label = " L ", symbol = ";", popup = { "L", "l", "·", "§" } })
   }
   if not sidebar then
@@ -58,11 +58,11 @@ return function(sidebar)
     K.shift { width = shift_width },
     Kit.letter("x",
       { tap = "z", up = "{", label = "Z X", label_symbol = { { text = { "{", "ic@select-all" }, align = "justify" } }, popup = { A.SelectAll, "Z", "X", "z", "x" } }),
-    Kit.letter("c",
+    Kit.letter(
       { tap = "c", up = "_", label = "C V", label_symbol = { { text = { "_", "ic@content-copy" }, align = "justify" } }, popup = { A.Copy, "C", "V", "c", "v" } }),
     Kit.letter("v",
       { tap = "b", up = "}", down = A.WindowClipboard, label = "B N", label_symbol = { { text = { "}", "ic@content-paste" }, align = "justify" } }, popup = { A.Paste, "B", "N", "b", "n" } }),
-    Kit.letter("m",
+    Kit.letter(
       { tap = "m", up = "|", label = " M ", label_symbol = { { text = { "~", "ic@content-cut" }, align = "justify" } }, popup = { A.Cut, "M", "m", A.VariantReplace } }),
     K.backspace { width = backspace_width }
   }

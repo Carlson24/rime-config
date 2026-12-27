@@ -39,9 +39,9 @@ local rows = {
   Kit.row({
     Kit.letter("num", { tap = A.KeyboardDefault, label = "返回" }),
     item("数字", A.KeyboardNumber),
-    Kit.letter(nil, { tap = A.Space }),
+    Kit.letter({ tap = A.Space }),
     item("计算", A.KeyboardCalculator),
-    Kit.letter("enter",
+    Kit.letter(
       { tap = A.Enter, font = F.size.editor_enter, label = "回车" })
   })
 }

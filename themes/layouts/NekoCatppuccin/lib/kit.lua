@@ -82,10 +82,14 @@ local function build_symbol(spec)
 end
 
 --- 声明式字母/功能键
----@param style string? 内置按键样式 id
----@param spec table 紧凑规格（click/long/up/down/label/symbol/popup/hint/fonts/width 等）
+---@param style string|table|nil 显式样式 id；传入 spec 表时省略样式，由 click 自动派生
+---@param spec? table 紧凑规格（click/long/up/down/label/symbol/popup/hint/fonts/width 等）
 ---@return TextKey
 function Kit.letter(style, spec)
+  if type(style) == "table" then
+    spec = style
+    style = nil
+  end
   spec = spec or {}
   local opts = {
     actions = build_actions(spec),
@@ -117,7 +121,7 @@ end
 ---@return TextKey
 function Kit.text(label, click, opts)
   local merged = merge({ actions = { click = click }, label = label }, opts or {})
-  return Kit.letter(nil, merged)
+  return Kit.letter(merged)
 end
 
 --- 把按键规格列表转为一行

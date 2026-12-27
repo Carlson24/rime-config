@@ -8,7 +8,7 @@ local offset = {
 }
 
 local function dynamic_key(name)
-  return Kit.letter(nil, merge({ dynamic = name }, offset))
+  return Kit.letter(merge({ dynamic = name }, offset))
 end
 
 local function dynamic_row(names)

@@ -186,11 +186,19 @@ local k = keyboard {
 ### 配色与内置逐键样式
 
 - 一个 `ColorScheme` 包含 `name`、`appearance`、`pair`、`palette` 和 `colors`。
-- `colors` 中除基础 66 个语义颜色角色外，还支持内置的 74 个按键/分组 id × 7 个颜色后缀（如 `q_key_back_color`、`func_hilited_key_text_color`）。
+- `colors` 中除基础 66 个语义颜色角色外，还支持内置的 102 个按键/分组 id × 7 个颜色后缀（如 `q_key_back_color`、`func_hilited_key_text_color`、`colon_key_back_color`）。
 - 内置样式可直接在按键上使用，例如 `key { style = "q", ... }`、`key { style = "enter", ... }`：
   - 主题显式 `key_styles[name]` 优先于内置样式；
   - 内置样式按父样式链回退（如 `q → top_row → mainkey → default`）；
   - 主题自定义 `key_styles` 可 `extends` 内置样式或其他自定义样式。
+- 省略 `style` 时自动从 `actions.click` 派生样式：
+  - 字母 `q`/`Q` → `q`，数字 `0`–`9` → `num0`–`num9`，小键盘 → `kp0`–`kp9`；
+  - 功能键映射到 `space`、`enter`、`backspace`、`shift`、`ctrl`、`alt`、`tab`、`escape`、`delete`、方向键等内置样式；
+  - 32 个可打印 ASCII 标点/符号映射到规范样式名：
+    `,`→`comma`、`.`→`period`、`/`→`slash`、`;`→`semicolon`、`:`→`colon`、`'`→`apostrophe`、`"`→`quotedbl`、`[`/`]`→`bracketleft`/`bracketright`、`{`/`}`→`braceleft`/`braceright`、`\`→`backslash`、`|`→`bar`、`` ` ``→`grave`、`~`→`asciitilde`、`!`→`exclam`、`@`→`at`、`#`→`numbersign`、`$`→`dollar`、`%`→`percent`、`^`→`asciicircum`、`&`→`ampersand`、`*`→`asterisk`、`(`/`)`→`parenleft`/`parenright`、`-`→`minus`、`_`→`underscore`、`+`→`plus`、`=`→`equal`、`<`/`>`→`less`/`greater`、`?`→`question`；
+  - 这些符号样式父级均为 `func`，未单独配置颜色时自动回退 `func` 颜色。
+- 优先级：逐键显式独立颜色（`key_*_color` / `hilited_key_*_color` / `border.color`） > 显式 `style`（含 `style = "default"`） > 从 `actions.click` 派生样式 > `default`。
+- 内置样式按父样式链回退（如 `q → top_row → mainkey → default`）；主题自定义 `key_styles` 可 `extends` 内置样式或其他自定义样式。
 - 配色中的图片路径相对 `backgrounds/` 目录，例如 `思无邪/纯真/灰白/zj.9.png`。
 
 ### 布局构造器
@@ -208,8 +216,8 @@ local kb = K.keyboard {
   rows = {
     Rows.number_row(),
     Kit.row({
-      Kit.letter("q", { tap = "q", up = "`", label = "Q", symbol = "`", popup = { "Q" } }),
-      Kit.letter("w", { tap = "w", up = "~", label = "W", symbol = "~", popup = { "W" } }),
+      Kit.letter({ tap = "q", up = "`", label = "Q", symbol = "`", popup = { "Q" } }),
+      Kit.letter({ tap = "w", up = "~", label = "W", symbol = "~", popup = { "W" } }),
       K.backspace {}
     }),
     Rows.action_row({ mode_switch = true })
@@ -221,7 +229,7 @@ local kb = K.keyboard {
 - `K.extend(base, t)`：基于已有布局派生变体。
 - `K.key(id, opts)`：指定样式角色并合并局部覆盖。
 - `K.shift` / `K.backspace` / `K.space` / `K.text` / `K.spacer`：常用按键。
-- `Kit.letter(style, spec)`：紧凑声明式按键，支持 `tap`、`long`、`up`/`down`、`label`、`symbol`、`popup`、`hint`、`font`、`width` 等。
+- `Kit.letter(spec)`：紧凑声明式按键，支持 `tap`、`long`、`up`/`down`、`label`、`symbol`、`popup`、`hint`、`font`、`width` 等；省略样式时由 `click` 自动派生。需要覆盖样式时使用 `Kit.letter(style, spec)`（如 `"kp1"`）。
 - `Kit.row(keys, opts)`：构造一行按键。
 - `Rows.number_row()` / `Rows.composing_row` / `Rows.action_row(opts)`：共享数字行、选字行和操作行。
 - 预设布局统一在 `lib/registry.lua` 中注册，派生变体（`english`、`t9_number`、动态 `lssp_*`）也在此集中处理。

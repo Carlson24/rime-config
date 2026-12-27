@@ -11,7 +11,7 @@ local rows = {
       { tap = "q", up = "`", label = " Q ", symbol = "`", popup = { "Q", "q" } }),
     Kit.letter("e",
       { tap = "w", up = "\"", label = "W E", symbol = "\"", popup = { "W", "E", "w", "e" } }),
-    Kit.letter("r",
+    Kit.letter(
       { tap = "r", up = "+", label = "R T", symbol = "+", popup = { "R", "T", "r", "t" } }),
     Kit.letter("t",
       { tap = "y", up = "-", down = A.KeyboardEditor, label = " Y ", symbol = "-", popup = { "Y", "y" } }),
@@ -19,7 +19,7 @@ local rows = {
       { tap = "u", up = ":", label = " U ", symbol = ":", popup = { "U", "u" } }),
     Kit.letter("u",
       { tap = "i", up = "?", label = "I O", symbol = "?", popup = { "I", "O", "i", "o", "?", "¿" } }),
-    Kit.letter("p",
+    Kit.letter(
       { tap = "p", up = "\\", label = " P ", symbol = "\\", popup = { "P", "p" } })
   }),
   Kit.row({
@@ -28,11 +28,11 @@ local rows = {
       { tap = "a", up = "×", label = " A ", symbol = "×", popup = { "A", "a" } }),
     Kit.letter("d",
       { tap = "s", up = "÷", label = "S D", symbol = "÷", popup = { "S", "D", "s", "d" } }),
-    Kit.letter("f",
+    Kit.letter(
       { tap = "f", up = "<", label = "F G", symbol = "<", popup = { "F", "G", "f", "g" } }),
-    Kit.letter("h",
+    Kit.letter(
       { tap = "h", up = "=", label = " H ", symbol = "=", popup = { "H", "h" } }),
-    Kit.letter("j",
+    Kit.letter(
       { tap = "j", up = ">", label = "J K", symbol = ">", popup = { "J", "K", "j", "k" } }),
     Kit.letter("k",
       { tap = "l", up = "'", label = " L ", symbol = "'", popup = { "L", "l", "·", "§" } }),
@@ -44,9 +44,9 @@ local rows = {
       { tap = "z", up = "{", label = " Z ", label_symbol = { { text = { " ", "ic@select-all", "{" }, align = "justify" } }, popup = { A.SelectAll, "Z", "z" } }),
     Kit.letter("c",
       { tap = "x", up = "_", label = "X C", label_symbol = { { text = { " ", "ic@content-copy", "_" }, align = "justify" } }, popup = { A.Copy, "X", "C", "x", "c" } }),
-    Kit.letter("v",
+    Kit.letter(
       { tap = "v", up = "}", down = A.WindowClipboard, label = " V ", label_symbol = { { text = { " ", "ic@content-paste", "}" }, align = "justify" } }, popup = { A.Paste, "V", "v", A.VariantReplace } }),
-    Kit.letter("b",
+    Kit.letter(
       { tap = "b", up = "|", label = "B N", label_symbol = { { text = { " ", "ic@content-cut", "|" }, align = "justify" } }, popup = { A.Cut, "B", "N", "b", "n" } }),
     Kit.letter("n",
       { tap = "m", up = "~", label = " M ", label_symbol = { { text = { " ", "ic@ideogram-cjk", "~" }, align = "justify" } }, popup = { A.ZiTools, "M", "m" } }),

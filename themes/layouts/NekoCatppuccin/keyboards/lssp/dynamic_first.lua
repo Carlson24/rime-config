@@ -21,6 +21,7 @@ end
 
 return K.extend(require("keyboards.lssp.hint"), {
   name = "李氏三拼·3x5b1·动态键盘",
+  dynamic_original = "wanlssp",
   rows = {
     [2] = dynamic_row({
       "lssp_two_b1_bzy",

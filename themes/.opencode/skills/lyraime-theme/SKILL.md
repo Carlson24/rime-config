@@ -240,6 +240,7 @@ local kb = K.keyboard {
 - `name`、`author`、`horizontal_gap`、`vertical_gap`
 - `ascii_mode`、`label_transform`、`navbar`
 - `key_xlit`、`auto_height_index`
+- `dynamic_original`：动态键盘的原始布局 id；填写后该布局视为内部动态布局，布局选择器与键盘布局顺序只展示并保留该原始布局 id（如 LSSP 动态布局继承 `wanlssp`）。
 - `sidebar_mode`、`sidebar_layout`、`sidebar_layout_config`、`sidebar_width`、`sidebar_position`、`sidebar_span_rows`、`sidebar_show_items`、`sidebar_text_size`、`sidebar_symbols`、`sidebar_round_corner`
 - `rows`（`KeyboardRow` 数组，行内 `height` / `split` / `keys`）
 

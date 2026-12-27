@@ -62,6 +62,7 @@ rime-config/
 - 按键列表与液态键盘分类不属于 `layout_package`：分别由 `<themes>/layouts/<id>/key_list.lua`、`<themes>/layouts/<id>/liquid_keyboards.lua` 独立加载并独立缓存，不写入 `layouts.lua`。
 - 主题与布局包不再提供 `keyboard_height` / `keyboard_height_land`，键盘高度由 App 百分比设置提供。
 - 键盘导航栏由布局包 `TextKeyboard.navbar`（默认 `false`）控制；例如“设置与导航”键盘设置 `navbar = true`。
+- 布局包中的内部动态键盘通过 `TextKeyboard.dynamic_original` 指向原始布局 id；布局选择器与键盘布局顺序会按旧规则将其折叠为原始布局，只显示一次，不再列出内部动态布局。
 - 布局包存在 `A.LayoutReload` / `A.ReloadAll` 动作：`LayoutReload` 使用 `command = "set_layout", option = "$reload"` 强制刷新当前布局包及关联缓存；`ReloadAll` 使用 `command = "reload_all"` 同时刷新主题与布局包，只重建一次输入视图。设置键盘“刷新”与默认弹出菜单使用 `A.ReloadAll`。
 - 侧栏结构、几何、符号与圆角参数（全部 `sidebar_*`）由布局包的 `TextKeyboard` 字段提供，App 不再提供侧栏覆盖。
 - 工具栏/候选栏/候选菜单的预设按键列表在 App 设置中以图形化界面选择启用项与顺序；视觉样式仍由主题提供。

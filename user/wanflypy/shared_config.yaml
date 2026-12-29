@@ -70,6 +70,7 @@ engine:
     - rewriter@kaomoji
     - rewriter@translate
     - ids_reverse_filter
+    - lua_filter@*dual_lookup
     - rewriter@s2t
     - rewriter@hk_variants
     - rewriter@tw_variants
@@ -135,6 +136,12 @@ shared_config:
       abbrev: [简, 繁, 港, 台]
       reset: 0
 
+  dual_lookup:
+    enable: true
+    history_depth: 5
+    data_file: flypy/dual.tsv
+    # comment: "双检" # 可选；不配置时候选注释留空
+
   super_comment:
     candidate_length: 16 # 注释候选长度
     cand_type:
@@ -147,6 +154,7 @@ shared_config:
       predict: "" # 预测候选
       pinned: "" # pin 候选
       flypy: "" # 小鹤音形
+      dual: "" # 小鹤双检
 
   key_binder:
     import_preset: default

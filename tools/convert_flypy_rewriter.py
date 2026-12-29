@@ -19,6 +19,8 @@
 #   - 其他无法静态表示的 $CC/$AA/$SS 宏命令跳过
 #   - 82_upj 的 code 前加 "\"，83_pz 的 code 前加 "oc"
 #   - 31_vt、32_yh、81_kf 以及 00_xh 不在 dict.yaml 转换范围内
+#   - dual.dict.yaml 只转换普通 5 列且 replace=0 的上下文补全规则
+#   - 双检输出为 prefix<TAB>suffix<TAB>code，跳过 replace=1 规则、多段 & 联想链和 ohbm 联想链
 #   - 转换后由 00_xh.tsv、11_fl.tsv、51_qmc.tsv 生成 flypy_fixed.tsv
 
 import re
@@ -136,6 +138,52 @@ def convert_dict_file(
     return len(rows), skipped_commands
 
 
+def convert_dual_file(
+    src_path: Path, out_path: Path
+) -> Tuple[int, int]:
+    """转换双检规则中的上下文补全，返回 (输出条目数, 跳过条目数)。
+
+    只保留普通 5 列且 replace=0 的上下文补全规则，输出 prefix<TAB>suffix<TAB>code。
+    跳过 replace=1 的替换规则、多段 & 联想链、ohbm 联想链以及字段数异常的行。
+    """
+    lines = src_path.read_text(encoding="utf-8-sig").splitlines()
+
+    try:
+        terminator = next(i for i, line in enumerate(lines) if line.strip() == "...")
+    except StopIteration as e:
+        raise ValueError(f"{src_path.name}: 找不到 YAML 头部结束符 ...") from e
+
+    rows: List[str] = []
+    skipped = 0
+
+    for raw in lines[terminator + 1 :]:
+        stripped = raw.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+
+        sep = "#" if "#" in raw else ("&" if "&" in raw else "")
+        if not sep:
+            skipped += 1
+            continue
+
+        parts = raw.split(sep)
+        if len(parts) != 5 or parts[4] != "0":
+            skipped += 1
+            continue
+
+        prefix, suffix, code = parts[0], parts[1], parts[2]
+        if code == "ohbm":
+            skipped += 1
+            continue
+        rows.append(f"{prefix}\t{suffix}\t{code}\n")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8", newline="\n") as fout:
+        fout.writelines(rows)
+
+    return len(rows), skipped
+
+
 def generate_fixed_table(input_paths: Sequence[Path], out_path: Path) -> int:
     """由 00_xh / 11_fl / 51_qmc 生成 fixed_tips.tsv，返回输出行数。"""
     best: Dict[str, str] = {}
@@ -233,6 +281,21 @@ def main():
             return 1
         extra = f"，跳过宏命令 {skipped} 条" if skipped else ""
         print(f"转换: {src_path.name} → {out_path.name} ({count} 条{extra})")
+
+    dual_src = input_dir / "dual.dict.yaml"
+    if dual_src.is_file():
+        dual_out = output_dir / "dual.tsv"
+        try:
+            dual_count, dual_skipped = convert_dual_file(dual_src, dual_out)
+        except ValueError as e:
+            print(f"错误: {e}")
+            return 1
+        print(
+            f"转换: {dual_src.name} → {dual_out.name} "
+            f"({dual_count} 条，跳过 {dual_skipped} 条)"
+        )
+    else:
+        print(f"跳过缺失文件: {dual_src}")
 
     if not args.no_fixed:
         fixed_inputs = [

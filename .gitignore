@@ -20,4 +20,5 @@ voice
 **/dicts_zian/*.dict.yaml
 **/lua/clib/lua-utf8
 themes/backgrounds
+tools/flypy
 dicts-*

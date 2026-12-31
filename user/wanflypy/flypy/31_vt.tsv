@@ -1,17 +1,19 @@
-orq	%Y年%m月%d日
-orq	%F
-orq	%Y/%m/%d
-ouj	%R
-ouj	%H时%M分
-ouj	%T
-ouj	%H时%M分%S秒
-oiso	%Y-%m-%dT%H:%M:%S+08:00
-oiso	%c
-over	魔改版v114.51.4
-xhrm	https://flypy.cc/help
-xhgw	https://flypy.cc
-xhwp	https://flypy.ysepan.com
-wxrm	https://amzxyz.github.io/rime-wanxiang/doc/intro
-wxgw	https://amzxyz.github.io/rime-wanxiang
-wxmx	https://github.com/amzxyz/RIME-LMDG/releases/tag/LTS
-wxxz	https://github.com/amzxyz/rime-wanxiang/releases/latest
+orq	$CMD("【'ic@calendar-range' date[yyyy年MM月dd日]】", "type.date(yyyy年MM月dd日)")
+orq	$CMD("【'ic@calendar-range' date[yyyy-MM-dd]】", "type.date(yyyy-MM-dd)")
+orq	$CMD("【'ic@calendar-range' date[yyyy/MM/dd]】", "type.date(yyyy/MM/dd)")
+ouj	$CMD("【'ic@clock-outline' date[HH:mm]】", "type.date(HH:mm)")
+ouj	$CMD("【'ic@clock-outline' date[HH:mm:ss]】", "type.date(HH:mm:ss)")
+ouj	$CMD("【'ic@clock-outline' date[HH时mm分]】", "type.date(HH时mm分)")
+ouj	$CMD("【'ic@clock-outline' date[HH时mm分ss秒]】", "type.date(HH时mm分ss秒)")
+oiso	$CMD("【'ic@calendar-clock' date[yyyy-MM-dd'T'HH:mm:ssXXX]】", "type.date(yyyy-MM-dd'T'HH:mm:ssXXX)")
+xhrm	$CMD("【'ic@file-document-check-outline' 小鹤入门】", "ime.run(https://flypy.cc/help)")
+xhgw	$CMD("【'ic@web-box' 小鹤官网】", "ime.run(https://flypy.cc)")
+xhwp	$CMD("【'ic@file-cloud-outline' 小鹤网盘】", "ime.run(https://flypy.ysepan.com)")
+olog	$CMD("【'ic@file-document-outline' 日志】", "ime.run(com.carlson.lyraime/.ui.main.LogActivity)")
+obq	$CMD("【'ic@emoticon-happy-outline' 表情】", "ime.toggle(emoji)")
+oyw	$CMD("【'ic@sticker-emoji' 颜文字】", "ime.toggle(kaomoji)")
+ofy	$CMD("【'ic@translate-variant' 翻译】", "ime.toggle(translate)")
+oix	$CMD("【'ic@rotate-left' 撤销】", "ime.send(Control+z)")
+oiz	$CMD("【'ic@rotate-right' 重做】", "ime.send(Control+y)")
+ovt	$CMD("【'ic@content-paste' 粘贴】", "ime.send(Control+v)")
+oyyb	$CMD("【'ic@robot' 应用宝】", "type.text(https://sj.qq.com/appdetail/)")

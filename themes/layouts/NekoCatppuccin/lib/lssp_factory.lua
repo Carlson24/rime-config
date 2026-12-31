@@ -7,6 +7,9 @@
 --   label  显示名变体，如 "3x5b1"
 --   order  每行 5 键的列序映射（b1 为 { 1, 2, 3, 4, 5 }）
 --   base   基础动态键盘模块名（如 keyboards.lssp.dynamic_first）
+--
+-- ctx.prefix 用于生成第二码键盘键位的 dynamic 目标前缀（指向第三码键盘
+-- lssp_three_<tag>_*）；结果键盘的 id 由 spec.key_prefix 决定。
 
 local DATA = require("data.lssp")
 local K = require("lib.factory")
@@ -24,9 +27,16 @@ local F = require("layout_metrics")
 ---@field prefix string
 ---@field label string
 
+---@class LsspVariantSpec
+---@field title string
+---@field data table
+---@field key_prefix fun(tag: string): string
+---@field template fun(ctx: LsspVariantContext): table[]
+---@field rows fun(ctx: LsspVariantContext, rows_data: table): table[]
+
 --- 生成一组动态键盘：公共命名、模板合并与结果遍历只保留一份
 ---@param variant LsspVariant
----@param spec table
+---@param spec LsspVariantSpec
 ---@return { [string]: TextKeyboard }
 local function make_variant(variant, spec)
   local ctx = {

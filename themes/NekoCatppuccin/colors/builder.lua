@@ -5,18 +5,18 @@ local Builder = {}
 
 ---@class SchemeImageRoles
 local IMAGE_ROLES = {
-  candidate_background = "ztl",
-  key_back_color = "zj",
-  hilited_key_back_color = "zjh",
-  off_key_back_color = "gn",
-  hilited_off_key_back_color = "zjh",
-  clipboard_entry_back_color = "zj",
-  hilited_clipboard_entry_back_color = "zjh",
-  clipboard_category_back_color = "zj",
-  clipboard_category_selected_back_color = "zjh",
-  sidebar_back_color = "zj",
-  liquid_keyboard_background = "zj",
-  func_key_back_color = "gn"
+  candidate_background = "ztl.9.png",
+  key_back_color = "zj.9.png",
+  hilited_key_back_color = "zjh.9.png",
+  off_key_back_color = "gn.9.png",
+  hilited_off_key_back_color = "zjh.9.png",
+  clipboard_entry_back_color = "zj.9.png",
+  hilited_clipboard_entry_back_color = "zjh.9.png",
+  clipboard_category_back_color = "zj.9.png",
+  clipboard_category_selected_back_color = "zjh.9.png",
+  sidebar_back_color = "zj.9.png",
+  liquid_keyboard_background = "zj.9.png",
+  func_key_back_color = "gn.9.png"
 }
 
 ---@class SchemeLiteralDefaults
@@ -26,13 +26,28 @@ local LITERAL_DEFAULTS = {
   hilited_label_color = "#2E81FF"
 }
 
---- 将仅含文件名（无子目录）的 .9.png 相对当前方案目录解析。
+local IMAGE_SUFFIXES = { ".9.png", ".png", ".webp", ".jpg", ".gif", ".svg" }
+
+--- 判断字符串是否为运行时支持的图片文件名。
+---@param value string
+---@return boolean
+local function is_image_name(value)
+  local lower = value:lower()
+  for _, suffix in ipairs(IMAGE_SUFFIXES) do
+    if lower:sub(-#suffix) == suffix then
+      return true
+    end
+  end
+  return false
+end
+
+--- 将仅含文件名（无子目录）的图片相对当前方案目录解析。
 ---@param dir string
 ---@param value string
 ---@return string
 local function resolve_image(dir, value)
   if type(value) == "string"
-      and value:sub(-6) == ".9.png"
+      and is_image_name(value)
       and not value:find("/", 1, true) then
     return dir .. value
   end
@@ -45,7 +60,7 @@ end
 ---@param spec table
 local function fill_defaults(colors, dir, spec)
   for role, name in pairs(IMAGE_ROLES) do
-    colors[role] = dir .. name .. ".9.png"
+    colors[role] = dir .. name
   end
   for role, value in pairs(LITERAL_DEFAULTS) do
     colors[role] = value

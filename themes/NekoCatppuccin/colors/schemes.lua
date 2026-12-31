@@ -14,8 +14,13 @@ local SCHEME_MODULES = {
 }
 
 local schemes = {}
+local seen = {}
 for _, module in ipairs(SCHEME_MODULES) do
   for _, entry in ipairs(require(module)) do
+    assert(type(entry.id) == "string" and entry.id ~= "", "color scheme id must not be empty")
+    assert(entry.spec ~= nil, "color scheme '" .. entry.id .. "' has no spec")
+    assert(not seen[entry.id], "duplicate color scheme id: " .. entry.id)
+    seen[entry.id] = true
     schemes[#schemes + 1] = scheme(entry.id, entry.spec)
   end
 end

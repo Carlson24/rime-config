@@ -36,21 +36,30 @@ local function build_layouts()
   ---@type { [string]: TextKeyboard }
   local layouts = {}
 
-  for id, module in pairs(BASE_LAYOUTS) do
-    layouts[id] = require(module)
+  ---@param id string
+  ---@param layout TextKeyboard
+  local function register(id, layout)
+    assert(type(id) == "string" and id ~= "", "layout id must not be empty")
+    assert(layout ~= nil, "layout '" .. id .. "' is nil")
+    assert(layouts[id] == nil, "duplicate layout id: " .. id)
+    layouts[id] = layout
   end
 
-  layouts.t9_number = K.extend(require("keyboards.special.number"),
-    { ascii_mode = true })
-  layouts.english = K.extend(require("keyboards.base.26keys_num"), {
+  for id, module in pairs(BASE_LAYOUTS) do
+    register(id, require(module))
+  end
+
+  register("t9_number", K.extend(require("keyboards.special.number"),
+    { ascii_mode = true }))
+  register("english", K.extend(require("keyboards.base.26keys_num"), {
     name = "英文",
     ascii_mode = true,
     rows = { [5] = { keys = { [6] = key { actions = { click = A.KeyboardDefault } } } } }
-  })
+  }))
 
   for _, module in ipairs(GENERATED_LAYOUT_MODULES) do
     for id, layout in pairs(require(module)) do
-      layouts[id] = layout
+      register(id, layout)
     end
   end
 

@@ -3,12 +3,13 @@
 -- 默认菜单、自定义类型菜单与类型宽度均由 App 设置管理。
 
 local BUTTON_FONT_SIZE = 14
+local BUTTON_PADDING = 2
 
 local function button_style()
   return btn {
     foreground = fg {
       font_size = BUTTON_FONT_SIZE,
-      padding = 2,
+      padding = BUTTON_PADDING,
       normal = "text_color"
     }
   }

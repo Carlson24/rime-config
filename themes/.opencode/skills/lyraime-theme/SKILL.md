@@ -91,10 +91,11 @@ themes/
 │       └── data/
 │           ├── lssp.lua
 │           └── liquid/{symbols,emoji,scripts}.lua
-├── backgrounds/
+├── backgrounds/                     # 本地未跟踪背景素材
 ├── doc/theme-dsl.lua
-├── fcitx5-latte/ / fcitx5-mocha/   # 桌面端 fcitx5 主题（与 LyraIME 无关）
-└── old-theme.tar.zst
+├── .opencode/skills/lyraime-theme/SKILL.md
+├── fcitx5-latte/ / fcitx5-mocha/   # 桌面端 fcitx5 主题（保留参考，与 LyraIME 运行时无关）
+└── old-theme.tar.zst                # 旧主题备份归档（保留参考，不参与运行时加载）
 ```
 
 ## 全局 DSL 函数速查
@@ -117,7 +118,7 @@ themes/
 | `liquid_keyboards(t)` | 声明液态键盘分类列表 |
 | `merge(a, b)` | 深度合并两表；同键均为表则递归合并 |
 | `insert(t, pos, val)` | 在数组指定位置插入（1 索引） |
-| `require(name)` | 加载相对模块（`safe_require` 为兼容别名） |
+| `require(name)` | 加载相对模块 |
 
 ## 根主题 Theme
 
@@ -382,7 +383,7 @@ scheme("default", {
 - `scheme(id, t)` 的 `id` 为第一参数，`t` 支持 `name`、`appearance`（`light`/`dark`）、`pair`、`palette`、`colors`。
 - `colors` 的基础角色以 `SchemeColors` 为准；`text_color`、`back_color` 必须有值，其余角色通过内置回退链解析。
 - `palette` 指定当前方案使用的调色板名（如 `latte`/`mocha`），调色板 token 可用于 LabelSegment 的颜色或颜色角色。
-- 图片路径相对 `backgrounds/` 目录；颜色支持 `#RRGGBB`、`#AARRGGBB`、`0xRRGGBB`、`0xAARRGGBB`、颜色名或调色板 token。
+- 图片路径按 `<id>/backgrounds/<background_folder>/<value>`、`<id>/backgrounds/<value>`、`backgrounds/<background_folder>/<value>`、`backgrounds/<value>` 的顺序查找；颜色支持 `#RRGGBB`、`#AARRGGBB`、`0xRRGGBB`、`0xAARRGGBB`、颜色名或调色板 token。
 - `colors/builder.lua` 提供 `B.pair(light, dark)` 与 `B.single(spec)`，只补公共默认值；不要给方案添加原方案没有的逐键图片角色，避免引用不存在的背景资源。
 
 ### 内置按键样式与逐键配色
@@ -460,7 +461,19 @@ key { actions = { click = "q" }, key_back_color = "#66ccff" }
    - `ThemeActionResolver` 展开 `action_defs` 并检查 `$ref`；
    - 布局包、按键列表、液态键盘各自独立解码与校验。
 4. 真机/模拟器清除缓存或重新同步主题后，确认主题、布局包、按键列表、液态分类加载无错误。
-5. 旧脚本 `rime-config/tools/theme_check.lua` 是重构前工具，已不适用于当前目录式主题，不要以它作为校验依据。
+5. 在 `rime-config/` 下运行轻量主题检查：
+   ```bash
+   lua5.5 tools/theme_check.lua
+   ```
+   检查主题与布局包加载、配色/布局/按键列表/液态键盘 id 唯一性、背景图片引用以及 `colors/schemes/` 模块登记情况。
+
+## 代码组织约定
+
+- 新增配色系列：在 `NekoCatppuccin/colors/schemes/` 新建模块，并登记到 `colors/schemes.lua`；`Builder.pair` / `Builder.single` 负责补全公共默认色与图片路径。
+- 新增键盘布局：在 `layouts/NekoCatppuccin/keyboards/` 新建模块，并登记到 `lib/registry.lua`；注册时 `id` 必须唯一且非空。
+- 布局字号、宽度、偏移与行高集中在 `themes/lib/layout_metrics.lua`，不要在布局文件中散落数字字面量。
+- 配色背景引用必须指向存在的本地 `backgrounds/` 文件；`themes/backgrounds/` 为未跟踪素材，不随仓库提交。
+- 修改主题或布局代码后运行 `lua-language-server --check=. --checklevel=Hint` 与 `lua5.5 tools/theme_check.lua`。
 
 ## 检查清单
 
@@ -470,7 +483,7 @@ key { actions = { click = "q" }, key_back_color = "#66ccff" }
 4. 按键动作用 `actions = { click = ... }`，动作定义用 `action { ... }`；不要使用 `preset_keys` / `pk`。
 5. 不写 `keyboard_order`、`preset_keyboards`、`layout_package`、`liquid_keyboard`、`keyboard_height`、`fallback_colors`、`lazy_double_click`、`light_scheme`、`dark_scheme` 等已移除字段。
 6. 配色角色/按键样式字段名与 `doc/theme-dsl.lua` 一致；优先使用 `style = "q"` / `"func"` 等内置样式。
-7. 配色中的图片路径必须存在于 `backgrounds/` 下对应位置。
+7. 配色中的图片路径必须存在于 `<id>/backgrounds/` 或全局 `backgrounds/` 下对应位置。
 8. 修改 `key_list.lua` 后确认各组 `id` 唯一且非空；确认需要默认启用的候选栏按钮标有 `default = true`；修改 `liquid_keyboards.lua` 后确认分类 `id` 唯一且非空。
 9. 修改 `lib/registry.lua` 后确认所有布局 id 唯一，且 App 设置的布局引用仍然有效。
 10. 修改共享库 `themes/lib/` 或布局包后清除对应缓存，或依赖 App 的共享库修改时间检测自动失效缓存。

@@ -9,6 +9,7 @@ rime-config/
 └── themes/
     ├── .luarc.json                    # LuaLS 配置（类型、模块路径与格式化规则）
     ├── README.md
+    ├── .opencode/skills/lyraime-theme/SKILL.md  # 主题 DSL 参考与检查清单
     ├── lib/                           # 主题与布局共享运行时库
     │   ├── actions/                   # 共享动作库（basic/editing/keyboards/navigation/input/calculator）
     │   └── layout_metrics.lua         # 布局字号、宽度、偏移、行高、缩放常量
@@ -44,21 +45,29 @@ rime-config/
     │           └── liquid/            # 液态键盘字符集数据
     ├── backgrounds/                   # 背景与九宫格图片资源
     ├── doc/theme-dsl.lua              # DSL 权威类型/字段文档（自动生成）
-    ├── fcitx5-latte/                  # 桌面端 fcitx5 主题（与 LyraIME 无关）
+    ├── fcitx5-latte/                  # 桌面端 fcitx5 主题（保留参考，与 LyraIME 运行时无关）
     ├── fcitx5-mocha/
-    └── old-theme.tar.zst              # 旧主题备份归档
+    └── old-theme.tar.zst              # 旧主题备份归档（保留参考，不参与运行时加载）
 ```
+
+## 主题与布局代码组织约定
+
+- 视觉主题位于 `themes/<id>/`，入口为 `theme.lua`；配色构造器统一放在 `colors/builder.lua`，新增配色系列需在 `colors/schemes/` 新增模块并登记到 `colors/schemes.lua`，配色 `id` 必须唯一。
+- 独立布局包位于 `themes/layouts/<id>/`，入口为 `layouts.lua`；新增键盘布局模块需在 `lib/registry.lua` 中注册，布局 `id` 必须唯一。
+- 共享 Lua 库位于 `themes/lib/`；布局度量与字号常量集中在 `themes/lib/layout_metrics.lua`，布局模块优先引用命名常量。
+- 配色图片路径相对 `themes/backgrounds/`（或主题目录下 `<id>/backgrounds/`）解析；`themes/backgrounds/` 为本地未跟踪素材，不随仓库提交。
+- 主题与布局包的字段定义以 `doc/theme-dsl.lua` 为准；修改 LyraIME schema 后需重新生成并同步该文件。
 
 ## 运行时约束
 
 - 当前 App 包名为 `com.carlson.lyraime`：正式输入法组件为 `com.carlson.lyraime/com.carlson.lyraime.ime.core.TrimeInputMethodService`，调试版为 `com.carlson.lyraime.debug/com.carlson.lyraime.ime.core.TrimeInputMethodService`；调试版主题目录为 `<files>/themes`（`com.carlson.lyraime.debug` 的应用专属外部目录）。
 - 主题可使用单文件 `<themes>/<id>.lua` 或目录式 `<themes>/<id>/theme.lua`。
 - 当前主主题 `NekoCatppuccin` 使用目录式入口 `NekoCatppuccin/theme.lua`。
-- 主题模块通过主题相对路径 `require("模块路径")` 加载，搜索目录为入口所在目录及其所有子目录；`safe_require` 是兼容别名。
+- 主题模块通过主题相对路径 `require("模块路径")` 加载，搜索目录为入口所在目录及其所有子目录。
 - 共享 Lua 库位于 `<themes>/lib/`，主题和布局包均可通过 `require("actions")`、`require("layout_metrics")` 等引用；运行时同时保留 `<themes>/layouts/lib/` 兼容搜索路径。共享库变更会使主题、布局包、按键列表与液态分类缓存失效。
 - 键盘布局包与视觉主题独立：仓库中位于 `themes/layouts/<id>/`，运行时位于 `<files>/themes/layouts/<id>/`。
 - 布局包入口为 `<themes>/layouts/<id>/layouts.lua`，返回 `layout_package { keyboards = ... }`；布局包搜索目录为包目录及其子目录。包内模块使用命名空间路径，例如 `require("lib.factory")`、`require("keyboards.base.26keys_num")`、`require("data.liquid.symbols")`。
-- 主题缓存位于 `<files>/themes/build/<id>.json`，布局包缓存位于 `<files>/themes/layouts/build/<id>.json`。
+- 主题、布局包、按键列表与液态键盘的缓存统一位于 `<files>/themes/build/`：`theme_<id>.json`、`layout_<id>.json`、`key_list_<id>.json`、`liquid_keyboards_<id>.json`。
 - 按键列表与液态键盘分类不属于 `layout_package`：分别由 `<themes>/layouts/<id>/key_list.lua`、`<themes>/layouts/<id>/liquid_keyboards.lua` 独立加载并独立缓存，不写入 `layouts.lua`。
 - 主题与布局包不再提供 `keyboard_height` / `keyboard_height_land`，键盘高度由 App 百分比设置提供。
 - 键盘导航栏由布局包 `TextKeyboard.navbar`（默认 `false`）控制；例如“设置与导航”键盘设置 `navbar = true`。
@@ -77,8 +86,8 @@ rime-config/
 - 候选栏/注释区几何与显示参数、布局包默认选择均由 App 设置提供；主题不再包含 `layout_package` 与 `liquid_keyboard`。
 - 旧版本设备上位于 `<files>/layouts/` 的布局目录会在启动时迁移到 `<files>/themes/layouts/`。
 - 主题根字段 `preset_keyboards` 与 `keyboard_order` 已移除；旧主题中的这些字段会触发主题校验迁移提示。
-- `backgrounds/` 中的资源由配色方案按相对路径引用，不能随意移动。
-- `fcitx5-*` 是桌面端 fcitx5 主题，与 LyraIME 运行时无关。
+- 背景图片按相对路径查找，优先级为：`<themes>/<id>/backgrounds/<background_folder>/<value>`、`<themes>/<id>/backgrounds/<value>`、`<themes>/backgrounds/<background_folder>/<value>`、`<themes>/backgrounds/<value>`；主题自带背景可覆盖共享 `backgrounds/` 资源，`backgrounds/` 中的共享资源不能随意移动。
+- `fcitx5-*` 是桌面端 fcitx5 主题，`old-theme.tar.zst` 是旧主题备份；两者仅保留在仓库中作参考，与 LyraIME 运行时无关。
 - `preset_keys`、`fallback_colors`、`_key_colors.lua` 等旧结构已经移除；动作改用 `action { ... }`，颜色回退使用内置规则。
 - 字段定义以 `doc/theme-dsl.lua` 为准；该文件由 LyraIME 的 `script/generate_theme_schema.py` 根据 `schema/theme-schema.json` 自动生成，修改 schema 后运行 `./gradlew :app:generateThemeSchema` 并同步本目录副本。
 
@@ -135,7 +144,7 @@ return layout_package {
 | `key_list(t)` | 声明布局包按键列表预设 |
 | `liquid_keyboards(t)` | 声明液态键盘分类列表 |
 | `merge(a, b)` / `insert(t, pos, val)` | 深度合并 / 数组插入 |
-| `require(name)` | 加载相对模块（`safe_require` 为兼容别名） |
+| `require(name)` | 加载相对模块 |
 
 ### 主题继承
 
@@ -203,7 +212,7 @@ local k = keyboard {
   - 这些符号样式父级均为 `func`，未单独配置颜色时自动回退 `func` 颜色。
 - 优先级：逐键显式独立颜色（`key_*_color` / `hilited_key_*_color` / `border.color`） > 显式 `style`（含 `style = "default"`） > 从 `actions.click` 派生样式 > `default`。
 - 内置样式按父样式链回退（如 `q → top_row → mainkey → default`）；主题自定义 `key_styles` 可 `extends` 内置样式或其他自定义样式。
-- 配色中的图片路径相对 `backgrounds/` 目录，例如 `思无邪/纯真/灰白/zj.9.png`。
+- 配色中的图片路径相对主题背景目录或全局 `backgrounds/` 目录查找，例如 `思无邪/纯真/灰白/zj.9.png`；主题目录下的 `<id>/backgrounds/` 优先于全局 `backgrounds/`。
 
 ### 布局构造器
 
@@ -246,7 +255,7 @@ local kb = K.keyboard {
 ### 颜色与图片格式
 
 - 颜色支持 `#RRGGBB`、`#AARRGGBB`、`0xRRGGBB`、`0xAARRGGBB`、颜色名或调色板 token。
-- 按键或配色中的图片路径相对 `backgrounds/`，使用 `.9.png` 九宫格资源。
+- 按键或配色中的图片路径相对主题 `backgrounds/` 或全局 `backgrounds/` 查找，使用 `.9.png` 九宫格资源；主题目录下的 `<id>/backgrounds/` 优先。
 
 ## 校验
 
@@ -259,6 +268,10 @@ lua-language-server --check=. --checklevel=Hint --logpath=/tmp/luals
 说明：
 
 - `.luarc.json` 已配置 Lua 5.5、共享库与包内模块搜索路径以及格式化规则（2 空格缩进、双引号、80 列等）；`doc/theme-dsl.lua` 提供类型补全和字段文档。
-- 旧脚本 `rime-config/tools/theme_check.lua` 是重构前的检查器，已不适用于当前目录式主题。
+- 在 `rime-config/` 下可运行轻量主题检查脚本：
+  ```bash
+  lua5.5 tools/theme_check.lua
+  ```
+  检查主题与布局包能否加载、配色/布局/按键列表/液态键盘 id 是否唯一、配色背景引用是否存在，以及 `colors/schemes/` 模块是否都登记在 `colors/schemes.lua`。
 - 主题内容完整校验以 LyraIME 的 `ThemeChecker` 与 `theme_stdlib.lua` 为准。
-- 修改共享库或布局包后，可在真机清除 `<files>/themes/build` 与 `<files>/themes/layouts/build` 后重启 App 触发缓存重建。
+- 修改共享库或布局包后，可在真机清除 `<files>/themes/build` 后重启 App 触发缓存重建。

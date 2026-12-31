@@ -13,9 +13,6 @@
     "io": "disable",
     "package": "default"
   },
-  "runtime.special": {
-    "safe_require": "require"
-  },
   "runtime.path": [
     "lib/?.lua",
     "lib/?/init.lua",
@@ -52,7 +49,6 @@
     "fg",
     "merge",
     "insert",
-    "safe_require",
     "key_list",
     "liquid_keyboards"
   ],

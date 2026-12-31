@@ -59,7 +59,7 @@ return B.pair(
       hilited_off_key_back_color = "zj.9.png",
       on_key_text_color = "#E57C5C",
       hilited_popup_back_color = "#D16241",
-      func_key_back_color = "gnf.9.png",
+      func_key_back_color = "gn.9.png",
       comma_key_back_color = "zj.9.png",
       comma_hilited_key_back_color = "zjh.9.png",
       period_key_back_color = "zj.9.png",

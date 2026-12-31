@@ -47,7 +47,12 @@ return key_list {
       { id = "schema_list", name = "方案列表", icon = "ic@list-box-outline", action = A.SchemeList },
       { id = "theme_list", name = "主题列表", icon = "ic@palette-swatch-outline", action = A.ThemeList },
       { id = "color_list", name = "配色列表", icon = "ic@palette-outline", action = A.ColorList },
-      { id = "open_logcat", name = "查看日志", icon = "ic@information-outline", action = A.OpenLogcat },
+      {
+        id = "open_logcat",
+        name = "查看日志",
+        icon = "ic@information-outline",
+        action = A.OpenLogcat
+      },
       { id = "ime_switch", name = "切换输入法", icon = "ic@web", action = A.IMESwitch },
       { id = "hide_keyboard", name = "隐藏键盘", icon = "ic@keyboard-close", action = A.HideKeyboard },
       { id = "window_menu", name = "窗口菜单", icon = "ic@tune-variant", action = A.WindowMenu }

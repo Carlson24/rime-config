@@ -1,0 +1,52 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+local F = import 'lib/layout_metrics.libsonnet';
+local Rows = import 'lib/rows.libsonnet';
+
+{
+  extends: '_base_26keys_num',
+  label_transform: 'UPPERCASE',
+  name: '虎码·26键·数字行',
+  rows: [
+    Rows.composing_row,
+    {
+      keys: [
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['目', '田', '牛', '\n'] }, { align: 'justify', color: 'overlay2', text: ['老', '耳', '食', '\n'] }, { align: 'justify', color: 'overlay2', text: ['井', '齐', '臣'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['宀', '冫', '彳', '象', '\n'] }, { align: 'justify', color: 'overlay2', text: ['乍', '兔', '页', '\n'] }, { align: 'justify', color: 'overlay2', text: ['龟', '鱼', '五'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['木', '彡', '𠂉', '\n'] }, { align: 'justify', color: 'overlay2', text: ['也', '欠', '见', '\n'] }, { align: 'justify', color: 'overlay2', text: ['穴', '干'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['又', '竹', '口', '巾', '\n'] }, { align: 'justify', color: 'overlay2', text: ['⽎', '七', '皮', '了', '\n'] }, { align: 'justify', color: 'overlay2', text: ['非', '之', '瓦'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['丿', '阝', '衣', '斤', '\n'] }, { align: 'justify', color: 'overlay2', text: ['疋', '用', '弗', '三', '\n'] }, { align: 'justify', color: 'overlay2', text: ['革', '龙', '雨'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['小', '车', '爪', '\n'] }, { align: 'justify', color: 'overlay2', text: ['四', '至', '酉', '\n'] }, { align: 'justify', color: 'overlay2', text: ['曲', '瓜', '卜'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['手', '白', '\n'] }, { align: 'justify', color: 'overlay2', text: ['辶', '廴', '\n'] }, { align: 'justify', color: 'overlay2', text: ['工', '隹'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['丶', '立', '糸', '幺', '\n'] }, { align: 'justify', color: 'overlay2', text: ['乡', '艮', '舟', '\n'] }, { align: 'justify', color: 'overlay2', text: ['予', '册', '丩'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['日', '贝', '几', '\n'] }, { align: 'justify', color: 'overlay2', text: ['矢', '自', '\n'] }, { align: 'justify', color: 'overlay2', text: ['川', '尤'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['刀', '长', '米', '戈', '\n'] }, { align: 'justify', color: 'overlay2', text: ['弋', '儿', '行', '走', '\n'] }, { align: 'justify', color: 'overlay2', text: ['足', '臼', '鼠', '黑'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+      ],
+    },
+    {
+      keys: [
+        null,
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['勹', '乙', '丰', '耒', '未', '\n'] }, { align: 'justify', color: 'overlay2', text: ['门', '鬼', '丁', '疒', '六', '\n'] }, { align: 'justify', color: 'overlay2', text: ['舌', '缶', '皿', '片'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['言', '力', '止', '\n'] }, { align: 'justify', color: 'overlay2', text: ['屮', '各', '\n'] }, { align: 'justify', color: 'overlay2', text: ['尚', '甲'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['口', '黾', '\n'] }, { align: 'justify', color: 'overlay2', text: ['里', '由', '\n'] }, { align: 'justify', color: 'overlay2', text: ['无', '民'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['一', '示', '且', '\n'] }, { align: 'justify', color: 'overlay2', text: ['亡', '辰', '\n'] }, { align: 'justify', color: 'overlay2', text: ['骨', '㡀'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['土', '士', '丨', '\n'] }, { align: 'justify', color: 'overlay2', text: ['高', '羊', '歹', '\n'] }, { align: 'justify', color: 'overlay2', text: ['句', '韦'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['八', '心', '子', '\n'] }, { align: 'justify', color: 'overlay2', text: ['攵', '夂', '夫', '\n'] }, { align: 'justify', color: 'overlay2', text: ['谷', '壴'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['人', '入', '\n'] }, { align: 'justify', color: 'overlay2', text: ['仑', '豕', '\n'] }, { align: 'justify', color: 'overlay2', text: ['斗', '亼'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['水', '⼛', '寸', '\n'] }, { align: 'justify', color: 'overlay2', text: ['九', '㠯', '亥', '\n'] }, { align: 'justify', color: 'overlay2', text: ['母', '毋'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['艹', '卅', '廿', '夕', '\n'] }, { align: 'justify', color: 'overlay2', text: ['卌', '方', '生', '千', '\n'] }, { align: 'justify', color: 'overlay2', text: ['而', '牙', '齿'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+      ],
+    },
+    {
+      keys: [
+        null,
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['金', '卩', '亠', '可', '\n'] }, { align: 'justify', color: 'overlay2', text: ['甘', '羽', '习', '身', '\n'] }, { align: 'justify', color: 'overlay2', text: ['虎', '豆', '麻'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['禾', '⺈', '厂', '\n'] }, { align: 'justify', color: 'overlay2', text: ['广', '鹿', '鸟', '\n'] }, { align: 'justify', color: 'overlay2', text: ['乌', '束', '音'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['火', '业', '尸', '\n'] }, { align: 'justify', color: 'overlay2', text: ['虫', '古', '不', '\n'] }, { align: 'justify', color: 'overlay2', text: ['及', '支', '飞'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['匕', '月', '西', '文', '乃', '\n'] }, { align: 'justify', color: 'overlay2', text: ['山', '㐄', '毛', '气', '\n'] }, { align: 'justify', color: 'overlay2', text: ['已', '己', '巳', '禸'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['女', '乂', '彐', '弓', '\n'] }, { align: 'justify', color: 'overlay2', text: ['聿', '云', '面', '𠂎', '\n'] }, { align: 'justify', color: 'overlay2', text: ['氏', '卯', '卵'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['十', '马', '王', '勹', '\n'] }, { align: 'justify', color: 'overlay2', text: ['匚', '戊', '辛', '\n'] }, { align: 'justify', color: 'overlay2', text: ['甫', '黄', '鬲'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+        { fonts: { key: F.size.auxhint }, hint: [{ align: 'justify', color: 'overlay2', text: ['大', '犬', '豸', '冂', '\n'] }, { align: 'justify', color: 'overlay2', text: ['二', '两', '石', '\n'] }, { align: 'justify', color: 'overlay2', text: ['户', '巴', '光'] }], label: [{ align: 'left', valign: 'top' }], offset: { hint: { y: F.offset.auxhint_hint_y }, text: { y: F.offset.auxhint_text_y } } },
+      ],
+    },
+  ],
+}
